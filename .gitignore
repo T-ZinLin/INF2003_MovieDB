@@ -1,0 +1,10 @@
+# Large original and reproducible generated CSVs remain available locally.
+/TMDB_movie_dataset_v11.csv
+/data/processed/*.csv
+/data/audit/*.csv
+/data/.etl-stage-*/
+/data/.etl.lock
+/data/import/
+/data/.import-stage-*/
+__pycache__/
+*.py[cod]

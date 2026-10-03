@@ -1,0 +1,87 @@
+{
+  "source_name": "TMDB_movie_dataset_v11.csv",
+  "source_sha256": "e3e1f3239facab5e00a28d680b97efbcc696aa7a58a40ba7640b0848baaf20f8",
+  "as_of": "2026-09-23",
+  "statistics": {
+    "budget_zeros_to_null": 1411281,
+    "company_links_excluded_ambiguous": 735,
+    "company_rows_ambiguous": 596,
+    "company_rows_heuristic": 2877,
+    "company_rows_requiring_review": 596,
+    "company_rows_safe": 625871,
+    "conflicting_duplicate_ids": 977,
+    "countries": 250,
+    "distinct_valid_movie_ids": 1499519,
+    "duplicate_ids": 1017,
+    "duplicate_records_resolved": 1364,
+    "fields_with_outer_whitespace": 2003,
+    "final_movies": 1499494,
+    "genres": 19,
+    "identical_duplicate_extra_rows": 384,
+    "identical_only_duplicate_ids": 40,
+    "languages": 186,
+    "movie_companies": 887215,
+    "movie_countries": 828652,
+    "movie_genres": 1258628,
+    "movie_languages": 873795,
+    "movies_with_validation_flags": 5501,
+    "production_companies": 196374,
+    "raw_rows": 1500883,
+    "rejected_invalid_id": 0,
+    "rejected_missing_title": 25,
+    "rejected_movies": 25,
+    "revenue_zeros_to_null": 1474045,
+    "runtime_zeros_to_null": 474736,
+    "validation_flags": 5622
+  },
+  "validation_flag_counts": {
+    "company_parsing_review": 596,
+    "control_character": 1,
+    "extreme_budget": 17,
+    "extreme_revenue": 7,
+    "extreme_runtime": 831,
+    "future_release": 1896,
+    "negative_revenue": 1,
+    "negative_runtime": 1,
+    "positive_rating_without_votes": 593,
+    "possible_mojibake": 320,
+    "repeated_labels_removed": 167,
+    "replacement_character": 47,
+    "suspicious_country_list": 36,
+    "suspicious_title": 143,
+    "unusually_early_release": 96,
+    "zero_rating_with_votes": 870
+  },
+  "verification": {
+    "movie_id_unique": true,
+    "movie_count": 1499494,
+    "movie_genres": {
+      "unique_pairs": 1258628,
+      "movie_fk_valid": true,
+      "lookup_fk_valid": true
+    },
+    "movie_companies": {
+      "unique_pairs": 887215,
+      "movie_fk_valid": true,
+      "lookup_fk_valid": true
+    },
+    "movie_countries": {
+      "unique_pairs": 828652,
+      "movie_fk_valid": true,
+      "lookup_fk_valid": true
+    },
+    "movie_languages": {
+      "unique_pairs": 873795,
+      "movie_fk_valid": true,
+      "lookup_fk_valid": true
+    },
+    "nosql_matches_movie_ids": true,
+    "company_parsing": {
+      "provenance_reproduces_parser": true,
+      "normalized_links_match_safe_and_heuristic": true,
+      "ambiguous_links_excluded": true,
+      "status_audit_subsets_valid": true,
+      "nonempty_company_rows_audited": 629344
+    }
+  }
+}

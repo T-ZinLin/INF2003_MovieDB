@@ -1,0 +1,75 @@
+{
+  "counts": {
+    "countries": 250,
+    "genres": 19,
+    "languages": 186,
+    "movie_companies": 887215,
+    "movie_countries": 828652,
+    "movie_genres": 1258628,
+    "movie_languages": 873795,
+    "movies": 1499494,
+    "production_companies": 196374
+  },
+  "numeric": {
+    "popularity": {
+      "nulls": 0,
+      "min": "0.0",
+      "max": "2994.357",
+      "integer_digits": 4,
+      "fraction_digits": 16,
+      "not_exact_at_6": 292
+    },
+    "vote_average": {
+      "nulls": 0,
+      "min": "0.0",
+      "max": "10.0",
+      "integer_digits": 2,
+      "fraction_digits": 3,
+      "not_exact_at_6": 0
+    },
+    "budget": {
+      "nulls": 1411281,
+      "min": "1",
+      "max": "999999999",
+      "integer_digits": 9,
+      "fraction_digits": 0,
+      "not_exact_at_6": 0
+    },
+    "revenue": {
+      "nulls": 1474046,
+      "min": "1",
+      "max": "4999999999",
+      "integer_digits": 10,
+      "fraction_digits": 0,
+      "not_exact_at_6": 0
+    },
+    "runtime": {
+      "nulls": 474737,
+      "min": "1",
+      "max": "14400",
+      "integer_digits": 5,
+      "fraction_digits": 0,
+      "not_exact_at_6": 0
+    },
+    "vote_count": {
+      "nulls": 0,
+      "min": "0",
+      "max": "34495",
+      "integer_digits": 5,
+      "fraction_digits": 0,
+      "not_exact_at_6": 0
+    }
+  },
+  "processed_sha256": {
+    "countries.csv": "91016bce3e2133ed2144b95c37a5cf92395b0df1ba3a8f057aa3aa9529f0e7c0",
+    "genres.csv": "7aa143095a81dea8b68eaf966772e92806b40c8b7acc4969ec2a60022e51edbc",
+    "languages.csv": "060b5ab9ea79e22ea25b0126825cd2d32c738aafcd80cd88037b68ff19499ed5",
+    "movie_companies.csv": "19473ec1236aafec115c6faf00b1f60cb0e4dc5f508298379dd53936a48e68c1",
+    "movie_countries.csv": "e1b65372d88dee4801cf0e394f1b77fdaa82e628fbdae929af37db0b385cb182",
+    "movie_genres.csv": "ececdaeb9767321af65c6fdc631a8553281d4dc09c0eefacc1a9a8ff61f2048f",
+    "movie_languages.csv": "c2a5178c9b746c8153b537d4bac31721b022c4b8b19b2810803803bf3e23bcd8",
+    "movie_nosql_source.csv": "d55edf4511005aebba83e39b58a35f1ed370a871652de20f3b8cda066f918f2e",
+    "movies.csv": "569fd1a232870e1ae75477c6316582de46eb3a0ed67720956571b4c530171e7b",
+    "production_companies.csv": "9bbb1e21f2a48ff99ffa153872e1dc2902dac997e6bdd9bfa2bf4c9491679010"
+  }
+}
