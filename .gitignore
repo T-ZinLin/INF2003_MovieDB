@@ -8,3 +8,38 @@
 /data/.import-stage-*/
 __pycache__/
 *.py[cod]
+
+# Local environment and credentials; sanitized examples may be committed.
+.env
+.env.*
+!.env.example
+!.env.template
+.mylogin.cnf
+.my.cnf
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Local backups (keep application SQL scripts under sql/ tracked).
+/backups/
+/backup/
+/database_backups/
+*_backups/
+*.sql.partial
+*.sql.gz
+*.sql.bz2
+*.sql.xz
+*.dump
+*.bak
+/movie_industry_db.sql
+
+# Disposable local tooling output.
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.log

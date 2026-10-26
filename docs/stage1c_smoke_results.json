@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "full_import_executed": false,
+  "local_infile_before": 0,
+  "successful_load": {
+    "client_exit": 0,
+    "error_code": null,
+    "loaded_rows": 1,
+    "expected_rows": 1,
+    "conditions": 0,
+    "exact_values_verified": true,
+    "committed_visible_from_new_connection": true
+  },
+  "intentional_failure": {
+    "client_exit": 1,
+    "error_code": 1062,
+    "loaded_rows": 2,
+    "expected_rows": 2,
+    "conditions": 1,
+    "rows_after_disconnect": 0,
+    "rollback_verified": true
+  },
+  "scratch_table_removed": true,
+  "local_infile_after": 0,
+  "production_counts_after": {
+    "Movie": 0,
+    "Genre": 0,
+    "Production_Company": 0,
+    "Country": 0,
+    "Language": 0,
+    "Movie_Genre": 0,
+    "Movie_Company": 0,
+    "Movie_Country": 0,
+    "Movie_Language": 0
+  }
+}

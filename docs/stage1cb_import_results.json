@@ -1,0 +1,116 @@
+{
+  "stage": "1C-B",
+  "status": "PASS",
+  "started_at": "2026-10-26T19:52:33.216459+08:00",
+  "import_attempted": true,
+  "transaction_committed": true,
+  "commit_marker_seen": true,
+  "load_diagnostics": [
+    {
+      "table": "Movie",
+      "loaded_rows": 1499494,
+      "expected_rows": 1499494,
+      "conditions": 0
+    },
+    {
+      "table": "Genre",
+      "loaded_rows": 19,
+      "expected_rows": 19,
+      "conditions": 0
+    },
+    {
+      "table": "Production_Company",
+      "loaded_rows": 196374,
+      "expected_rows": 196374,
+      "conditions": 0
+    },
+    {
+      "table": "Country",
+      "loaded_rows": 250,
+      "expected_rows": 250,
+      "conditions": 0
+    },
+    {
+      "table": "Language",
+      "loaded_rows": 186,
+      "expected_rows": 186,
+      "conditions": 0
+    },
+    {
+      "table": "Movie_Genre",
+      "loaded_rows": 1258628,
+      "expected_rows": 1258628,
+      "conditions": 0
+    },
+    {
+      "table": "Movie_Company",
+      "loaded_rows": 887215,
+      "expected_rows": 887215,
+      "conditions": 0
+    },
+    {
+      "table": "Movie_Country",
+      "loaded_rows": 828652,
+      "expected_rows": 828652,
+      "conditions": 0
+    },
+    {
+      "table": "Movie_Language",
+      "loaded_rows": 873795,
+      "expected_rows": 873795,
+      "conditions": 0
+    }
+  ],
+  "unexpected_output_lines": 0,
+  "transport_verified": true,
+  "rows_before": {
+    "Movie": 0,
+    "Genre": 0,
+    "Production_Company": 0,
+    "Country": 0,
+    "Language": 0,
+    "Movie_Genre": 0,
+    "Movie_Company": 0,
+    "Movie_Country": 0,
+    "Movie_Language": 0
+  },
+  "local_infile_before": 0,
+  "client_exit": 0,
+  "mysql_error_code": null,
+  "client_stderr_present": false,
+  "actual_counts": {
+    "Movie": 1499494,
+    "Genre": 19,
+    "Production_Company": 196374,
+    "Country": 250,
+    "Language": 186,
+    "Movie_Genre": 1258628,
+    "Movie_Company": 887215,
+    "Movie_Country": 828652,
+    "Movie_Language": 873795
+  },
+  "total_rows": 5544613,
+  "duplicate_pk_rows": {
+    "Movie": 0,
+    "Genre": 0,
+    "Production_Company": 0,
+    "Country": 0,
+    "Language": 0,
+    "Movie_Genre": 0,
+    "Movie_Company": 0,
+    "Movie_Country": 0,
+    "Movie_Language": 0
+  },
+  "orphan_fk_rows": {
+    "Movie_Genre.movie_id -> Movie": 0,
+    "Movie_Genre.genre_id -> Genre": 0,
+    "Movie_Company.movie_id -> Movie": 0,
+    "Movie_Company.company_id -> Production_Company": 0,
+    "Movie_Country.movie_id -> Movie": 0,
+    "Movie_Country.country_id -> Country": 0,
+    "Movie_Language.movie_id -> Movie": 0,
+    "Movie_Language.language_id -> Language": 0
+  },
+  "local_infile_after": 0,
+  "finished_at": "2026-10-26T20:06:30.875668+08:00"
+}

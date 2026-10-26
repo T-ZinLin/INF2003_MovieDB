@@ -1,6 +1,6 @@
 # Relational schema: Movie Industry Intelligence Platform
 
-This schema maps the completed ETL's nine SQL-oriented CSVs to nine relational tables. Keywords remain outside SQL. The final datatype review and bulk-import scripts are prepared: **the schema has not been executed against a database, and no movie records have been imported**. See [database import instructions](database_import.md) for the next stage.
+This schema maps the completed ETL's nine SQL-oriented CSVs to nine relational tables. Keywords remain outside SQL. **Stage 1B created and verified this unchanged schema on MySQL Community Server 8.4.13 on 26 October 2026.** All 43 controlled live checks passed and their test data was removed; all nine tables are empty. No full dataset import has occurred. See [live deployment evidence](stage1b_live_deployment.md) and [database import instructions](database_import.md).
 
 ## Files and execution status
 
@@ -152,7 +152,7 @@ Total declared physical indexes: **24 = 9 PK + 4 unique name + 11 secondary**. R
 
 ## Applying and validating later
 
-`sql/schema.sql` remains reusable table DDL with no database creation or import commands. The new `create_database.sql` creates/selects `movie_industry_db` and includes that finalized schema. Follow [database_import.md](database_import.md) for the batch runner, preparation, loading and validation sequence. Those database commands were **not run** here.
+`sql/schema.sql` remains reusable table DDL with no database creation or import commands. `create_database.sql` creates/selects `movie_industry_db` and includes that finalized schema. Creation and schema inspection completed in Stage 1B; do not repeat creation against the existing local database. Follow [database_import.md](database_import.md) for the later approved loading and validation sequence.
 
 `CREATE TABLE` deliberately has no `IF NOT EXISTS`: an existing table with an incompatible definition must not be silently accepted. There is no DROP/reset script. MySQL/MariaDB DDL is not a portable multi-statement transaction; a failed table creation may leave earlier statements applied. Inspect errors and the selected schema before continuing rather than treating the entire file as atomically rolled back.
 
@@ -162,4 +162,4 @@ Run local regression checks without a database using:
 python -m unittest discover -s tests -v
 ```
 
-The relational design and import preparation are complete at the file/review stage. Live database creation, enforcement testing and loading remain unexecuted. MongoDB, frontend work, analytics queries and ML are outside this stage.
+The historical file/review checks above were followed by successful Stage 1B live creation and enforcement tests on 26 October 2026. Full dataset loading remains unexecuted. MongoDB, frontend work, analytics queries and ML remain outside this stage.
