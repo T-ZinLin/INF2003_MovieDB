@@ -1,6 +1,6 @@
 -- Read-only structural checks. Select the same database used for schema.sql.
 -- Expected: 9 application tables, 9 PKs, 8 FKs, 4 UNIQUE name constraints,
--- 17 CHECK constraints, 24 physical indexes (9 PK + 4 UNIQUE + 11 secondary).
+-- 17 CHECK constraints, 25 physical indexes (9 PK + 4 UNIQUE + 12 secondary).
 -- These metadata checks do not prove runtime constraint enforcement.
 
 SELECT DATABASE() AS selected_database, VERSION() AS server_version;
@@ -72,9 +72,9 @@ JOIN information_schema.REFERENTIAL_CONSTRAINTS AS r
 WHERE k.TABLE_SCHEMA = DATABASE() AND k.REFERENCED_TABLE_NAME IS NOT NULL
 ORDER BY k.TABLE_NAME, k.CONSTRAINT_NAME, k.ORDINAL_POSITION;
 
--- Index key parts, order, uniqueness and any unexpected prefix truncation.
+-- Index key parts, direction (COLLATION A/D), uniqueness and prefix truncation.
 SELECT TABLE_NAME, INDEX_NAME, NON_UNIQUE, SEQ_IN_INDEX, COLUMN_NAME,
-       SUB_PART, INDEX_TYPE
+       COLLATION, SUB_PART, INDEX_TYPE
 FROM information_schema.STATISTICS
 WHERE TABLE_SCHEMA = DATABASE()
 ORDER BY TABLE_NAME, INDEX_NAME, SEQ_IN_INDEX;

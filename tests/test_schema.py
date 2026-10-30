@@ -26,6 +26,11 @@ def primary_key(body):
 
 
 class SchemaContractTests(unittest.TestCase):
+    def test_retained_rating_index_matches_live_definition(self):
+        self.assertRegex(TABLES['Movie'][0],
+                         r'KEY `idx_movie_rating_votes_id` \(`vote_average` DESC, `vote_count` DESC, `movie_id` ASC\)')
+        self.assertEqual(len(re.findall(r'\bPRIMARY KEY\b|\bKEY\s+`', DDL)), 25)
+
     def test_numeric_types_preserve_reviewed_cleaned_values(self):
         from src.database.prepare_import import decimal_fits, DECIMALS
         movie = columns(TABLES['Movie'][0])

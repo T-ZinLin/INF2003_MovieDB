@@ -4,10 +4,16 @@ import subprocess
 import unittest
 from unittest.mock import patch
 
-from src.database.verify_live_schema import Client, expected_schema, literal, normalized_check
+from src.database.verify_live_schema import Client, expected_schema, index_parts, literal, normalized_check
 
 
 class LiveSchemaRunnerTests(unittest.TestCase):
+    def test_index_key_directions_include_implicit_ascending(self):
+        self.assertEqual(index_parts('`vote_average` DESC, `vote_count` DESC, `movie_id` ASC'),
+                         [('vote_average', 'D'), ('vote_count', 'D'), ('movie_id', 'A')])
+        self.assertEqual(index_parts('`movie_id`, `genre_id`'),
+                         [('movie_id', 'A'), ('genre_id', 'A')])
+
     def test_authentication_failure_does_not_expose_stderr(self):
         result = subprocess.CompletedProcess([], 1, b'', b"ERROR 1045: private-account authentication details")
         with patch('src.database.verify_live_schema.subprocess.run', return_value=result):

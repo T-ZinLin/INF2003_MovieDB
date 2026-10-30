@@ -1,13 +1,14 @@
 # Relational schema: Movie Industry Intelligence Platform
 
-This schema maps the completed ETL's nine SQL-oriented CSVs to nine relational tables. Keywords remain outside SQL. **Stage 1B created and verified this unchanged schema on MySQL Community Server 8.4.13 on 26 October 2026.** All 43 controlled live checks passed and their test data was removed; all nine tables are empty. No full dataset import has occurred. See [live deployment evidence](stage1b_live_deployment.md) and [database import instructions](database_import.md).
+This schema maps the completed ETL's nine SQL-oriented CSVs to nine relational tables. Keywords remain outside SQL. **Current status, 31 October 2026: MySQL 8.4.13 contains 5,544,613 rows across nine base tables, five analytical views and 25 physical indexes.** Stage 2C's retained rating index is included in `sql/schema.sql`. See [project status](project_status.md), [historical deployment evidence](stage1b_live_deployment.md) and [completed import](database_import.md).
 
 ## Files and execution status
 
 - `sql/schema.sql`: nine `CREATE TABLE` statements, with indexes and constraints.
 - `sql/schema_validation.sql`: 30 read-only statements for inspecting tables, columns, keys, constraints, indexes and server settings after creation.
-- `tests/test_schema.py`: five static schema-contract tests, alongside the ten existing ETL tests and import transport tests.
-- `sql/create_database.sql`, `sql/import_data.sql`, `sql/post_import_validation.sql`: creation, bulk import and data-integrity checks, prepared for future execution.
+- `tests/test_schema.py`: static schema-contract checks, including rating-index direction and the 25-index total.
+- `sql/create_database.sql`, `sql/import_data.sql`, `sql/post_import_validation.sql`: completed deployment/import workflow; do not rerun against the populated database.
+- `sql/views/analytics_views.sql` and `sql/queries/`: five reusable views, four search queries and five analytical examples.
 - `docs/datatype_review.json`: measured numeric ranges, precision, NULL counts, table counts and SHA-256 fingerprints of the current processed files.
 
 Validation performed on 23 September 2026:
@@ -71,7 +72,7 @@ All movie ID columns use `BIGINT UNSIGNED`; all lookup ID columns use `INT UNSIG
 | poster_path | VARCHAR(255) | Yes | Source asset path; maximum 32 |
 | backdrop_path | VARCHAR(255) | Yes | Source asset path; maximum 32 |
 
-Only the title and key are required on Movie. Optional fields have no synthetic zero/empty defaults. Titles are not unique: distinct movies may share a title. There is no unique IMDb ID constraint because the source does not justify it. No `release_year`, `profit` or `ROI` columns, generated columns, analytics views, or business queries are included.
+Only the title and key are required on Movie. Optional fields have no synthetic zero/empty defaults. Titles are not unique: distinct movies may share a title. There is no unique IMDb ID constraint because the source does not justify it. No `release_year`, `profit` or `ROI` columns or generated columns are stored in the base tables. Stage 2 analytics are defined separately in views and example queries.
 
 ### Decimal precision decision
 
@@ -127,6 +128,7 @@ Every FK uses **`ON DELETE RESTRICT ON UPDATE RESTRICT`**. Deleting a movie or l
 | Movie | idx_movie_title (title) | Exact and prefix title lookup; not leading-wildcard substring search |
 | Movie | idx_movie_release_date (release_date) | Release-period filters and chronological browsing |
 | Movie | idx_movie_vote_average (vote_average) | Rating thresholds/ranking |
+| Movie | idx_movie_rating_votes_id (vote_average DESC, vote_count DESC, movie_id ASC) | Stage 2C verified top-rated ordering without filesort |
 | Movie | idx_movie_popularity (popularity) | Popularity ranking |
 | Movie | idx_movie_revenue (revenue) | Revenue thresholds/ranking |
 | Movie | idx_movie_language_release (original_language, release_date) | Language equality followed by a date range |
@@ -136,11 +138,13 @@ Every FK uses **`ON DELETE RESTRICT ON UPDATE RESTRICT`**. Deleting a movie or l
 | Movie_Country | idx_movie_country_country_movie (country_id, movie_id) | Country → movies; supports country FK |
 | Movie_Language | idx_movie_language_language_movie (language_id, movie_id) | Spoken language → movies; supports language FK |
 
-The four unique name indexes also support label lookup. Junction primary keys already start with `movie_id`, so no extra movie-only junction indexes are created. Language/status are leading columns of their composite Movie indexes; redundant single-column indexes on them are omitted. The separate release-date index supports date-only access, which those equality-first composites do not directly provide. Text descriptions, URLs, flags and every numeric column are not automatically indexed. These are initial access-path choices; actual query plans and selectivity should be reviewed after the later load, without adding analytics queries in this stage.
+The four unique name indexes also support label lookup. Junction primary keys already start with `movie_id`, so no extra movie-only junction indexes are created. Language/status are leading columns of their composite Movie indexes; redundant single-column indexes on them are omitted. The separate release-date index supports date-only access, which those equality-first composites do not directly provide. Text descriptions, URLs, flags and every numeric column are not automatically indexed. Stage 2C reviewed the populated database's query plans; the retained rating composite reduced the measured top-20 mean from 6,324.50 ms to 4.78 ms at approximately 35.58 MiB additional allocation. The narrower rating index remains unchanged. See [performance evidence and trade-offs](stage2c_performance.md).
 
-Total declared physical indexes: **24 = 9 PK + 4 unique name + 11 secondary**. Reverse junction indexes explicitly express both columns; InnoDB also retains primary-key values in secondary indexes.
+Total declared physical indexes: **25 = 9 PK + 4 unique name + 12 secondary**. Reverse junction indexes explicitly express both columns; InnoDB also retains primary-key values in secondary indexes.
 
 ## MySQL/MariaDB compatibility
+
+The verified deployment target is **MySQL 8.4.13**, including mixed descending/ascending index key parts. The older compatibility notes below do not establish equivalent query plans or physical descending-index support on other server versions.
 
 - **CHECK enforcement:** MySQL began enforcing CHECK constraints in 8.0.16; earlier versions could parse and ignore them. MariaDB introduced support in 10.2.1. These are feature floors, not recommendations to deploy obsolete versions. Use a supported server release and verify checks remain enabled. The schema uses plain named CHECK syntax without MySQL-only enforcement modifiers. Sources: [MySQL CHECK reference](https://dev.mysql.com/doc/refman/8.0/en/create-table-check-constraints.html), [MariaDB 10.2.1 release notes](https://mariadb.com/docs/release-notes/mariadb-community-server-release-notes/old-releases/release-notes-mariadb-10-2-series/mariadb-1021-release-notes), [MariaDB constraints](https://mariadb.com/docs/server/reference/sql-statements/data-definition/constraint).
 - **Character set and collation:** every table explicitly uses `ENGINE=InnoDB` and `CHARACTER SET utf8mb4`. Lookup name columns explicitly use the broadly shared `utf8mb4_bin`; no MySQL-specific `utf8mb4_0900_*` collation is used. Case-sensitive lookup uniqueness therefore does not depend on the server's default collation.
@@ -148,11 +152,11 @@ Total declared physical indexes: **24 = 9 PK + 4 unique name + 11 secondary**. R
 - **Booleans:** BOOLEAN is an integer alias in these engines, so the explicit `adult IN (0,1)` check matters. The prepared importer explicitly maps CSV `True`/`False` to 1/0. See [MySQL numeric type syntax](https://dev.mysql.com/doc/refman/8.0/en/numeric-type-syntax.html).
 - **Import contract:** empty CSV fields represent SQL NULL; literal text `NA`, `None`, `null`, etc. is preserved. The prepared importer uses separate escaped transport files, UTF-8, enabled FK/unique checks and explicit diagnostics guards. Strict SQL mode alone is insufficient for LOCAL loads. See [database_import.md](database_import.md).
 - **Identifier case:** table names use the requested `Movie`, `Movie_Genre`, etc. Linux and Windows deployments can differ in `lower_case_table_names`; use the exact spelling consistently. Table-name casing is separate from the `utf8mb4_bin` comparison of label values.
-- **Metadata:** validation selects shared information_schema columns and omits MySQL-only `ENFORCED` and collation padding columns. SHOW CREATE TABLE provides the effective DDL. Metadata success alone does not prove constraints reject bad writes; no live execution is claimed here.
+- **Metadata:** `sql/schema_validation.sql` includes index direction (`COLLATION` A/D); SHOW CREATE TABLE provides effective DDL. Metadata alone does not prove constraint enforcement; the historical Stage 1B report records the completed live enforcement tests.
 
-## Applying and validating later
+## Fresh deployment and validation
 
-`sql/schema.sql` remains reusable table DDL with no database creation or import commands. `create_database.sql` creates/selects `movie_industry_db` and includes that finalized schema. Creation and schema inspection completed in Stage 1B; do not repeat creation against the existing local database. Follow [database_import.md](database_import.md) for the later approved loading and validation sequence.
+`sql/schema.sql` remains reusable table DDL with no database creation or import commands. `create_database.sql` creates/selects `movie_industry_db` and includes that finalized schema. Creation and import are complete; do not rerun them against the existing database. For a separately authorized fresh deployment, [database_import.md](database_import.md) describes the loading sequence; apply `sql/views/analytics_views.sql` after base tables exist. The retained index is already live and must not be recreated there.
 
 `CREATE TABLE` deliberately has no `IF NOT EXISTS`: an existing table with an incompatible definition must not be silently accepted. There is no DROP/reset script. MySQL/MariaDB DDL is not a portable multi-statement transaction; a failed table creation may leave earlier statements applied. Inspect errors and the selected schema before continuing rather than treating the entire file as atomically rolled back.
 
@@ -162,4 +166,4 @@ Run local regression checks without a database using:
 python -m unittest discover -s tests -v
 ```
 
-The historical file/review checks above were followed by successful Stage 1B live creation and enforcement tests on 26 October 2026. Full dataset loading remains unexecuted. MongoDB, frontend work, analytics queries and ML remain outside this stage.
+The historical schema-design checks were followed by successful Stage 1 deployment/import and Stage 2 search, analytics and performance verification. MongoDB implementation is the next planned stage; it has not started.

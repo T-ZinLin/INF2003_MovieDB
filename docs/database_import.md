@@ -2,9 +2,9 @@
 
 **Current status — Stage 1C-B complete, 26 October 2026:** the full import committed **5,544,613 rows** with zero diagnostics. All nine counts match; primary-key duplicate and orphan-FK checks returned zero. LOCAL INFILE was restored to OFF. See [actual import results](stage1cb_import_results.json). The earlier empty-table/no-import statements below describe historical stages; the production database is now populated. Do not rerun creation, fixture tests requiring empty tables, or the importer against it.
 
-**Stage 1B completed on 26 October 2026:** the existing schema was created and verified on local MySQL Community Server 8.4.13. All 43 controlled live checks passed and all nine tables are empty after cleanup. **No bulk import has occurred.** Server LOCAL INFILE remains OFF. See [Stage 1B evidence and remaining import checks](stage1b_live_deployment.md). The processed CSVs and transport files remain unchanged.
+**Historical Stage 1B, 26 October 2026:** the schema was created and verified on MySQL 8.4.13. All 43 controlled live checks passed; the nine tables were empty after cleanup, before import. LOCAL INFILE was OFF. See [Stage 1B evidence](stage1b_live_deployment.md).
 
-**Stage 1C smoke tests passed:** one isolated load committed with exact values and no diagnostics; an intentionally invalid decimal produced a warning, the existing guard raised error 1062, and both provisional rows rolled back on disconnect. The scratch table was removed, all nine production tables remain empty, and server LOCAL INFILE was restored to OFF. No importer fix was needed. See [smoke-test results](stage1c_smoke_results.json). Enable LOCAL INFILE explicitly for the later approved full import; that import has not started.
+**Historical Stage 1C smoke tests:** one isolated load committed with exact values and no diagnostics; an invalid decimal produced a warning, the guard raised error 1062, and provisional rows rolled back on disconnect. The scratch table was removed and LOCAL INFILE restored to OFF. No importer fix was needed. See [smoke-test results](stage1c_smoke_results.json). Full import subsequently completed as recorded above; [project status](project_status.md) covers the completed Stage 2 work.
 
 ## Files
 

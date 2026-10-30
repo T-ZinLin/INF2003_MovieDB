@@ -1,6 +1,7 @@
 -- INF2003 Movie Industry Intelligence Platform: relational schema only.
 -- Select an EMPTY application database before executing this file.
 -- Requires enforced CHECK constraints (MySQL >= 8.0.16 / MariaDB >= 10.2.1).
+-- Verified target: MySQL 8.4.13, including mixed ASC/DESC index key parts.
 -- InnoDB DYNAMIC with standard 16 KiB pages supports the full utf8mb4 indexes.
 -- IDs come from TMDB/the ETL registry: intentionally no AUTO_INCREMENT.
 -- No CREATE DATABASE, data loading, destructive reset, or IF NOT EXISTS masking.
@@ -39,6 +40,8 @@ CREATE TABLE `Movie` (
     KEY `idx_movie_title` (`title`),
     KEY `idx_movie_release_date` (`release_date`),
     KEY `idx_movie_vote_average` (`vote_average`),
+    -- Retained after Stage 2C: matches rating/vote/ID ranking without filesort.
+    KEY `idx_movie_rating_votes_id` (`vote_average` DESC, `vote_count` DESC, `movie_id` ASC),
     KEY `idx_movie_popularity` (`popularity`),
     KEY `idx_movie_revenue` (`revenue`),
     -- Equality on language/status followed by a release-date range.

@@ -1,8 +1,10 @@
 # Stage 1B local schema deployment and verification
 
+**Historical milestone report.** Empty tables and 24 indexes below describe Stage 1B on 26 October 2026. Import and Stage 2 subsequently completed: the database is populated and has 25 indexes. See [current project status](project_status.md). Do not run this empty-database fixture runner against the populated deployment.
+
 Status: **Stage 1B passed on 26 October 2026, 15:14 SGT.** The user executed the
 runner in their authenticated local PowerShell; its saved report was reviewed by
-the assistant. The database and all nine tables now exist. All tables are empty
+the assistant. The database and all nine tables existed. All tables were empty
 after test cleanup. See [the live results](stage1b_live_results.json).
 
 ## Verified live results
@@ -34,9 +36,9 @@ after test cleanup. See [the live results](stage1b_live_results.json).
 - All nine final row counts are zero. Processed/transport fingerprints remained
   unchanged; no ETL or full bulk import was run.
 
-## Stage 1C boundary
+## Stage 1C boundary at that milestone
 
-The schema is ready for the next stage, but bulk import has not been validated.
+At this milestone, the schema was ready but bulk import had not been validated.
 Server LOCAL INFILE is **OFF** and client LOCAL loading was disabled throughout
 Stage 1B. No global settings changed. The existing LOAD DATA LOCAL workflow will
 require server/client LOCAL permission in Stage 1C; explain/enable it only for
@@ -45,12 +47,12 @@ rollback test should precede the full load. The successful INSERT-based tests
 do not prove LOAD DATA parsing, warning handling, import performance or full-data
 reconciliation. Stage 1C has not started.
 
-## Reusing the local runner
+## Reusing the local runner on a fresh, empty deployment only
 
-The user's PowerShell can see the configured `movie_stage1b` login path, while
-the assistant's execution context sees a different, empty view of the default
-login file. No password needs to be shared or copied. Run the standard-library
-Python driver in the same local PowerShell that can see the login path:
+The earlier assistant login-file visibility problem was resolved on 31 October
+2026 by renaming an empty packaged-app shadow file; no credentials were copied
+or reset. Direct connectivity was verified. The existing `movie_stage1b` login
+path stays outside Git. For a separately authorized fresh deployment only:
 
 ```powershell
 Set-Location -LiteralPath 'C:\UNI WORK\INF2003_MovieDB'
@@ -66,7 +68,7 @@ and have all nine tables empty before any fixture tests run.
 
 The metadata comparison covers all columns (order, types, nullability, defaults,
 collations), PKs, FKs and referential actions, CHECK clauses and enforcement, and
-index names, column order, uniqueness, visibility and full-length BTREE keys.
+index names, column order/direction, uniqueness, visibility and full-length BTREE keys.
 
 Tests cover CHECK errors, unsigned bounds, all eight FKs, all nine PKs, four
 unique label indexes, case-sensitive labels, exact decimals, dates, booleans,

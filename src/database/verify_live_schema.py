@@ -92,11 +92,16 @@ def normalized_check(text):
     return re.sub(r'[\s`()]+', '', text).lower()
 
 
+def index_parts(definition):
+    return [(name, 'D' if direction == 'DESC' else 'A')
+            for name, direction in re.findall(r'`([^`]+)`\s*(ASC|DESC)?', definition)]
+
+
 def verify_metadata(client):
     scope = f"TABLE_SCHEMA='{DB}'"
     tables = client.rows(f"SELECT JSON_OBJECT('table',LOWER(TABLE_NAME),'engine',ENGINE,'format',ROW_FORMAT,'collation',TABLE_COLLATION) FROM information_schema.TABLES WHERE {scope};")
     columns = client.rows(f"SELECT JSON_OBJECT('table',LOWER(TABLE_NAME),'position',ORDINAL_POSITION,'name',COLUMN_NAME,'type',COLUMN_TYPE,'nullable',IS_NULLABLE,'default',COLUMN_DEFAULT,'extra',EXTRA,'collation',COLLATION_NAME) FROM information_schema.COLUMNS WHERE {scope} ORDER BY TABLE_NAME,ORDINAL_POSITION;")
-    keys = client.rows(f"SELECT JSON_OBJECT('table',LOWER(TABLE_NAME),'name',INDEX_NAME,'unique',1-NON_UNIQUE,'position',SEQ_IN_INDEX,'column',COLUMN_NAME,'prefix',SUB_PART,'type',INDEX_TYPE,'visible',IS_VISIBLE) FROM information_schema.STATISTICS WHERE {scope} ORDER BY TABLE_NAME,INDEX_NAME,SEQ_IN_INDEX;")
+    keys = client.rows(f"SELECT JSON_OBJECT('table',LOWER(TABLE_NAME),'name',INDEX_NAME,'unique',1-NON_UNIQUE,'position',SEQ_IN_INDEX,'column',COLUMN_NAME,'direction',COLLATION,'prefix',SUB_PART,'type',INDEX_TYPE,'visible',IS_VISIBLE) FROM information_schema.STATISTICS WHERE {scope} ORDER BY TABLE_NAME,INDEX_NAME,SEQ_IN_INDEX;")
     fks = client.rows(f"SELECT JSON_OBJECT('table',LOWER(k.TABLE_NAME),'name',k.CONSTRAINT_NAME,'column',k.COLUMN_NAME,'parent',LOWER(k.REFERENCED_TABLE_NAME),'parent_column',k.REFERENCED_COLUMN_NAME,'delete',r.DELETE_RULE,'update',r.UPDATE_RULE) FROM information_schema.KEY_COLUMN_USAGE k JOIN information_schema.REFERENTIAL_CONSTRAINTS r ON r.CONSTRAINT_SCHEMA=k.CONSTRAINT_SCHEMA AND r.TABLE_NAME=k.TABLE_NAME AND r.CONSTRAINT_NAME=k.CONSTRAINT_NAME WHERE k.TABLE_SCHEMA='{DB}' AND k.REFERENCED_TABLE_NAME IS NOT NULL;")
     checks = client.rows(f"SELECT JSON_OBJECT('table',LOWER(t.TABLE_NAME),'name',t.CONSTRAINT_NAME,'enforced',t.ENFORCED,'clause',c.CHECK_CLAUSE) FROM information_schema.TABLE_CONSTRAINTS t JOIN information_schema.CHECK_CONSTRAINTS c ON c.CONSTRAINT_SCHEMA=t.CONSTRAINT_SCHEMA AND c.CONSTRAINT_NAME=t.CONSTRAINT_NAME WHERE t.TABLE_SCHEMA='{DB}' AND t.CONSTRAINT_TYPE='CHECK';")
     expected = expected_schema()
@@ -112,9 +117,9 @@ def verify_metadata(client):
                 kind = 'tinyint(1)'
             expected_columns.append((table, position, name, kind, 'NO' if 'NOT NULL' in definition else 'YES'))
         primary = re.search(r'PRIMARY KEY\s*\(([^)]+)\)', body)[1]
-        expected_indexes[(table, 'PRIMARY')] = (1, re.findall(r'`([^`]+)`', primary))
+        expected_indexes[(table, 'PRIMARY')] = (1, index_parts(primary))
         for unique, name, parts in re.findall(r'(UNIQUE )?KEY\s+`([^`]+)`\s*\(([^)]+)\)', body):
-            expected_indexes[(table, name)] = (int(bool(unique)), re.findall(r'`([^`]+)`', parts))
+            expected_indexes[(table, name)] = (int(bool(unique)), index_parts(parts))
         for name, col, parent, remote in re.findall(r'CONSTRAINT `([^`]+)` FOREIGN KEY \(`([^`]+)`\) REFERENCES `([^`]+)` \(`([^`]+)`\)', body):
             expected_fks[(table, name)] = (col, parent.lower(), remote, 'RESTRICT', 'RESTRICT')
         for name, clause in re.findall(r'CONSTRAINT `([^`]+)` CHECK \((.*?)\),?\s*$', body, re.M):
@@ -129,12 +134,12 @@ def verify_metadata(client):
     for row in keys:
         require(row['prefix'] is None and row['type']=='BTREE' and row['visible']=='YES', 'Unexpected prefix, index type or visibility')
         key = (row['table'],row['name'])
-        actual_indexes.setdefault(key,(row['unique'],[]))[1].append(row['column'])
-    require(actual_indexes == expected_indexes, 'Index name/order/uniqueness mismatch')
+        actual_indexes.setdefault(key,(row['unique'],[]))[1].append((row['column'], row['direction']))
+    require(actual_indexes == expected_indexes, 'Index name/order/direction/uniqueness mismatch')
     require({(r['table'],r['name']):(r['column'],r['parent'],r['parent_column'],r['delete'],r['update']) for r in fks} == expected_fks, 'Foreign-key endpoint/action mismatch')
     require(all(r['enforced']=='YES' for r in checks), 'A CHECK constraint is not enforced')
     require({(r['table'],r['name']):normalized_check(r['clause']) for r in checks} == expected_checks, 'CHECK clause/name mismatch')
-    require(len(expected_checks)==17 and len(expected_indexes)==24 and len(fks)==8, 'Unexpected schema contract totals')
+    require(len(expected_checks)==17 and len(expected_indexes)==25 and len(fks)==8, 'Unexpected schema contract totals')
     return {'tables':len(tables),'columns':len(columns),'primary_keys':9,'foreign_keys':len(fks),
             'unique_name_indexes':4,'check_constraints':len(checks),'physical_indexes':len(actual_indexes),
             'all_checks_enforced':True,'exact_metadata_match':True}
