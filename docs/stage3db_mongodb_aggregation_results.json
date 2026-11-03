@@ -1,0 +1,112 @@
+{
+  "stage": "3D-B",
+  "verified_date": "2026-11-03",
+  "database": "movie_industry_db",
+  "collection": "movies",
+  "source_movie_count_validated_stage_3cb": 1499494,
+  "production_aggregation_runs_per_script": 1,
+  "max_time_ms": 30000,
+  "process_watchdog_seconds": 45,
+  "allow_disk_use": true,
+  "writes_or_secondary_indexes": false,
+  "fixtures": {
+    "status": "PASS",
+    "documents": 7,
+    "source": "in-memory $documents; no collection writes",
+    "checks": [
+      "NULL and zero sums/averages; unknown UTC release year",
+      "Vote eligibility at 99/100 and null rating",
+      "Single-array multi-label counting; no inferred ambiguous company links",
+      "Null dates and date extrema; Int64 counts",
+      "Exact Decimal128 amount above 2^53",
+      "Positive-pair losses, independent totals, mean of per-movie ROI"
+    ]
+  },
+  "sql_average_absolute_tolerances": {
+    "avg_popularity": "1E-20",
+    "avg_rating_min100": "1E-7",
+    "avg_reported_budget": "1E-4",
+    "avg_reported_revenue": "1E-4",
+    "avg_reported_revenue_minus_budget": "1E-4",
+    "avg_reported_roi_ratio": "1E-16"
+  },
+  "queries": {
+    "genre_trends": {
+      "status": "PASS",
+      "rows": 11,
+      "mongo_elapsed_ms": 2737,
+      "sql_comparison_source": "live unchanged SQL query",
+      "sql_live_status": "PASS",
+      "all_fields_and_order_match_with_decimal_tolerances": true,
+      "bson_types_filters_sort_limits_and_count_invariants": "PASS",
+      "compared_cells": 88,
+      "max_absolute_average_differences": {
+        "avg_popularity": "4.832146490336E-21",
+        "avg_rating_min100": "4.4444444444444444444444444E-8"
+      },
+      "first_group": {"genre_id": 1, "genre_name": "Action", "release_year": 2010, "movie_count": 930}
+    },
+    "company_comparisons": {
+      "status": "PASS",
+      "rows": 5,
+      "mongo_elapsed_ms": 6047,
+      "sql_comparison_source": "live unchanged SQL query",
+      "sql_live_status": "PASS",
+      "all_fields_and_order_match_with_decimal_tolerances": true,
+      "bson_types_filters_sort_limits_and_count_invariants": "PASS",
+      "compared_cells": 55,
+      "max_absolute_average_differences": {
+        "avg_popularity": "4.285714285714E-21",
+        "avg_rating_min100": "3.4328358208955223880597015E-8"
+      },
+      "first_group": {"company_id": 16733, "company_name": "BBC", "movie_count": 3603}
+    },
+    "financial_year_analysis": {
+      "status": "PASS",
+      "rows": 3,
+      "mongo_elapsed_ms": 2882,
+      "sql_comparison_source": "live unchanged SQL query",
+      "sql_live_status": "PASS",
+      "all_fields_and_order_match_with_decimal_tolerances": true,
+      "bson_types_filters_sort_limits_and_count_invariants": "PASS",
+      "compared_cells": 48,
+      "max_absolute_average_differences": {
+        "avg_reported_budget": "0.000024667651403249630723781",
+        "avg_reported_revenue": "0.00004285714285714285714286",
+        "avg_reported_revenue_minus_budget": "0.00004513274336283185840708",
+        "avg_reported_roi_ratio": "9.34742807593E-19"
+      },
+      "first_group": {"release_year": 2018, "movie_count": 40758}
+    },
+    "production_country_analysis": {
+      "status": "PASS",
+      "rows": 5,
+      "mongo_elapsed_ms": 2064,
+      "sql_comparison_source": "verified Stage 2B data/audit/stage2b_verify.log",
+      "sql_live_status": "TIMEOUT error 3024 at 30000 ms; no retry",
+      "all_fields_and_order_match_with_decimal_tolerances": true,
+      "bson_types_filters_sort_limits_and_count_invariants": "PASS",
+      "compared_cells": 35,
+      "max_absolute_average_differences": {"avg_popularity": "4.685861284258E-21"},
+      "first_group": {"country_id": 238, "country_name": "United States of America", "movie_count": 220793}
+    },
+    "spoken_language_analysis": {
+      "status": "PASS",
+      "rows": 5,
+      "mongo_elapsed_ms": 2140,
+      "sql_comparison_source": "verified Stage 2B data/audit/stage2b_verify.log",
+      "sql_live_status": "TIMEOUT error 3024 at 30000 ms; no retry",
+      "all_fields_and_order_match_with_decimal_tolerances": true,
+      "bson_types_filters_sort_limits_and_count_invariants": "PASS",
+      "compared_cells": 35,
+      "max_absolute_average_differences": {"avg_popularity": "4.210375875375E-21"},
+      "first_group": {"language_id": 40, "spoken_language_name": "English", "movie_count": 322032}
+    }
+  },
+  "notes": [
+    "All non-average values, including financial sums, match exactly. Decimal averages retain native Decimal128 precision; SQL uses fixed scales and different intermediate ROI rounding.",
+    "Country/language comparisons reuse prior verified SQL results after bounded live SQL attempts timed out. No production aggregation was retried.",
+    "Single-run client fetch times have uncontrolled cache state; not benchmarks or cross-engine speedup measurements.",
+    "Existing validated unique association IDs per movie prevent duplicate within-label counting; different arrays are never unwound together."
+  ]
+}

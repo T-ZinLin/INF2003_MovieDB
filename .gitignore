@@ -5,6 +5,7 @@
 /data/.etl-stage-*/
 /data/.etl.lock
 /data/import/
+/data/mongodb/
 /data/.import-stage-*/
 __pycache__/
 *.py[cod]
@@ -33,6 +34,17 @@ __pycache__/
 *.dump
 *.bak
 /movie_industry_db.sql
+
+# MongoDB dumps and disposable SQLite/BSON preparation, wherever generated.
+/dump/
+*.bson
+*.bson.gz
+*.archive
+*.archive.gz
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
 
 # Disposable local tooling output.
 .venv/

@@ -1,0 +1,69 @@
+{
+  "stage": "3C-B",
+  "status": "PASS",
+  "published": true,
+  "database": "movie_industry_db",
+  "staging_collection": "movies_stage_full02",
+  "production_collection": "movies",
+  "expected_documents": 1499494,
+  "preparation_directory": "data/mongodb/full02",
+  "preparation_note": "full01 stopped before MongoDB writes for a SQLite lookup-scan performance issue; corrected ORDER BY to the equivalent junction label_id, reran 7 offline and 1 live sample tests, then prepared full02",
+  "load_report": {
+    "status": "COMPLETE",
+    "database": "movie_industry_db",
+    "collection": "movies_stage_full02",
+    "mode": "full",
+    "bson_sha256": "469d3c5acaa72d58335de4c72cd32729dec7b4ae968f52bca4876b191e6730fd",
+    "expected_documents": 1499494,
+    "acknowledged_documents": 1499494,
+    "collection_created": true,
+    "actual_documents": 1499494
+  },
+  "processed_fingerprints_match_baseline": true,
+  "prepared_bson_sha256": "469d3c5acaa72d58335de4c72cd32729dec7b4ae968f52bca4876b191e6730fd",
+  "prepared_bson_bytes": 1584276500,
+  "largest_document_bytes": 15245,
+  "server_version": "8.0.34",
+  "staging_uuid": "b'\\xac/\\x80dsQJM\\xbf\\xf2%:r\\xf3aw'",
+  "indexes": [
+    "_id_"
+  ],
+  "actual_documents": 1499494,
+  "all_document_ids_unique_and_int64": true,
+  "all_documents_match_prepared_bson": true,
+  "loaded_bson_sha256": "469d3c5acaa72d58335de4c72cd32729dec7b4ae968f52bca4876b191e6730fd",
+  "association_counts": {
+    "genres": 1258628,
+    "production_companies": 887215,
+    "production_countries": 828652,
+    "spoken_languages": 873795
+  },
+  "financial_null_counts": {
+    "budget": 1411281,
+    "revenue": 1474046
+  },
+  "company_parse_counts": {
+    "SAFE": 625871,
+    "NO_COMPANY_AUDIT": 870150,
+    "HEURISTIC": 2877,
+    "AMBIGUOUS": 596
+  },
+  "representative_movie_ids": [
+    27205,
+    37247,
+    466282,
+    524087,
+    1453660
+  ],
+  "representative_checks": "PASS",
+  "insertion_errors": 0,
+  "unresolved_batches": 0,
+  "validated_at": "2026-11-03T12:10:08.944031+08:00",
+  "publication_overwrite_enabled": false,
+  "production_collection_uuid_hex": "ac2f806473514a4dbff2253a72f36177",
+  "production_document_count": 1499494,
+  "collection_validator_preserved": true,
+  "completed_at": "2026-11-03T12:10:34.222315+08:00",
+  "local_server_restart_note": "Local user-process server was stopped when validation resumed; restarted the same configuration and existing storage, then completed full read-back validation without reimport.",
+  "free_disk_bytes_after": 63178158080
+}
