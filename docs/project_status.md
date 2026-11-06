@@ -1,4 +1,307 @@
-# Project status — 3 November 2026
+# Project status — 6 November 2026
+
+## Stage 4D closed — persistent local integration verified
+
+The approved `movie_demo` SQL schema, locked definer, restricted writer and sync
+logins are installed. The dedicated MongoDB instance uses authorization on
+`127.0.0.1:27018` with a strict `movie_demo.demo_profiles` validator and the
+collection-scoped `demoProjector` role. Its data is under
+`%LOCALAPPDATA%\INF2003-demo-mongo-data\db`; its configuration is the adjacent
+`mongod.cfg` in the parent directory. The three application credentials are in the
+ACL-restricted, Git-ignored `.env`. The separate Mongo administrator credential is
+stored with Windows user encryption at `%LOCALAPPDATA%\INF2003-demo-credentials\mongo-admin.xml`.
+
+With both Mongo processes and MySQL84 running, start Flask using
+`& '.\.venv\Scripts\python.exe' run_app.py --demo` and open
+<http://127.0.0.1:5000/demo-movies>. After a Windows restart, start each missing
+Mongo process with the installed `mongod.exe --config` and its own configuration:
+`%LOCALAPPDATA%\INF2003-MovieDB\mongodb\mongod.cfg` for the catalogue,
+`%LOCALAPPDATA%\INF2003-demo-mongo-data\mongod.cfg` for the demo.
+
+The single synthetic ID `6364164430129480604` synchronised at revisions 1
+(create), 2 (edit) and 3 (delete). Its active row was removed and its permanent
+tombstone and acknowledgement survived a Flask restart. The same application
+served Inception search/profile 27205, all five analytics forms and the 2019
+Action report (1,497 releases). Imported catalogue recovery remains unverified
+under the approved local-demo exception. The imported Mongo instance retains
+its existing loopback-only, unauthenticated configuration.
+
+## Stage 4D-4 ready for controlled activation after provisioning approval
+
+The Flask application supports a separate MySQL demo schema and an authenticated,
+dedicated MongoDB instance. Native verification used synthetic catalogues and
+confirmed ID collision rejection, restricted writes, outage recovery, persistent
+tombstones and identical results for all five reports. The default launcher serves
+the read-only catalogue. See the [setup and verification guide](stage4d4_separate_demo.md).
+
+## Stage 4D-3 ready for review — local demo movie interface
+
+The dedicated Flask workflow passed native create, read, edit, delete and
+recovery verification in disposable MySQL 8.4.13 and MongoDB 8.0.34. All 121
+focused application tests passed. Normal startup keeps writes disabled.
+See the [demo instructions, verification and remaining deployment gates](stage4d3_demo_ui.md).
+
+## Stage 4D-2 ready for review — demo synchronisation and recovery
+
+The private reconciler projects committed demo revisions into a separate Mongo collection
+and acknowledges them through a restricted SQL procedure. Disposable MySQL 8.4.13 and
+MongoDB 8.0.34 verified outage recovery, failed acknowledgements, stale updates after
+deletion, exact BSON values and metadata preservation. All 111 focused app tests passed.
+The [verification report and deployment checklist](stage4d2_demo_sync.md) cover the
+imported-only catalogue policy, expected query-plan impact and outstanding DBA checks.
+Deployment and public CRUD remain pending.
+
+## Stage 4D-1 verified on disposable MySQL 8.4.13
+
+The [CRUD design](stage4d1_movie_crud.md) defines demo ownership, supported
+fields, revision checks and recovery after a partial cross-database write.
+`app/demo_movies.py` implements explicit transactions using an injected connection.
+The [revised SQL proposal](../sql/proposals/stage4d1_demo_movies.sql) restricts
+the writer to a read view and one definer procedure. Native tests reproduced a
+registry bypass in the earlier grants and verified the correction, FK and
+constraint rollback, competing revisions, deadlock, timeout and lost COMMIT reply.
+All 105 focused application tests passed. See the [verification report](stage4d1_database_verification.md)
+for the disposable environment, catalogue impact and deployment gates.
+Live migration, writer provisioning and Mongo projection remain pending.
+
+## Stage 4C-3 complete — production countries and spoken languages
+
+The main Analytics link opens `/analytics/reports`, a database-free directory of
+all five reports. The original genre URL and form remain available at `/analytics`.
+The new country and language forms each run one read-only query on submission.
+Each horizontal bar counts movies linked to a stored label. A movie may count
+in several groups. The table gives the label, ID, association count, dated and
+undated counts, known popularity count and exact average popularity. Neither
+original view applies a rating or vote filter.
+
+The SQL references are `production_country_analysis.sql` over `v_country_analytics`
+and `spoken_language_analysis.sql` over `v_spoken_language_analytics`. Both take
+only a result limit (5). Historical runs of the broad views hit a 30-second cap.
+The web queries implement the same calculations over the base tables. They rank
+all labels by junction count descending, then ID ascending, before computing
+details for the top five. Foreign keys guarantee a movie for every link. Left
+joins retain unlinked labels, zero counts and NULL averages. Counting linked
+movies with a NULL release date gives the undated count, with the rest dated.
+MySQL's estimated plans show a scan of the existing popularity index and
+lookups in the existing release-date index. Association ranking and the popularity
+scan still grow with the catalogue. The server deadline is 10 seconds and the
+cursor read timeout is 11 seconds.
+
+| Live report (limit 5) | First label | Associations | Browser click to result |
+| --- | --- | ---: | ---: |
+| Production country | United States of America | 220,793 | 4.74 s |
+| Spoken language | English | 322,032 | 4.72 s |
+
+One live execution per family matched all seven fields and the order of all
+five rows in the original SQL output saved in `data/audit/stage2b_verify.log`.
+These are single observations. The comparison used archived reference results
+to avoid rerunning the two broad views. The language chart fit at 390px, with
+the exact table scrolling inside its region.
+
+All **97 focused app tests** passed. New fixtures also execute the original
+view and optimized query side by side for ties, multiple associations, unlinked
+labels, unknown values and zero popularity. All five reports are ready for review
+and Stage 4C can close.
+
+Files added: `app/templates/_analytics_reports.html`, `app/templates/analytics_index.html`,
+`app/templates/analytics_associations.html` and `tests/test_app_associations.py`.
+Files updated: `app/analytics.py`, `app/routes.py`, `app/static/analytics_counts.js`,
+`app/templates/_analytics_nav.html`, `app/templates/base.html`, `README.md`
+and this status record.
+
+## Stage 4C-2 complete — company and financial analytics
+
+The analytics navigation now offers Genre Trends, Company Analytics and Financial
+Analytics. Each aggregate runs on form submission. The company report uses the
+optimized count-first SELECT from `sql/queries/company_comparisons.sql` with
+minimum count 1 and limit 5. It ranks accepted associations by count descending
+and company ID ascending. Rating aggregates require a known rating and at least
+100 votes. The BBC label ranked first in the live check with 3,603 associations.
+
+The financial report uses `sql/queries/financial_year_analysis.sql` against
+`v_financial_year_analytics`. Its default is 2018 through 2020. Ranges include
+the start year, exclude the end year and span at most 20 years. The chart counts
+known budgets and revenues independently. Tables preserve exact reported amounts,
+SQL NULLs and the view's positive-pair differences and mean per-movie ROI ratio.
+The source leaves currency unspecified. The existing genre label also follows the
+range contract: 2010 through 2020 includes 11 years and excludes 2021.
+
+| Live read-only check | Rows × columns | Browser click to result | Stage 2 SELECT and fetch |
+| --- | --- | --- | --- |
+| Top five companies | 5 × 11 | 2.67 s | 2.22 s |
+| Financial years 2018–2020 | 3 × 16 | 6.65 s | 6.30 s |
+
+Every displayed value and row order matched the respective Stage 2 SELECT with
+identical parameters. These are single observations. Aggregation time can vary
+with the data and server load. Both queries retain the 10-second execution cap
+and 11-second cursor read timeout. Both database health checks passed.
+
+All **93 focused application tests** passed, including eight new tests. The live
+financial chart fit a 390px mobile viewport, with wider tables scrolling inside
+their containers. Both report scripts retained the table fallback when Chart.js
+was missing or failed to initialize.
+
+Changed files (relative to the project root):
+
+- `app/analytics.py`, `app/routes.py` and `app/static/app.css`
+- `app/templates/analytics.html` and new `analytics_comparisons.html`,
+  `_analytics_nav.html`, `_analytics_years.html` and `_analytics_chart.html` in the same directory
+- `app/static/genre_year.js` renamed and extended as `app/static/analytics_counts.js`
+- New `tests/test_app_company_financial.py`, plus `README.md` and this status record
+
+## Stage 4C-1 complete — genre/year analytics
+
+`GET /analytics` loads genre choices. Submitting the form runs the SELECT from
+`sql/queries/genre_trends.sql` against `v_genre_year_analytics`, binding the
+exact genre name, inclusive start year, exclusive end year and limit of 20.
+A 20-year maximum fits every possible group for the selected genre. The range
+excludes the view's NULL-year bucket. SQL orders observed groups by year then ID.
+The view supplies counts and averages, including known popularity and known
+ratings from movies with at least 100 votes. NULL averages display as unavailable.
+
+Chart.js 4.5.1 is served locally on results pages. Its bar chart receives only
+the returned years and integer counts via Jinja JSON. The accessible HTML table
+retains exact decimal values and remains usable with scripting disabled. The
+local bundle and MIT license came from the integrity-verified npm distribution.
+The integration uses the [Chart.js script-tag build](https://www.chartjs.org/docs/latest/getting-started/integration.html).
+
+All **85 focused tests** passed (78 previous and seven analytics tests). The live
+Action dashboard for 2010 through 2020 displayed 11 groups in 3.47 seconds from
+click to browser result. All eight columns and the order matched an independent
+Stage 2 reference SELECT, which took 3.08 seconds to execute and fetch.
+The mobile chart fit at 390px and the table scrolled within the page. Both
+database health checks passed. These timings describe single runs. Output limits
+bound the returned groups, while underlying join and grouping costs vary by genre.
+The server execution cap is 10 seconds and the cursor read timeout is 11 seconds.
+
+Added `app/analytics.py`, `app/templates/analytics.html`, `app/static/genre_year.js`,
+`app/static/vendor/chartjs-4.5.1/` (bundle and license), and
+`tests/test_app_analytics.py`. Updated `app/routes.py`, `app/presentation.py`,
+`app/templates/base.html`, `app/static/app.css`, the README and this status record.
+Stage 4C-1 is ready for review.
+
+## Stage 4B-3 complete — discovery integration
+
+The homepage offers title search, genre/date filtering, Top Rated and Highest
+Revenue directly. The main navigation highlights the active discovery page.
+Connection status is available from the footer and from service errors. A
+shared error notice gives filter users a route back to usable genre choices;
+an empty lookup offers title search. Search and filter results use the same
+vote-count formatting as rankings. This stage changed presentation only.
+
+All **78 focused application tests passed**, including the prior database
+contract coverage and a new empty-genre recovery check. Live browser journeys
+from the homepage through each discovery mode to a profile and back restored
+the exact ordered IDs and query parameters. The Inception title search had seven
+matches, the one-day Action filter had two, and both rankings had twenty.
+Browser Back/Forward worked and the homepage fit a 390px mobile viewport.
+Live checks covered empty search results, invalid search/filter inputs, invalid
+and missing profiles, and both database health probes. Database outage behavior
+was exercised with test doubles. Stage 4B is ready for closeout.
+
+Changed templates: `base.html`, `index.html`, `movies.html`, `movie_filters.html`,
+`rankings.html`, `_movie_results.html`. Added `_discovery_error.html` and removed
+the redundant `_discovery_nav.html`. Also updated `app/static/app.css`,
+`tests/test_app.py`, `tests/test_app_filters.py` and this status record.
+
+## Stage 4B-2 complete — movie rankings
+
+`/rankings` serves one of two read-only MySQL lists. Top Rated binds a rating
+floor of 0.000, a minimum of 100 votes and a limit of 20. Ties use vote count
+descending and then TMDB ID ascending. Highest Revenue requires positive revenue
+and sorts by revenue then ID, both descending, with the same limit. The original
+Stage 2 SELECTs provide the projections and NULL handling. Profiles preserve
+the ranking in their return link.
+
+All 77 focused tests passed, including 10 ranking tests. Live checks matched
+every projected field and the order of all 20 rows in each original SQL query.
+Plain EXPLAIN showed the optimizer selecting `idx_movie_rating_votes_id` and
+`idx_movie_revenue` respectively. The first movie from each list opened its
+MongoDB profile. The narrow-screen revenue table fit the viewport. Both health
+probes and the existing title and genre/date searches passed after a local restart.
+
+Added `app/rankings.py`, `app/templates/rankings.html` and
+`tests/test_app_rankings.py`. Updated `app/routes.py`, navigation in `base.html`,
+the back links in `movie_profile.html` and `profile_error.html`, `app/static/app.css`,
+the README and this status. Stage 4B-2 is ready for review.
+
+## Stage 4B-1 complete — local startup and genre/date filters
+
+The local launcher reads the repository's Git-ignored `.env` through python-dotenv.
+Explicit environment values win, and supplying factory test configuration skips the
+file. The example has blank credential fields. The launcher checks port 5000 before
+starting Flask on loopback. See the [startup instructions](../README.md).
+
+`/movies/filter` loads the Genre lookup, requires one of its stable IDs, and uses
+bound parameters for the Stage 2 genre/date join. Either date is optional. Results
+use known release dates, include the start, exclude the end, and sort by descending
+release date then TMDB ID. At most 20 rows link to MongoDB profiles. The back link
+restores the filter. Broad joins can time out. The live Action example exceeded a
+two-second cap and completed in about 3.3 seconds with a five-second query cap and
+a six-second cursor read timeout.
+
+All 67 focused tests passed (42 previous, 17 filter, 8 configuration/startup).
+An independent local restart passed both health checks. The live dropdown had
+19 genres. Action on 15 July 2010 returned two movies in ID order, including
+Inception (27205). Opening the profile and returning restored both results.
+The empty-range check, title search, and narrow-screen layout also passed.
+Verification used read-only queries. Work stopped at Stage 4B-1.
+
+Files added: `run_app.py`, `app/filters.py`, three discovery templates
+(`movie_filters.html`, `_discovery_nav.html`, `_movie_results.html`), and
+`tests/test_app_config.py` / `tests/test_app_filters.py`. Files updated:
+`app/__init__.py`, `app/config.py`, `app/db.py`, `app/routes.py`, four templates
+(`base.html`, `movies.html`, `movie_profile.html`, `profile_error.html`),
+`app/static/app.css`, `requirements.txt`, `.env.example`, the README and this status.
+
+## Stage 4A-3 closeout (historical)
+
+MySQL search results now link by original TMDB ID to `/movies/<movie_id>` profiles
+retrieved from MongoDB with a bounded BSON Int64 `_id` lookup. The responsive
+profile includes exact ratings/finances, UTC dates, embedded relationships and
+expandable preserved source metadata. Missing values and ambiguous companies are
+handled without inventing data; invalid/missing/unavailable profiles return safe
+400/404/503 pages. Search semantics and database connections remain unchanged.
+
+All 42 focused application tests passed, including the existing 26. Live search →
+Inception profile → search navigation, a sparse profile, Dear Ex's AMBIGUOUS company
+provenance, validation and both health checks passed. Desktop/mobile layouts were
+reviewed. See [implementation, file list and verification](stage4a3_profiles.md).
+Stage 4A is ready for completion and integration review. Stage 4B has not started.
+No database/dependency changes, historical imports/tests, commit or push occurred;
+pre-existing uncommitted work was retained.
+
+## Stage 4A-2 closeout (historical)
+
+Read-only MySQL title-prefix search is available at `/movies`, with a homepage
+entrypoint, responsive Jinja2 results, parameterized queries and a fixed 20-row
+limit. Stage 2 escaping, collation, projection and title/ID ordering are preserved.
+Blank input never queries; input length and execution time are bounded. No new
+dependencies, database objects or write operations were introduced.
+
+All 26 focused application tests passed. After the user restarted Flask in their
+credential-bearing PowerShell session, live searches and both `/health` checks
+passed. `Star` returned 20 rows, `Inception` seven; symbol escaping, collation
+equivalence, validation and desktop/mobile display were verified. See
+[implementation and verification](stage4a2_search.md). Stage 4A-3 is not implemented;
+MongoDB profiles, analytics, CRUD and cross-database comparisons remain deferred.
+No commit or push was made, and the pre-existing uncommitted work was preserved.
+
+## Stage 4A-1 closeout (historical)
+
+The Flask/Jinja2/Bootstrap application foundation is implemented under `app/`.
+Homepage and read-only `/health` route are available; search, dashboards and CRUD
+remain unimplemented. The existing `.venv` is reused with Flask 3.1.3,
+mysql-connector-python 9.7.0 and unchanged PyMongo 4.19.0. Twelve focused application
+tests passed; localhost HTTP startup and MongoDB ping were verified. MongoDB was
+restarted with its existing storage after finding it stopped. MySQL84 is running,
+but Python connectivity awaits locally supplied application credentials.
+See [startup instructions, verification and limitations](stage4a1_application.md).
+
+Stages 1–3 are already committed at `91346b6`; older closeout text below describes
+the state before that commit. The pre-existing untracked `stage4_handoff.md` was
+preserved. No Stage 4 commit/push, database record/schema changes, ETL/import rerun
+or Stage 4A-2 implementation was performed.
 
 ## Objective and approved architecture
 
@@ -10,7 +313,9 @@ genre/company/country/spoken-language associations in nine base tables. MongoDB
 stores the same cleaned movie snapshot with embedded associations and preserved
 semi-structured/text source content. Its approved model and full import are complete.
 No Data Warehouse, materialized tables or caching system
-has been introduced. Application/dashboard work is not implemented here.
+has been introduced. The application foundation now uses Flask, Jinja2 and
+Bootstrap 5, with MySQL title-prefix search and MongoDB movie profiles.
+Chart.js and analytics are deferred.
 
 ## Completed milestones
 
@@ -140,7 +445,7 @@ has been introduced. Application/dashboard work is not implemented here.
   No code/name mapping is inferred. MongoDB keywords remain unsplit source text;
   no SQL keyword tables or invented boundaries were added.
 
-## Current state and next stage
+## Stage 3 closeout state (historical; see latest update above)
 
 **Stage 3 closeout is complete and ready for the user's Git commit.
 MongoDB has the original `_id_` index plus three retained secondary

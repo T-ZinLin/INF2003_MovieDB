@@ -1,0 +1,5 @@
+# Stage 4 application; reuse the existing project .venv.
+Flask==3.1.3
+mysql-connector-python==9.7.0
+pymongo==4.19.0
+python-dotenv==1.2.4

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Connection status{% endblock %}
+{% block content %}
+<p class="eyebrow">Application foundation / Read-only checks</p>
+<h1 class="status-title">Connection status</h1>
+<p class="lead mt-3">Each visit checks both services. These probes do not read or change movie records.</p>
+<div class="row g-4 my-4">
+  {% for check in checks %}
+  <section class="col-md-6" aria-labelledby="service-{{ loop.index }}">
+    <div class="service-panel h-100">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+        <h2 class="h3 mb-0" id="service-{{ loop.index }}">{{ check.name }}</h2>
+        <span class="badge {{ 'text-bg-success' if check.status == 'ok' else 'text-bg-warning' }}">{{ 'Connected' if check.status == 'ok' else 'Configuration required' if check.status == 'configuration_required' else 'Unavailable' }}</span>
+      </div>
+      <p class="mb-0">{{ check.message }}</p>
+    </div>
+  </section>
+  {% endfor %}
+</div>
+<p class="small">A successful probe confirms connectivity only. It does not validate collection contents, movie counts or permissions for future queries.</p>
+<div class="d-flex flex-wrap gap-3 align-items-center">
+  <a class="btn btn-dark" href="{{ url_for('main.health') }}">Check again</a>
+  <a href="{{ url_for('main.index') }}">Return home</a>
+</div>
+{% endblock %}

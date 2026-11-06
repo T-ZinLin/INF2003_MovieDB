@@ -1,0 +1,6 @@
+<nav class="discovery-nav d-flex flex-wrap gap-3 mb-4" aria-label="Analytics reports">
+  {% from "_analytics_reports.html" import reports %}
+  {% for key, label, description in reports %}
+    <a href="{{ url_for('main.analytics', family=key) }}" {% if family == key %}aria-current="page"{% endif %}>{{ label }}</a>
+  {% endfor %}
+</nav>

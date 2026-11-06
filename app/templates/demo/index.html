@@ -1,0 +1,17 @@
+{% extends "demo/layout.html" %}
+{% from "demo/_macros.html" import status %}
+{% block title %}Demo movies{% endblock %}
+{% block demo_content %}
+<h1 class="status-title">Demo <em>movies.</em></h1>
+<p class="lead mt-3">Manage your demonstration movies and check when their MongoDB profiles catch up.</p>
+<a class="btn btn-dark" href="{{ url_for('demo.create') }}">Create movie</a>
+<section class="mt-5" aria-labelledby="records"><h2 class="h4" id="records">Movie register</h2>
+{% if rows %}<ul class="movie-list list-unstyled">{% for row in rows %}
+  <li class="movie-result py-3">
+    <h3 class="movie-title h5"><a href="{{ url_for('demo.detail', movie_id=row.movie_id) }}">{{ row.title if not row.is_deleted else 'Deleted movie · ' ~ row.movie_id }}</a></h3>
+    <p class="mb-2">{% if not row.is_deleted %}Release date: {{ row.release_date|profile_value }} · {% endif %}Revision {{ row.revision }} · {{ status(row) }}</p>
+    {% if not row.is_deleted %}<a href="{{ url_for('demo.edit', movie_id=row.movie_id) }}" aria-label="Edit {{ row.title }}">Edit movie</a>{% endif %}
+  </li>{% endfor %}</ul>
+{% else %}<p class="search-note">No demo movies on this page.</p>{% endif %}
+{% if more %}<a href="{{ url_for('demo.index', after=rows[-1].movie_id) }}">Next 20 records →</a>{% endif %}
+</section>{% endblock %}

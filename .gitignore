@@ -33,7 +33,15 @@ __pycache__/
 *.sql.xz
 *.dump
 *.bak
-/movie_industry_db.sql
+movie_industry_db.sql
+movie_demo.sql
+
+# Persistent local demo storage/credentials, including copies inside the repo.
+INF2003-demo-mongo-data/
+INF2003-demo-credentials/
+mongo-admin.xml
+WiredTiger*
+*.wt
 
 # MongoDB dumps and disposable SQLite/BSON preparation, wherever generated.
 /dump/

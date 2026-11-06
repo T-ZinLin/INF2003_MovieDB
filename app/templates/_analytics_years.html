@@ -1,0 +1,8 @@
+    <div class="col-12 col-sm-6 col-md">
+      <label class="form-label fw-semibold" for="year-start">From year (included)</label>
+      <input class="form-control" id="year-start" name="year_start" type="number" min="1000" max="9999" step="1" value="{{ start }}" required aria-describedby="year-help">
+    </div>
+    <div class="col-12 col-sm-6 col-md">
+      <label class="form-label fw-semibold" for="year-end">Before year (excluded)</label>
+      <input class="form-control" id="year-end" name="year_end_exclusive" type="number" min="1001" max="10000" step="1" value="{{ end }}" required aria-describedby="year-help">
+    </div>

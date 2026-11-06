@@ -1,0 +1,22 @@
+{% extends "demo/layout.html" %}
+{% from "demo/_macros.html" import status, facts, csrf with context %}
+{% block title %}{{ row.title or 'Deleted movie' }} · Demo movies{% endblock %}
+{% block demo_content %}
+<h1 class="status-title movie-title">{{ row.title or 'Deleted movie' }}</h1>
+<p class="movie-id">Demo ID {{ row.movie_id }} · Revision {{ row.revision }}</p>
+<p class="search-note"><strong>{{ 'Profile needs verification' if issue else status(row) }}</strong> · Last acknowledged revision: {{ row.synced_revision }}</p>
+<div class="row g-3 my-3">
+  <section class="col-md-6"><div class="profile-panel h-100"><h2 class="h4">MySQL record</h2>
+  {% if row.is_deleted %}<p>The movie was deleted. Its ID remains reserved.</p>{% else %}
+    {{ facts(row.title, row.release_date, row.budget, row.vote_average) }}
+    <div class="d-flex align-items-center gap-3"><a class="btn btn-dark" href="{{ url_for('demo.edit', movie_id=row.movie_id) }}">Edit movie</a><a href="{{ url_for('demo.delete', movie_id=row.movie_id) }}">Delete movie</a></div>
+  {% endif %}</div></section>
+  <section class="col-md-6"><div class="profile-panel h-100"><h2 class="h4">MongoDB demo profile</h2>
+  {% if issue %}<p class="alert alert-warning">{{ issue }}</p>
+  {% elif row.is_deleted %}<p>The demo profile is hidden. Synchronising the deletion preserves a tombstone for this ID.</p>
+  {% elif profile %}<p>Verified profile revision {{ profile.revision }}.</p>
+    {{ facts(profile.title, profile.release_date|utc_date, profile.financials.budget, profile.ratings.vote_average) }}
+  {% else %}<p>No acknowledged profile for this revision.</p>{% endif %}
+  <form method="post" action="{{ url_for('demo.retry', movie_id=row.movie_id) }}">{{ csrf() }}<button class="btn btn-outline-dark" type="submit">Retry synchronisation</button></form>
+  </div></section>
+</div>{% endblock %}

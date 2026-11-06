@@ -1,0 +1,56 @@
+# Movie Industry Intelligence Platform
+
+SIT INF2003 Database Systems project. Discover movies by title or genre in MySQL
+and open their MongoDB profiles using the original TMDB IDs.
+
+```powershell
+Set-Location -LiteralPath 'C:\UNI WORK\INF2003_MovieDB'
+& '.\.venv\Scripts\python.exe' -m pip install -r requirements.txt
+& '.\.venv\Scripts\python.exe' run_app.py
+```
+
+Open <http://127.0.0.1:5000/>. The homepage works without database credentials.
+Use **Search movies** or open <http://127.0.0.1:5000/movies> to search by a literal
+title prefix, with up to 20 results. See the [search guide](docs/stage4a2_search.md)
+for semantics and verified examples. Click a movie title to open its MongoDB profile
+using the original TMDB ID; the back link retains your search. See the
+[profile and Stage 4A completion report](docs/stage4a3_profiles.md).
+Open [Genre & dates](http://127.0.0.1:5000/movies/filter) to choose a genre and
+optional release dates. The start is inclusive and the end is exclusive.
+
+**Demo movies:** Normal startup shows a deployment approval notice at
+`/demo-movies`. To try create, edit, delete and sync recovery locally, run
+`& '.\.venv\Scripts\python.exe' tests\verify_separate_demo.py --serve`, then open
+[the disposable Option B demo](http://127.0.0.1:5003/demo-movies). Ctrl+C ends the
+session and discards its synthetic catalogue and demo data. The
+[Stage 4D-4 setup guide](docs/stage4d4_separate_demo.md) covers the approved-target launcher and recovery.
+
+[Rankings](http://127.0.0.1:5000/rankings) shows up to 20 movies by rating
+(at least 100 votes) or positive reported revenue. Select a title to open its
+MongoDB profile and use the back link to return to the selected list.
+
+The [analytics landing page](http://127.0.0.1:5000/analytics/reports) links to five reports.
+[Genre Trends](http://127.0.0.1:5000/analytics) shows release counts by genre and
+year. [Company Analytics](http://127.0.0.1:5000/analytics/company) compares the
+five company labels with the most accepted movie associations.
+[Financial Analytics](http://127.0.0.1:5000/analytics/financial) charts budget and
+revenue coverage by release year and gives exact financial figures in tables.
+[Production Country Analytics](http://127.0.0.1:5000/analytics/country) and
+[Spoken Language Analytics](http://127.0.0.1:5000/analytics/language) rank the
+five stored labels with the most linked movies across all dates.
+Select a report and submit its form to run the analysis. Both year-based forms
+include the start year, exclude the end year and allow up to 20 years.
+
+For a fresh installation, copy `.env.example` to the Git-ignored `.env` in the
+repository root and fill in the existing `MYSQL_USER` and `MYSQL_PASSWORD` locally.
+Keep both credential fields blank in the example. The launcher reads the local
+file at startup, with explicit process environment variables taking precedence.
+Test configurations skip the file. Restart Flask after editing local settings.
+If port 5000 is occupied, the launcher exits and leaves the listener alone.
+Use [connection status](http://127.0.0.1:5000/health) to check both databases.
+
+MongoDB runs as a local user process. After a reboot, follow the
+[MongoDB restart instructions](docs/mongodb_setup.md) if its health check fails. See
+[project status](docs/project_status.md) for completed database milestones and
+[ETL documentation](README_ETL.md) for the historical data pipeline. Do not rerun
+ETL, imports or schema creation against the completed deployment.

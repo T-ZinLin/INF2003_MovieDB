@@ -1,0 +1,10 @@
+{
+  "createRole": "demoProjector",
+  "privileges": [
+    {
+      "resource": {"db": "movie_demo", "collection": "demo_profiles"},
+      "actions": ["find", "insert", "update"]
+    }
+  ],
+  "roles": []
+}

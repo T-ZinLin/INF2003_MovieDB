@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "_analytics_reports.html" import reports %}
+{% block title %}Movie analytics{% endblock %}
+{% block content %}
+<h1 class="status-title">Movie <em>analytics.</em></h1>
+<p class="lead mb-5">Choose a report to explore the movie catalogue.</p>
+<nav class="discovery-grid" aria-label="Analytics reports">
+  {% for key, label, description in reports %}
+  <article>
+    <h2 class="h4"><a href="{{ url_for('main.analytics', family=key) }}">{{ label }}</a></h2>
+    <p>{{ description }}</p>
+  </article>
+  {% endfor %}
+</nav>
+{% endblock %}

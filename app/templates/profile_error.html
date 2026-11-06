@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<p class="eyebrow">Movie profile · {{ status_code }}</p>
+<h1 class="status-title">{{ heading }}</h1>
+<p class="lead mt-4">{{ message }}</p>
+<div class="d-flex flex-wrap gap-3 align-items-center mt-4">
+  <a class="btn btn-dark" href="{{ back_url }}">Back to {{ back_label }}</a>
+  {% if status_code == 503 %}<a href="{{ url_for('main.health') }}">Connection status</a>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% macro csrf() %}<input type="hidden" name="csrf" value="{{ session.demo_csrf }}">{% endmacro %}
+{% macro status(row) -%}
+{% if row.is_deleted %}Deleted · {% endif %}{{ 'Synchronised' if row.revision == row.synced_revision else 'Pending synchronisation' }}
+{%- endmacro %}
+{% macro facts(title, released, budget, rating) %}
+<dl class="profile-facts profile-fact">
+  <div><dt>Title</dt><dd>{{ title }}</dd></div>
+  <div><dt>Release date</dt><dd>{{ released|profile_value }}</dd></div>
+  <div><dt>Budget</dt><dd>{{ budget|profile_value }}</dd></div>
+  <div><dt>Vote average</dt><dd>{{ rating|profile_value }}</dd></div>
+</dl>
+{% endmacro %}

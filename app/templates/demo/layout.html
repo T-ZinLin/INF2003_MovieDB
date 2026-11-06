@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<p class="eyebrow mb-2">Local demonstration</p>
+{% if request.endpoint != 'demo.index' %}<p><a href="{{ url_for('demo.index') }}">← Demo movie list</a></p>{% endif %}
+{% for category, text in get_flashed_messages(with_categories=true) %}
+<p class="alert alert-{{ category }}" role="status">{{ text }}</p>
+{% endfor %}
+{% if error %}<p class="alert alert-danger" role="alert">{{ error }}</p>{% endif %}
+{% block demo_content %}{% endblock %}
+{% endblock %}

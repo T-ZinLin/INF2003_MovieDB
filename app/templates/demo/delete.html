@@ -1,0 +1,11 @@
+{% extends "demo/layout.html" %}
+{% from "demo/_macros.html" import csrf with context %}
+{% block title %}Confirm deletion · Demo movies{% endblock %}
+{% block demo_content %}
+<h1 class="status-title">Delete movie</h1>
+<form class="search-form filter-form mt-4" method="post">
+  {{ csrf() }}<input type="hidden" name="revision" value="{{ revision|default(row.revision) }}">
+  <p class="movie-title">Delete <strong>{{ row.title }}</strong> (demo ID {{ row.movie_id }})? Its profile will be hidden and this ID cannot be reused.</p>
+  <label><input type="checkbox" name="confirm" value="delete" required> I confirm deletion of this movie.</label>
+  <div class="d-flex gap-3 align-items-center mt-4"><button class="btn btn-danger" type="submit">Delete movie</button><a href="{{ url_for('demo.detail', movie_id=row.movie_id) }}">Keep movie</a></div>
+</form>{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Search movies{% endblock %}
+{% block content %}
+<h1 class="status-title">Search <em>movies.</em></h1>
+<p class="lead mt-3">Search for movies by the beginning of their title.</p>
+{% if error %}{% include "_discovery_error.html" %}{% endif %}
+
+<form action="{{ url_for('main.movies') }}" method="get" class="search-form my-4" role="search">
+  <label for="title-prefix" class="form-label fw-semibold">Movie title prefix</label>
+  <div class="d-flex flex-column flex-sm-row gap-2">
+    <input id="title-prefix" name="q" type="search" class="form-control form-control-lg"
+           value="{{ prefix }}" placeholder="Try Star or Inception" maxlength="{{ max_prefix_length }}"
+           {% if status_code == 400 %}aria-invalid="true"{% endif %}
+           aria-describedby="search-help{% if error %} discovery-error{% endif %}">
+    <button type="submit" class="btn btn-dark px-4">Search</button>
+  </div>
+  <p id="search-help" class="form-text mb-0">Up to {{ result_limit }} matches, ordered by title. Symbols such as % and _ are treated as text.</p>
+</form>
+
+{% if not error %}<section aria-labelledby="results-heading" class="search-results mt-5">
+  <h2 id="results-heading" class="h3">Search results</h2>
+  {% if not searched %}
+  <p class="search-note">Enter a movie title prefix above to begin.</p>
+  {% elif not matches %}
+  <p class="search-note">No movies match “{{ prefix }}”. Try a different title prefix.</p>
+  {% else %}
+  <p class="search-summary">Showing {{ matches|length }} {{ 'match' if matches|length == 1 else 'matches' }} for “{{ prefix }}”.
+    {% if matches|length == result_limit %}Only the first {{ result_limit }} are shown. Use a longer prefix to narrow your search.{% endif %}
+  </p>
+  {% include "_movie_results.html" %}
+  {% endif %}
+</section>{% endif %}
+{% endblock %}

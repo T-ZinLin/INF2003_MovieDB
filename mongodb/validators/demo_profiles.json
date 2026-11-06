@@ -1,0 +1,38 @@
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": ["_id", "app_owned", "revision", "is_deleted"],
+    "properties": {
+      "_id": {"bsonType": "long", "minimum": {"$numberLong": "4611686018427387904"}},
+      "app_owned": {"enum": [true]},
+      "revision": {"bsonType": "long", "minimum": 1},
+      "is_deleted": {"bsonType": "bool"}
+    },
+    "oneOf": [
+      {
+        "required": ["title", "release_date", "financials", "ratings"],
+        "properties": {
+          "is_deleted": {"enum": [false]},
+          "title": {"bsonType": "string", "minLength": 1, "maxLength": 500},
+          "release_date": {"bsonType": ["date", "null"]},
+          "financials": {
+            "bsonType": "object", "required": ["budget"],
+            "properties": {"budget": {"bsonType": ["long", "null"], "minimum": 1}}
+          },
+          "ratings": {
+            "bsonType": "object", "required": ["vote_average"],
+            "properties": {"vote_average": {"bsonType": ["decimal", "null"], "minimum": 0, "maximum": 10}}
+          }
+        }
+      },
+      {
+        "properties": {
+          "is_deleted": {"enum": [true]},
+          "financials": {"bsonType": "object", "not": {"required": ["budget"]}},
+          "ratings": {"bsonType": "object", "not": {"required": ["vote_average"]}}
+        },
+        "not": {"anyOf": [{"required": ["title"]}, {"required": ["release_date"]}]}
+      }
+    ]
+  }
+}

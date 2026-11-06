@@ -1,0 +1,6 @@
+{% extends "demo/layout.html" %}
+{% block title %}{{ heading }} · Demo movies{% endblock %}
+{% block demo_content %}
+<h1 class="status-title">{{ heading }}</h1><p class="search-note mt-4" role="alert">{{ notice }}</p>
+{% if movie_id %}<a href="{{ url_for('demo.detail', movie_id=movie_id) }}">Reload movie</a>{% endif %}
+{% endblock %}

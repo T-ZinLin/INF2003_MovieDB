@@ -1,0 +1,11 @@
+{% extends "demo/layout.html" %}
+{% block title %}Demo movies{% endblock %}
+{% block demo_content %}
+<h1 class="status-title">Demo <em>movies.</em></h1>
+<p class="lead mt-3">A separate workspace for creating and editing demonstration movies.</p>
+<section class="profile-panel mt-4" aria-labelledby="approval">
+  <h2 id="approval" class="h4">Awaiting database deployment approval</h2>
+  <p>Editing is disabled in this application. The local demonstration uses disposable databases.</p>
+  <a href="{{ url_for('main.movies') }}">Search the imported movie catalogue</a>
+</section>
+{% endblock %}

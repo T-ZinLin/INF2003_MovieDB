@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="hero mb-4" aria-labelledby="page-title">
+  <h1 id="page-title">Movie Industry<br><em>Intelligence.</em></h1>
+  <p class="lead mt-4 mb-0">Explore films by title, genre, rating or reported revenue. Open any result to see its story, production details and source information.</p>
+</header>
+<section class="discovery-grid" aria-label="Explore the movie catalogue">
+  <article>
+    <h2 class="h3"><a href="{{ url_for('main.movies') }}">Search movies</a></h2>
+    <p>Know the beginning of a title? Find matching films and compare their release dates.</p>
+  </article>
+  <article>
+    <h2 class="h3"><a href="{{ url_for('main.movie_filters') }}">Genre &amp; dates</a></h2>
+    <p>Choose a genre and an optional date range to browse releases, newest first.</p>
+  </article>
+  <article>
+    <h2 class="h3">Rankings</h2>
+    <p>Explore the catalogue’s highest ratings and reported revenues.</p>
+    <div class="d-flex flex-wrap gap-3">
+      <a href="{{ url_for('main.rankings', ranking='top-rated') }}">Top Rated</a>
+      <a href="{{ url_for('main.rankings', ranking='highest-revenue') }}">Highest Revenue</a>
+    </div>
+  </article>
+</section>
+{% endblock %}

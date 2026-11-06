@@ -1,0 +1,17 @@
+{% extends "demo/layout.html" %}
+{% from "demo/_macros.html" import csrf with context %}
+{% set action = 'Edit movie' if row else 'Create movie' %}
+{% block title %}{{ action }} · Demo movies{% endblock %}
+{% block demo_content %}
+<h1 class="status-title">{{ action }}</h1>
+<p class="lead mt-3">{% if row %}Editing revision {{ values.get('revision', '') }}.{% else %}The movie ID is assigned automatically.{% endif %} Only the title is required.</p>
+<form class="search-form filter-form mt-4" method="post">
+  {{ csrf() }}
+  {% if row %}<input type="hidden" name="revision" value="{{ values.get('revision', '') }}">{% else %}<input type="hidden" name="reservation" value="{{ reservation }}">{% endif %}
+  <div class="row g-3">
+    <div class="col-12"><label class="form-label" for="title">Title</label><input class="form-control" id="title" name="title" value="{{ values.get('title', '') }}" required maxlength="500"></div>
+    <div class="col-md-4"><label class="form-label" for="release_date">Release date</label><input class="form-control" type="date" min="1000-01-01" max="9999-12-31" id="release_date" name="release_date" value="{{ values.get('release_date') or '' }}"></div>
+    <div class="col-md-4"><label class="form-label" for="budget">Budget</label><input class="form-control" inputmode="numeric" id="budget" name="budget" value="{{ values.get('budget') or '' }}" aria-describedby="budget-help"><small id="budget-help">Positive whole amount</small></div>
+    <div class="col-md-4"><label class="form-label" for="vote_average">Vote average</label><input class="form-control" type="number" min="0" max="10" step="0.001" id="vote_average" name="vote_average" value="{{ values.get('vote_average') if values.get('vote_average') is not none else '' }}" aria-describedby="vote-help"><small id="vote-help">0–10, up to three decimal places</small></div>
+  </div><div class="d-flex gap-3 align-items-center mt-4"><button class="btn btn-dark" type="submit">{{ 'Save changes' if row else action }}</button><a href="{{ url_for('demo.detail', movie_id=row.movie_id) if row else url_for('demo.index') }}">Cancel</a></div>
+</form>{% endblock %}

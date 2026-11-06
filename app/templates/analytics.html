@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Genre and year analytics{% endblock %}
+{% block content %}
+{% include "_analytics_nav.html" %}
+<h1 class="status-title">Movie releases <em>by year.</em></h1>
+<p class="lead">Explore how many movies a genre released each year, with their average popularity and audience rating.</p>
+{% if error %}{% include "_discovery_error.html" %}{% endif %}
+{% if genres %}
+<form method="post" action="{{ url_for('main.analytics') }}" class="search-form filter-form my-4">
+  <div class="row g-3">
+    <div class="col-12 col-md-5">
+      <label class="form-label fw-semibold" for="analytics-genre">Genre</label>
+      <select class="form-select" id="analytics-genre" name="genre" required>
+        <option value="">Choose a genre</option>
+        {% for option in genres %}<option value="{{ option.name }}"{% if option.name == genre %} selected{% endif %}>{{ option.name }}</option>{% endfor %}
+      </select>
+    </div>
+    {% include "_analytics_years.html" %}
+  </div>
+  <p class="form-text mt-3" id="year-help">Choose up to {{ year_limit }} years. For 2010 through 2020, enter 2010 and 2021.</p>
+  <button type="submit" class="btn btn-dark">Run analysis</button>
+</form>
+{% elif not error %}<p class="search-note">There are no genre choices available.</p>{% endif %}
+
+{% if submitted and not error %}
+<section aria-labelledby="trend-title">
+  <h2 id="trend-title" class="h3">{{ genre }} releases, {{ start }}–{{ end|int - 1 }}</h2>
+  {% if rows %}
+  <p>Only years with dated releases appear.</p>
+  {% include "_analytics_chart.html" %}
+  <div class="table-responsive mt-4" role="region" tabindex="0" aria-labelledby="yearly-table-caption">
+    <table class="ranking-list w-100">
+      <caption id="yearly-table-caption" class="caption-top">Yearly figures for {{ genre }} (genre ID {{ rows[0].genre_id }}). Rating averages include movies with a known rating and at least 100 votes. Popularity averages include movies with known popularity.</caption>
+      <thead><tr><th scope="col">Release year</th><th scope="col">Movies</th><th scope="col">Movies with popularity</th><th scope="col">Average popularity</th><th scope="col">Eligible rated movies</th><th scope="col">Average rating / 10</th></tr></thead>
+      <tbody>{% for row in rows %}
+        <tr><th scope="row">{{ row.release_year }}</th><td>{{ row.movie_count|profile_value }}</td><td>{{ row.popularity_known_movie_count|profile_value }}</td><td>{{ row.avg_popularity|profile_value }}</td><td>{{ row.rated_movie_count_min100|profile_value }}</td><td>{{ row.avg_rating_min100|profile_value }}</td></tr>
+      {% endfor %}</tbody>
+    </table>
+  </div>
+  {% else %}<p class="search-note">No dated releases match this genre and year range.</p>{% endif %}
+</section>
+{% endif %}
+{% endblock %}

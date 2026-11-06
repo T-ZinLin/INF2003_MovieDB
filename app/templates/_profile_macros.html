@@ -1,0 +1,19 @@
+{% macro fact(label, value, date=false) -%}
+<div class="profile-fact">
+  <dt>{{ label }}</dt>
+  <dd>{{ value|utc_date if date else value|profile_value }}</dd>
+</div>
+{%- endmacro %}
+
+{% macro relationships(label, entries, empty_message='No accepted associations recorded.') -%}
+<section class="profile-panel h-100">
+  <h3 class="h5 mb-3">{{ label }}</h3>
+  {% if entries is undefined or entries is none %}
+  <p class="mb-0">{{ entries|profile_value }}</p>
+  {% elif entries %}
+  <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0">
+    {% for entry in entries %}<li class="profile-label">{{ entry.name|profile_value }}</li>{% endfor %}
+  </ul>
+  {% else %}<p class="mb-0">{{ empty_message }}</p>{% endif %}
+</section>
+{%- endmacro %}

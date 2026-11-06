@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Filter movies{% endblock %}
+{% block content %}
+<h1 class="status-title">Browse by <em>genre and date.</em></h1>
+{% if error %}{% include "_discovery_error.html" %}{% endif %}
+
+{% if genres %}
+<form action="{{ url_for('main.movie_filters') }}" method="get" class="search-form filter-form my-4" aria-label="Filter movies">
+  <div class="row g-3">
+    <div class="col-12 col-md-5">
+      <label for="genre" class="form-label fw-semibold">Genre</label>
+      <select id="genre" name="genre_id" class="form-select form-select-lg" required aria-describedby="filter-help">
+        <option value="">Choose a genre</option>
+        {% for genre in genres %}
+        <option value="{{ genre.genre_id }}" {% if genre_id == genre.genre_id|string %}selected{% endif %}>{{ genre.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-12 col-sm-6 col-md">
+      <label for="release-start" class="form-label fw-semibold">Released on or after</label>
+      <input id="release-start" name="release_start" type="date" class="form-control form-control-lg"
+             min="1000-01-01" max="9999-12-31" value="{{ release_start }}" aria-describedby="date-help">
+    </div>
+    <div class="col-12 col-sm-6 col-md">
+      <label for="release-end" class="form-label fw-semibold">Released before</label>
+      <input id="release-end" name="release_end" type="date" class="form-control form-control-lg"
+             min="1000-01-01" max="9999-12-31" value="{{ release_end }}" aria-describedby="date-help">
+    </div>
+  </div>
+  <p id="date-help" class="form-text mt-3 mb-1">Dates are optional. The start date is included; the end date is excluded.</p>
+  <p id="filter-help" class="form-text">Only movies with a known release date are shown, newest first. Up to {{ result_limit }} matches.</p>
+  <div class="d-flex align-items-center gap-4 mt-4">
+    <button type="submit" class="btn btn-dark px-4">Find movies</button>
+    <a href="{{ url_for('main.movie_filters') }}">Clear filters</a>
+  </div>
+</form>
+{% elif not error %}
+<p class="search-note">There are no genre choices available. <a href="{{ url_for('main.movies') }}">Search movies by title</a>.</p>
+{% endif %}
+
+{% if not error and genres %}<section aria-labelledby="results-heading" class="search-results mt-5">
+  <h2 id="results-heading" class="h3">Filter results</h2>
+  {% if not selected %}
+  <p class="search-note">Choose a genre above to begin. Dates can be left blank.</p>
+  {% elif not matches %}
+  <p class="search-note">No movies match these filters. Try a different genre or date range.</p>
+  {% else %}
+  <p class="search-summary">Showing {{ matches|length }} {{ 'match' if matches|length == 1 else 'matches' }} in {{ selected.name }}.
+    {% if release_start %}On or after {{ release_start }}.{% endif %}
+    {% if release_end %}Before {{ release_end }}.{% endif %}
+    {% if matches|length == result_limit %}Only the first {{ result_limit }} are shown. Narrow the date range to refine your results.{% endif %}
+  </p>
+  {% include "_movie_results.html" %}
+  {% endif %}
+</section>{% endif %}
+{% endblock %}
