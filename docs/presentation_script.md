@@ -1,10 +1,10 @@
 # MovieDB | Five-person speaking script
 
-**Planned running time 9:15.** The spoken text is about 1,055 words. At 130 words per minute it takes about 8:07, leaving 1:08 for pauses, clicks and handoffs. Some clicks happen during narration. Only the paragraphs below the italic cues are spoken. Show the named speaker on screen throughout each segment, including when the browser fills the frame. Use a single shared screen recording so the audience sees the same search before and after the dashboard.
+**Planned running time 9:15.** The spoken text is about 1,068 words. At 130 words per minute it takes about 8:13, leaving 1:02 for pauses, clicks and handoffs. Some clicks happen during narration. Only the paragraphs below the italic cues are spoken. Show the named speaker on screen throughout each segment, including when the browser fills the frame. Use a single shared screen recording so the audience sees the same search before and after the dashboard.
 
 ## 1 · MovieDB | Lim Xin Chian | 0:00–0:38
 
-*Open on the homepage, then reveal two Inception rows. Pause for the audience to read the IDs.*
+*Open on the homepage and its dataset snapshot (1,499,494 movies), then reveal two Inception rows. Pause for the audience to read the IDs.*
 
 If you search our catalogue for Inception, you get seven matches. How do you open the one you meant? And if you want to know how many Action films came out in a particular year, how do you count each film once?
 
@@ -38,7 +38,7 @@ We use the same pattern for companies, countries and languages. That gives us ni
 
 ## 5 · Finding the 2010 Inception | Justin Tan | 3:12–4:05
 
-*At 3:19 open tab A, type Inception and select Search. Hold on the 2010 row, then show the saved plan excerpt. Keep tab A open.*
+*At 3:19 open tab A, type Inception and select **Search** (it briefly reads **Running…**). Hold on the 15 Jul 2010 row, then show the saved plan excerpt. Keep tab A open.*
 
 I’ll search for Inception. The application treats what I type as a literal title prefix and returns up to twenty results. Here are seven. The release date and the TMDB ID distinguish the 2010 film. Its ID is 27205.
 
@@ -46,7 +46,7 @@ The saved MySQL query plan shows the title index serving this prefix search. Res
 
 ## 6 · How many Action films came out in 2019? | Thaw Zin Lin | 4:05–4:57
 
-*At 4:11 use tab B. Show Action, 2019 and 2020, then select Run analysis. Hold on the table row.*
+*At 4:11 use tab B. Show Action, 2019 in **From year (included)** and 2020 in **Before year (excluded)**, then select **Run analysis**. Let the bars grow in, select **View the figures ↓** and hold on the 2019 row under **Detailed figures**.*
 
 For this report I’ve chosen Action. The start year is included and the end year is excluded, so these controls select just 2019. I’ll run it once. The chart and its table show 1,497 releases.
 
@@ -54,9 +54,9 @@ Each accepted movie–genre link contributes once to that genre’s count. For t
 
 ## 7 · Inside Inception’s MongoDB profile | Chun Jin Xiang | 4:57–5:55
 
-*At 5:02 return to tab A. Click the title on row 27205. Hold on the ratings, then show the genres and languages.*
+*At 5:02 return to tab A. Click the title on row 27205. Hold on the profile header: poster, rating meter and genre chips. Hover the rating to show the stored 8.364, then scroll to **Production** for the companies, countries and languages.*
 
-I’m opening the same row Justin found. The profile route uses the ID as the MongoDB document key. This one lookup gives us the synopsis, ratings, financial fields and four groups of relationships. You can see the rating of 8.364 and the genres Action, Adventure and Science Fiction. The same document carries three companies, two production countries and four spoken languages.
+I’m opening the same row Justin found. The profile route uses the ID as the MongoDB document key. This one lookup gives us the synopsis, ratings, financial fields and four groups of relationships. You can see the rating, 8.4 out of 10, stored as 8.364, and the genres Action, Adventure and Science Fiction. The same document carries three companies, two production countries and four spoken languages.
 
 The collection validator checks the document structure and field types. During loading we also checked that the association IDs resolved and that an ID appeared only once within its group. That gives us a way to check the profile against SQL.
 
@@ -70,11 +70,11 @@ We also implemented standalone MongoDB pipelines. The genre pipeline filters the
 
 ## 9 · What survives a demo edit? | Ng Jun Yang | 6:51–8:05
 
-*Show the three-step diagram. At 7:07 submit the prepared new form. At 7:19 edit its rating. At 7:37 confirm deletion. Point to the revision counters after each operation.*
+*Show the three-step diagram. At 7:07 submit the prepared new form. At 7:19 edit its rating. At 7:37 confirm deletion. After each operation point to the on-page steps **Saved in MySQL → Projected to MongoDB → Acknowledged** and to the revision in the MongoDB panel; after deletion open **← Demo movie list** to show revision 3 acknowledged.*
 
 MySQL owns the edit. A restricted procedure commits the movie and its revision together. The application then projects that revision into MongoDB and records a separate acknowledgement in SQL.
 
-I’ll create our temporary movie. Both panels show revision one. I’ll change the rating and save. Now they show revision two. An older edit form would be rejected because it carries the previous revision. The write forms also check a CSRF token.
+I’ll create our temporary movie. All three steps are done, and the MongoDB panel shows revision one. I’ll change the rating and save. Now it shows revision two. An older edit form would be rejected because it carries the previous revision. The write forms also check a CSRF token.
 
 I’ll confirm deletion. The active movie is gone, and the deletion marker retains revision three. Each database commits independently. If the MongoDB write succeeds and the acknowledgement is interrupted, retry can verify the saved revision and finish the acknowledgement. Thaw, how did we test that recovery path?
 

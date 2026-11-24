@@ -9,11 +9,12 @@ Set-Location -LiteralPath 'C:\UNI WORK\INF2003_MovieDB'
 & '.\.venv\Scripts\python.exe' run_app.py
 ```
 
-Open <http://127.0.0.1:5000/>. The homepage works without database credentials.
+Open <http://127.0.0.1:5000/>. The homepage works without database credentials
+and shows a static snapshot of the dataset (1,499,494 movies).
 Use **Search movies** or open <http://127.0.0.1:5000/movies> to search by a literal
 title prefix, with up to 20 results. See the [search guide](docs/stage4a2_search.md)
 for semantics and verified examples. Click a movie title to open its MongoDB profile
-using the original TMDB ID; the back link retains your search. See the
+using the original TMDB ID; the **Back to** link retains your search. See the
 [profile and Stage 4A completion report](docs/stage4a3_profiles.md).
 Open [Genre & dates](http://127.0.0.1:5000/movies/filter) to choose a genre and
 optional release dates. The start is inclusive and the end is exclusive.
@@ -26,8 +27,8 @@ normal Flask listener if necessary and run
 rehearsal uses port 5003. See the [user manual](docs/user_manual.md) for setup,
 both launch modes and instructions for using the application.
 
-[Rankings](http://127.0.0.1:5000/rankings) shows up to 20 movies by rating
-(at least 100 votes) or positive reported revenue. Select a title to open its
+[Rankings](http://127.0.0.1:5000/rankings) shows up to 20 movies as poster cards by
+rating (at least 100 votes) or positive reported revenue. Select a card to open its
 MongoDB profile and use the back link to return to the selected list.
 
 The [analytics landing page](http://127.0.0.1:5000/analytics/reports) links to five reports.
@@ -35,12 +36,17 @@ The [analytics landing page](http://127.0.0.1:5000/analytics/reports) links to f
 year. [Company Analytics](http://127.0.0.1:5000/analytics/company) compares the
 five company labels with the most accepted movie associations.
 [Financial Analytics](http://127.0.0.1:5000/analytics/financial) charts budget and
-revenue coverage by release year and gives exact financial figures in tables.
+revenue coverage by release year and gives the figures in tables, rounded for
+reading; hover a figure to see its exact stored value.
 [Production Country Analytics](http://127.0.0.1:5000/analytics/country) and
 [Spoken Language Analytics](http://127.0.0.1:5000/analytics/language) rank the
 five stored labels with the most linked movies across all dates.
 Select a report and submit its form to run the analysis. Both year-based forms
 include the start year, exclude the end year and allow up to 20 years.
+
+Bootstrap, the styles, scripts and Chart.js are served locally, so the layout
+works offline. Posters and backdrops load from the TMDB image service when
+online and fall back to a local placeholder otherwise (footer: "Images: TMDB").
 
 For a fresh installation, copy `.env.example` to the Git-ignored `.env` in the
 repository root and fill in the existing `MYSQL_USER` and `MYSQL_PASSWORD` locally.
