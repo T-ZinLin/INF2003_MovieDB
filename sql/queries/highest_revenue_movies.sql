@@ -1,21 +1,17 @@
--- Stage 2A: highest reported positive revenues; currency is unspecified.
--- Run this entire script in one MySQL 8.4 session (UTF-8 connection).
+-- Current application query: highest_revenue_movies.
+-- Eligible catalogue: >= 1,000 votes, known release date <= 2026-11-24.
+-- Top Rated additionally requires >= 10,000 votes in the application.
+-- Filters precede aggregation and LIMIT. Original source tables/views are unchanged.
+-- See docs/catalogue_policy.md; prior Stage 2 plans describe the earlier workload.
 USE `movie_industry_db`;
-
--- Example input. Future application: require a positive, bounded integer limit
--- and bind it through the driver rather than interpolating SQL.
 SET @result_limit = 20;
 
--- > 0 excludes both NULL and nonpositive revenues. Budget remains nullable:
--- unknown finances are not converted to zero or used to exclude a known revenue.
--- Both descending keys allow a backward scan of the existing revenue index
--- (InnoDB secondary entries also contain the primary key).
--- Future Python: reuse this SELECT with a driver placeholder for the limit.
 PREPARE highest_revenue_movies FROM '
 SELECT m.movie_id, m.title, m.release_date,
        m.budget, m.revenue, m.vote_average, m.poster_path
 FROM Movie AS m
 WHERE m.revenue > 0
+  AND m.vote_count >= 1000 AND m.release_date <= ''2026-11-24''
 ORDER BY m.revenue DESC, m.movie_id DESC
 LIMIT ?';
 

@@ -59,7 +59,7 @@ class MovieSearchTests(unittest.TestCase):
         source = (Path(__file__).resolve().parents[1] / "sql/queries/movie_title_prefix.sql").read_text()
         original = source.split("PREPARE movie_title_prefix FROM '", 1)[1].split("';", 1)[0]
         original = original.replace("''", "'").replace("?", "%s")
-        query = re.sub(r"/\*\+.*?\*/", "", TITLE_PREFIX_QUERY)
+        query = TITLE_PREFIX_QUERY
         self.assertEqual(" ".join(query.split()), " ".join(original.split()))
 
     def test_500_character_prefix_is_accepted_without_truncation(self):

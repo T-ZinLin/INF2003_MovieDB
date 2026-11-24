@@ -6,6 +6,7 @@ from bson import Int64
 from pymongo import timeout
 
 from .db import get_mongodb
+from .catalogue import eligible_mongo
 
 
 class InvalidMovieId(ValueError):
@@ -21,4 +22,5 @@ def get_movie_profile(movie_id):
     if identity > 2**63 - 1:
         raise InvalidMovieId
     with timeout(3):
-        return get_mongodb().movies.find_one({"_id": Int64(identity)}, max_time_ms=2000)
+        return get_mongodb().movies.find_one(
+            {"_id": Int64(identity), **eligible_mongo()}, max_time_ms=2000)

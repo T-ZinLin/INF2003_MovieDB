@@ -38,8 +38,8 @@ class GenreYearTests(unittest.TestCase):
     def test_sql_matches_stage_two_projection_predicates_and_order(self):
         path = Path(__file__).resolve().parents[1] / "sql/queries/genre_trends.sql"
         reference = path.read_text().split("PREPARE genre_trends FROM '")[1].split("';")[0]
-        actual = GENRE_YEAR_SQL.replace("/*+ MAX_EXECUTION_TIME(10000) */", "")
-        self.assertEqual(" ".join(actual.split()), " ".join(reference.replace("?", "%s").split()))
+        actual = GENRE_YEAR_SQL
+        self.assertEqual(" ".join(actual.split()), " ".join(reference.replace("''", "'").replace("?", "%s").split()))
 
     def test_invalid_inputs_never_execute_view_query(self):
         self.cursor.fetchall.return_value = self.genres
@@ -66,12 +66,12 @@ class GenreYearTests(unittest.TestCase):
     def test_chart_and_table_preserve_actual_groups_counts_nulls_and_precision(self):
         hostile = "</script><script>alert(1)</script>"
         base = dict(genre_id=3, genre_name=hostile, movie_count=3, popularity_known_movie_count=2,
-                    avg_popularity=Decimal("0.12345678901234567890"), rated_movie_count_min100=0,
-                    avg_rating_min100=None)
+                    avg_popularity=Decimal("0.12345678901234567890"), rated_movie_count=0,
+                    avg_rating=None)
         self.cursor.fetchall.side_effect = [[{"genre_id":3,"name":hostile}],
                                            [dict(base, release_year=2010),
                                             dict(base, release_year=2012, movie_count=2,
-                                                 avg_rating_min100=Decimal("0.0000000"), rated_movie_count_min100=1)]]
+                                                 avg_rating=Decimal("0.0000000"), rated_movie_count=1)]]
         response = self.submit(hostile)
         self.cursor.execute.assert_called_with(GENRE_YEAR_SQL,(hostile,2010,2021,20))
         html = response.get_data(as_text=True)

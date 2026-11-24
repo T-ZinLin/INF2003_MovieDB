@@ -5,6 +5,7 @@ from flask import Flask
 from .config import environment_config
 from .db import init_app
 from .presentation import DISPLAY_FILTERS, profile_value, utc_date
+from .catalogue import TEMPLATE_POLICY
 from .routes import main
 from .demo_ui import demo
 
@@ -20,6 +21,7 @@ def create_app(test_config=None):
     app.add_template_filter(utc_date)
     for name, display in DISPLAY_FILTERS.items():
         app.add_template_filter(display, name)
+    app.jinja_env.globals.update(TEMPLATE_POLICY)
     app.register_blueprint(main)
     app.register_blueprint(demo)
     return app

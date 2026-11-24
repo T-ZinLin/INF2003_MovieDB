@@ -2,11 +2,13 @@
 
 **Planned running time 9:15.** The spoken text is about 1,068 words. At 130 words per minute it takes about 8:13, leaving 1:02 for pauses, clicks and handoffs. Some clicks happen during narration. Only the paragraphs below the italic cues are spoken. Show the named speaker on screen throughout each segment, including when the browser fills the frame. Use a single shared screen recording so the audience sees the same search before and after the dashboard.
 
+> Current presentation scope: 1,000+ votes and release date through 24 November 2026; Top Rated uses 10,000+. Earlier Stage 4E timings and database comparisons are historical evidence, not benchmarks of the filtered queries. Use the current [policy evidence](catalogue_policy.md) and retake UI stills.
+
 ## 1 · MovieDB | Lim Xin Chian | 0:00–0:38
 
-*Open on the homepage and its dataset snapshot (1,499,494 movies), then reveal two Inception rows. Pause for the audience to read the IDs.*
+*Open on the homepage and its dataset snapshot (1,499,494 movies), then reveal the eligible Inception result. Pause for the audience to read the IDs.*
 
-If you search our catalogue for Inception, you get seven matches. How do you open the one you meant? And if you want to know how many Action films came out in a particular year, how do you count each film once?
+Our source snapshot contains several titles beginning with Inception. Our filtered catalogue shows the widely rated 2010 film. How do we connect it to its full profile? And if you want to know how many Action films came out in a particular year, how do you count each film once?
 
 We’re Group 16. We built MovieDB to answer both questions from a single snapshot of about one and a half million movies. Before either question had a reliable answer, we had to decide what counted as one movie.
 
@@ -40,17 +42,17 @@ We use the same pattern for companies, countries and languages. That gives us ni
 
 *At 3:19 open tab A, type Inception and select **Search** (it briefly reads **Running…**). Hold on the 15 Jul 2010 row, then show the saved plan excerpt. Keep tab A open.*
 
-I’ll search for Inception. The application treats what I type as a literal title prefix and returns up to twenty results. Here are seven. The release date and the TMDB ID distinguish the 2010 film. Its ID is 27205.
+I’ll search for Inception. The application treats what I type as a literal title prefix and returns up to twenty results. The 1,000-vote catalogue filter leaves this result. The release date and the TMDB ID distinguish the 2010 film. Its ID is 27205.
 
-The saved MySQL query plan shows the title index serving this prefix search. Results are ordered by title and then by ID, so films with the same title have a stable order. The Top Rated list answers a different question and requires at least a hundred votes. I’ll leave our film here while Thaw shows what we can learn across films.
+The saved MySQL query plan shows the title index serving this prefix search. Results are ordered by title and then by ID, so films with the same title have a stable order. The Top Rated list answers a different question and requires at least ten thousand votes. I’ll leave our film here while Thaw shows what we can learn across films.
 
 ## 6 · How many Action films came out in 2019? | Thaw Zin Lin | 4:05–4:57
 
 *At 4:11 use tab B. Show Action, 2019 in **From year (included)** and 2020 in **Before year (excluded)**, then select **Run analysis**. Let the bars grow in, select **View the figures ↓** and hold on the 2019 row under **Detailed figures**.*
 
-For this report I’ve chosen Action. The start year is included and the end year is excluded, so these controls select just 2019. I’ll run it once. The chart and its table show 1,497 releases.
+For this report I’ve chosen Action. The start year is included and the end year is excluded, so these controls select just 2019. I’ll run it once. The chart and its table show 42 eligible releases.
 
-Each accepted movie–genre link contributes once to that genre’s count. For the average rating, we use films with a known rating and at least a hundred votes. The table shows how many qualify. The other four reports cover production companies, finances, countries and spoken languages. Chun, let’s go back to the 2010 film and see what a single document contains.
+Each accepted movie–genre link contributes once to that genre’s count. For the average rating, we use films with a known rating and at least ten thousand votes. The table shows how many qualify. The other four reports cover production companies, finances, countries and spoken languages. Chun, let’s go back to the 2010 film and see what a single document contains.
 
 ## 7 · Inside Inception’s MongoDB profile | Chun Jin Xiang | 4:57–5:55
 
@@ -84,9 +86,9 @@ I’ll confirm deletion. The active movie is gone, and the deletion marker retai
 
 We checked ordinary use on the populated deployment and injected failures on disposable services. In the live run, all five dashboards matched their saved tables and chart data. We followed discovery results into real profiles and back. Our temporary edit ended with an acknowledged deletion. Before and after the write sequence, the exact SQL movie count and MongoDB’s collection metadata count both read 1,499,494.
 
-In isolation we could interrupt MongoDB, race acknowledgements and discard a SQL commit reply. Those tests checked whether recovery preserved the intended revision. All 160 Python tests passed. We also checked the expected indexes. The timing runs used different conditions, so they don’t establish a speed ranking between engines.
+In isolation we could interrupt MongoDB, race acknowledgements and discard a SQL commit reply. Those tests checked whether recovery preserved the intended revision. The current Python suite has 166 passes and one opt-in live test skipped. We also checked the expected indexes. The timing runs used different conditions, so they don’t establish a speed ranking between engines.
 
-That brings us back to Inception. SQL found seven candidates. A shared ID opened the right film in MongoDB. And a separate, recoverable write path let us edit a demo movie while preserving that catalogue. Thank you.
+That brings us back to Inception. SQL found the eligible film. A shared ID opened the right film in MongoDB. And a separate, recoverable write path let us edit a demo movie while preserving that catalogue. Thank you.
 
 ## Rehearsal notes
 

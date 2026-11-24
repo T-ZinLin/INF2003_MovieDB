@@ -4,6 +4,8 @@
 **Final project report draft · November 2026**  
 Complete the XSite cover with the team members, student IDs and submission date.
 
+> **Current application scope (25 November 2026):** discovery and analytics now use movies with at least 1,000 votes and known release dates through 24 November 2026; Top Rated uses 10,000 votes. The source dataset remains intact. Current counts and query verification are in [Catalogue policy](catalogue_policy.md). Earlier Stage 2/4E populations, timings and comparisons below remain historical evidence; they must not be presented as results of the filtered application. Retake current UI screenshots before submission.
+
 ## 1. Introduction and objectives
 
 A film analyst who asks “How many Action films were released in 2019?” needs a consistent definition of genre, a release date and a count at the movie level. A reader who selects one of those films needs its synopsis, ratings, languages and production credits together. MovieDB serves both tasks from a single TMDB snapshot. Its objectives are to make discovery repeatable, preserve the meaning of incomplete source data and support edits that leave the research catalogue intact.

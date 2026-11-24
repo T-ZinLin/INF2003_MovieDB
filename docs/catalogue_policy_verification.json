@@ -1,0 +1,112 @@
+{
+  "cutoff": "2026-11-24",
+  "minimum_votes": 1000,
+  "top_rated_minimum_votes": 10000,
+  "pages": [
+    {
+      "name": "home",
+      "path": "/",
+      "status": 200,
+      "seconds": 0.019
+    },
+    {
+      "name": "search",
+      "path": "/movies?q=Inception",
+      "status": 200,
+      "seconds": 0.022
+    },
+    {
+      "name": "filter",
+      "path": "/movies/filter?genre_id=1&release_start=2019-01-01&release_end=2020-01-01",
+      "status": 200,
+      "seconds": 2.5
+    },
+    {
+      "name": "top-rated",
+      "path": "/rankings",
+      "status": 200,
+      "seconds": 0.018
+    },
+    {
+      "name": "revenue",
+      "path": "/rankings?ranking=highest-revenue",
+      "status": 200,
+      "seconds": 0.011
+    },
+    {
+      "name": "profile",
+      "path": "/movies/27205",
+      "status": 200,
+      "seconds": 0.019
+    },
+    {
+      "name": "directory",
+      "path": "/analytics/reports",
+      "status": 200,
+      "seconds": 0.007
+    },
+    {
+      "name": "genre",
+      "path": "/analytics",
+      "status": 200,
+      "seconds": 0.589
+    },
+    {
+      "name": "financial",
+      "path": "/analytics/financial",
+      "status": 200,
+      "seconds": 0.178
+    },
+    {
+      "name": "company",
+      "path": "/analytics/company",
+      "status": 200,
+      "seconds": 0.472
+    },
+    {
+      "name": "country",
+      "path": "/analytics/country",
+      "status": 200,
+      "seconds": 0.704
+    },
+    {
+      "name": "language",
+      "path": "/analytics/language",
+      "status": 200,
+      "seconds": 0.76
+    },
+    {
+      "name": "low_votes",
+      "path": "/movies/1352799",
+      "status": 404,
+      "seconds": 0.005
+    },
+    {
+      "name": "future_release",
+      "path": "/movies/1480713",
+      "status": 404,
+      "seconds": 0.002
+    },
+    {
+      "name": "unknown_release",
+      "path": "/movies/1420997",
+      "status": 404,
+      "seconds": 0.002
+    }
+  ],
+  "plans": {
+    "search": "-> Limit: 20 row(s)  (cost=8.89 rows=1.17)\n    -> Filter: ((m.vote_count >= 1000) and (m.release_date <= DATE'2026-11-24'))  (cost=8.89 rows=1.17)\n        -> Index range scan on m using idx_movie_title over ('Inception\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t' <= title <= 'Inception\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff\uffff'), with index condition: (m.title like 'Inception%' escape '=')  (cost=8.89 rows=7)\n",
+    "filter": "-> Limit: 20 row(s)\n    -> Sort: m.release_date DESC, m.movie_id DESC, limit input to 20 row(s) per chunk\n        -> Stream results  (cost=152180 rows=22285)\n            -> Nested loop inner join  (cost=152180 rows=22285)\n                -> Covering index lookup on mg using idx_movie_genre_genre_movie (genre_id=1)  (cost=13764 rows=133724)\n                -> Filter: ((m.vote_count >= 1000) and (m.release_date <= DATE'2026-11-24'))  (cost=0.935 rows=0.167)\n                    -> Single-row index lookup on m using PRIMARY (movie_id=mg.movie_id)  (cost=0.935 rows=1)\n",
+    "top-rated": "-> Limit: 20 row(s)  (cost=214461 rows=20)\n    -> Filter: (m.release_date <= DATE'2026-11-24')  (cost=214461 rows=42694)\n        -> Index range scan on m using idx_movie_rating_votes_id over (vote_average <= 0.000 AND vote_count <= 10000), with index condition: ((m.vote_average >= 0.000) and (m.vote_count >= 10000) and (m.vote_count >= 1000))  (cost=214461 rows=768644)\n",
+    "revenue": "-> Limit: 20 row(s)  (cost=58072 rows=20)\n    -> Filter: ((m.vote_count >= 1000) and (m.release_date <= DATE'2026-11-24'))  (cost=58072 rows=8898)\n        -> Index range scan on m using idx_movie_revenue over (0 < revenue) (reverse), with index condition: (m.revenue > 0)  (cost=58072 rows=53392)\n",
+    "genre": "-> Limit: 20 row(s)\n    -> Sort: release_year, limit input to 20 row(s) per chunk\n        -> Table scan on <temporary>\n            -> Aggregate using temporary table\n                -> Nested loop inner join  (cost=2.48e+6 rows=93023)\n                    -> Nested loop inner join  (cost=2.37e+6 rows=93023)\n                        -> Table scan on eligible  (cost=1.79e+6..1.8e+6 rows=558192)\n                            -> Materialize CTE catalogue_candidates  (cost=1.79e+6..1.79e+6 rows=558192)\n                                -> Filter: (movie.vote_count >= 1000)  (cost=1.73e+6 rows=558192)\n                                    -> Covering index scan on Movie using idx_movie_rating_votes_id  (cost=1.73e+6 rows=1.67e+6)\n                        -> Filter: ((year(m.release_date) >= 2019) and (year(m.release_date) < 2020) and (m.vote_count >= 1000) and (m.release_date <= DATE'2026-11-24'))  (cost=0.935 rows=0.167)\n                            -> Single-row index lookup on m using PRIMARY (movie_id=eligible.movie_id)  (cost=0.935 rows=1)\n                    -> Single-row covering index lookup on mg using PRIMARY (movie_id=eligible.movie_id, genre_id='1')  (cost=1 rows=1)\n",
+    "company": "-> Limit: 5 row(s)\n    -> Sort: movie_count DESC, c.company_id\n        -> Filter: (count(m.movie_id) >= 1)\n            -> Table scan on <temporary>\n                -> Aggregate using temporary table\n                    -> Nested loop inner join  (cost=2.64e+6 rows=147073)\n                        -> Nested loop inner join  (cost=2.48e+6 rows=147073)\n                            -> Nested loop inner join  (cost=2.37e+6 rows=93023)\n                                -> Table scan on eligible  (cost=1.79e+6..1.8e+6 rows=558192)\n                                    -> Materialize CTE catalogue_candidates  (cost=1.79e+6..1.79e+6 rows=558192)\n                                        -> Filter: (movie.vote_count >= 1000)  (cost=1.73e+6 rows=558192)\n                                            -> Covering index scan on Movie using idx_movie_rating_votes_id  (cost=1.73e+6 rows=1.67e+6)\n                                -> Filter: ((m.vote_count >= 1000) and (m.release_date <= DATE'2026-11-24'))  (cost=0.935 rows=0.167)\n                                    -> Single-row index lookup on m using PRIMARY (movie_id=eligible.movie_id)  (cost=0.935 rows=1)\n                            -> Covering index lookup on mc using PRIMARY (movie_id=eligible.movie_id)  (cost=1 rows=1.58)\n                        -> Single-row index lookup on c using PRIMARY (company_id=mc.company_id)  (cost=1 rows=1)\n",
+    "financial": "-> Limit: 20 row(s)\n    -> Sort: release_year, limit input to 20 row(s) per chunk\n        -> Table scan on <temporary>\n            -> Aggregate using temporary table\n                -> Nested loop inner join  (cost=2.37e+6 rows=93023)\n                    -> Table scan on eligible  (cost=1.79e+6..1.8e+6 rows=558192)\n                        -> Materialize CTE catalogue_candidates  (cost=1.79e+6..1.79e+6 rows=558192)\n                            -> Filter: (movie.vote_count >= 1000)  (cost=1.73e+6 rows=558192)\n                                -> Covering index scan on Movie using idx_movie_rating_votes_id  (cost=1.73e+6 rows=1.67e+6)\n                    -> Filter: ((m.vote_count >= 1000) and (m.release_date <= DATE'2026-11-24') and (year(m.release_date) >= 2018) and (year(m.release_date) < 2021))  (cost=0.935 rows=0.167)\n                        -> Single-row index lookup on m using PRIMARY (movie_id=eligible.movie_id)  (cost=0.935 rows=1)\n",
+    "country": "-> Limit: 5 row(s)\n    -> Sort: movie_count DESC, d.country_id, limit input to 5 row(s) per chunk\n        -> Table scan on <temporary>\n            -> Aggregate using temporary table\n                -> Nested loop inner join  (cost=2.58e+6 rows=93023)\n                    -> Nested loop inner join  (cost=2.48e+6 rows=93023)\n                        -> Nested loop inner join  (cost=2.37e+6 rows=93023)\n                            -> Table scan on eligible  (cost=1.79e+6..1.8e+6 rows=558192)\n                                -> Materialize CTE catalogue_candidates  (cost=1.79e+6..1.79e+6 rows=558192)\n                                    -> Filter: (movie.vote_count >= 1000)  (cost=1.73e+6 rows=558192)\n                                        -> Covering index scan on Movie using idx_movie_rating_votes_id  (cost=1.73e+6 rows=1.67e+6)\n                            -> Filter: ((m.vote_count >= 1000) and (m.release_date <= DATE'2026-11-24'))  (cost=0.935 rows=0.167)\n                                -> Single-row index lookup on m using PRIMARY (movie_id=eligible.movie_id)  (cost=0.935 rows=1)\n                        -> Covering index lookup on j using PRIMARY (movie_id=eligible.movie_id)  (cost=1 rows=1)\n                    -> Single-row index lookup on d using PRIMARY (country_id=j.country_id)  (cost=1 rows=1)\n",
+    "language": "-> Limit: 5 row(s)\n    -> Sort: movie_count DESC, d.language_id, limit input to 5 row(s) per chunk\n        -> Table scan on <temporary>\n            -> Aggregate using temporary table\n                -> Nested loop inner join  (cost=2.51e+6 rows=93023)\n                    -> Nested loop inner join  (cost=2.48e+6 rows=93023)\n                        -> Nested loop inner join  (cost=2.37e+6 rows=93023)\n                            -> Table scan on eligible  (cost=1.79e+6..1.8e+6 rows=558192)\n                                -> Materialize CTE catalogue_candidates  (cost=1.79e+6..1.79e+6 rows=558192)\n                                    -> Filter: (movie.vote_count >= 1000)  (cost=1.73e+6 rows=558192)\n                                        -> Covering index scan on Movie using idx_movie_rating_votes_id  (cost=1.73e+6 rows=1.67e+6)\n                            -> Filter: ((m.vote_count >= 1000) and (m.release_date <= DATE'2026-11-24'))  (cost=0.935 rows=0.167)\n                                -> Single-row index lookup on m using PRIMARY (movie_id=eligible.movie_id)  (cost=0.935 rows=1)\n                        -> Covering index lookup on j using PRIMARY (movie_id=eligible.movie_id)  (cost=0.998 rows=1)\n                    -> Single-row index lookup on d using PRIMARY (language_id=j.language_id)  (cost=0.25 rows=1)\n"
+  },
+  "counts": {
+    "catalogue_movies": 3940,
+    "top_rated_movies": 271
+  }
+}

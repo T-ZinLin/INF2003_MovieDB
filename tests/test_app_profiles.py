@@ -12,6 +12,7 @@ from pymongo.errors import ExecutionTimeout, InvalidName, InvalidURI, OperationF
 from app import create_app
 from app.db import DatabaseConfigurationError
 from app.presentation import utc_date
+from app.catalogue import eligible_mongo
 
 
 def movie_fixture():
@@ -56,7 +57,7 @@ class ProfileTests(unittest.TestCase):
     def test_complete_profile_and_int64_lookup(self):
         response = self.client.get("/movies/27205")
         self.assertEqual(response.status_code, 200)
-        self.find_one.assert_called_once_with({"_id": Int64(27205)}, max_time_ms=2000)
+        self.find_one.assert_called_once_with({"_id": Int64(27205), **eligible_mongo()}, max_time_ms=2000)
         self.assertIs(type(self.find_one.call_args.args[0]["_id"]), Int64)
         for text in ("Inception", "2010-07-15", "15 Jul 2010", "148 min", "Released", "Original language",
                      "English (en)",

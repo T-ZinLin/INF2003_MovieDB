@@ -31,7 +31,11 @@
       </div>
     </nav>
   </header>
-  <main id="main" tabindex="-1" class="page-content {% block main_class %}{% endblock %}">{% block full_bleed %}{% endblock %}<div class="container">{% block content %}{% endblock %}</div></main>
+  <main id="main" tabindex="-1" class="page-content {% block main_class %}{% endblock %}">{% block full_bleed %}{% endblock %}<div class="container">
+    {% if request.blueprint == 'main' and request.endpoint != 'main.health' %}
+    <p class="catalogue-scope small text-muted">Catalogue &amp; analytics: {{ catalogue_min_votes|count }}+ votes · Released by {{ catalogue_cutoff|display_date }}.</p>
+    {% endif %}
+    {% block content %}{% endblock %}</div></main>
   <footer class="container site-footer mt-auto">
     <div class="d-flex flex-wrap justify-content-between gap-2 border-top pt-3 small">
       <span>Singapore Institute of Technology · INF2003 Database Systems</span>

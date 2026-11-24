@@ -10,7 +10,10 @@ Set-Location -LiteralPath 'C:\UNI WORK\INF2003_MovieDB'
 ```
 
 Open <http://127.0.0.1:5000/>. The homepage works without database credentials
-and shows a static snapshot of the dataset (1,499,494 movies).
+and distinguishes the original 1,499,494 imported movies from the filtered
+catalogue snapshot (3,940 movies). Search, profiles and analytics require at
+least 1,000 votes and a known release date on or before 24 November 2026.
+Top Rated requires 10,000 votes. [Policy and current evidence](docs/catalogue_policy.md).
 Use **Search movies** or open <http://127.0.0.1:5000/movies> to search by a literal
 title prefix, with up to 20 results. See the [search guide](docs/stage4a2_search.md)
 for semantics and verified examples. Click a movie title to open its MongoDB profile
@@ -28,7 +31,7 @@ rehearsal uses port 5003. See the [user manual](docs/user_manual.md) for setup,
 both launch modes and instructions for using the application.
 
 [Rankings](http://127.0.0.1:5000/rankings) shows up to 20 movies as poster cards by
-rating (at least 100 votes) or positive reported revenue. Select a card to open its
+rating (at least 10,000 votes) or positive reported revenue. Select a card to open its
 MongoDB profile and use the back link to return to the selected list.
 
 The [analytics landing page](http://127.0.0.1:5000/analytics/reports) links to five reports.
@@ -40,7 +43,7 @@ revenue coverage by release year and gives the figures in tables, rounded for
 reading; hover, focus or tap a rounded figure to see its exact stored value.
 [Production Country Analytics](http://127.0.0.1:5000/analytics/country) and
 [Spoken Language Analytics](http://127.0.0.1:5000/analytics/language) rank the
-five stored labels with the most linked movies across all dates.
+five stored labels with the most linked movies within the catalogue limits.
 Select a report and submit its form to run the analysis. Both year-based forms
 include the start year, exclude the end year and allow up to 20 years.
 

@@ -15,20 +15,20 @@
 {% include "_analytics_nav.html" %}
 {% if error %}{% include "_discovery_error.html" %}{% endif %}
 <form method="post" class="report-controls">
-  <p class="report-scope">Top five · all release dates</p>
+  <p class="report-scope">Top five · eligible releases</p>
   <button class="btn btn-dark" type="submit">Compare top five {{ 'countries' if country else 'languages' }}</button>
 </form>
 {% if submitted and not error %}
   {% if rows %}
   <section aria-labelledby="trend-title" class="report-results">
     <h2 id="trend-title">Movie associations by {{ label|lower }}</h2>
-    <p id="yearly-table-caption" class="report-explanation">Top {{ rows|length }} by movie associations, all release dates.</p>
-    {% call about_data() %}<p>{% if country %}A co-production counts once for each linked country. Filming locations, nationalities and company headquarters are separate facts.{% else %}A multilingual movie counts once for each linked language. The original language is recorded separately.{% endif %} Counts include undated movies. Ties follow ascending {{ family }} ID. Average popularity includes only movies with a known popularity value.</p>{% endcall %}
+    <p id="yearly-table-caption" class="report-explanation">Top {{ rows|length }} by movie associations, eligible releases.</p>
+    {% call about_data() %}<p>{% if country %}A co-production counts once for each linked country. Filming locations, nationalities and company headquarters are separate facts.{% else %}A multilingual movie counts once for each linked language. The original language is recorded separately.{% endif %} Only movies within the catalogue limits are included. Ties follow ascending {{ family }} ID. Average popularity includes only movies with a known popularity value.</p>{% endcall %}
     {% include "_analytics_chart.html" %}
     {{ detail_heading() }}
     <div class="table-responsive analytics-table" role="region" tabindex="0" aria-label="{{ label }} results">
       <table class="ranking-list report-table w-100">
-        <caption class="visually-hidden">Top {{ rows|length }} by movie associations across all release dates</caption>
+        <caption class="visually-hidden">Top {{ rows|length }} by movie associations across eligible releases</caption>
         <thead><tr>{% for heading in [label, 'ID', 'Movie associations', 'Dated', 'Undated', 'With popularity', 'Average popularity'] %}
           <th scope="col">{{ heading }}</th>{% endfor %}</tr></thead>
         <tbody>{% for row in rows %}

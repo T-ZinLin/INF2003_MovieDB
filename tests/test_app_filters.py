@@ -13,6 +13,7 @@ import mysql.connector
 from app import create_app
 from app.filters import GENRES_QUERY, filter_movies, validate_filters
 from app.movies import InvalidSearch
+from app.catalogue import eligible_mongo
 
 
 class MovieFilterTests(unittest.TestCase):
@@ -67,9 +68,8 @@ class MovieFilterTests(unittest.TestCase):
         query = self.cursor.execute.call_args.args[0]
         original = (Path(__file__).resolve().parents[1] / "sql/queries/movies_by_genre_date.sql").read_text()
         original = original.split("PREPARE movies_by_genre_date FROM '")[1].split("';")[0]
-        expected = original.replace("?", "%s").replace("g.name = %s", "g.genre_id = %s")
-        expected = expected.replace("m.vote_average, m.popularity", "m.vote_average, m.popularity, m.vote_count")
-        actual = re.sub(r"/\*\+.*?\*/", "", query).replace("AND m.release_date IS NOT NULL", "")
+        expected = original.replace("''", "'").replace("?", "%s").replace("g.name = %s", "g.genre_id = %s")
+        actual = query
         self.assertEqual(" ".join(actual.split()), " ".join(expected.split()))
 
     def test_optional_date_bounds_keep_null_dates_excluded(self):
@@ -81,7 +81,7 @@ class MovieFilterTests(unittest.TestCase):
                 filter_movies("19", start, end)
                 query, bound = self.cursor.execute.call_args.args
                 self.assertEqual(bound, params)
-                self.assertIn("m.release_date IS NOT NULL", query)
+                self.assertIn("m.release_date <= '2026-11-24'", query)
                 self.assertEqual("m.release_date >= %s" in query, bool(start))
                 self.assertEqual("m.release_date < %s" in query, bool(end))
 
@@ -157,7 +157,8 @@ class MovieFilterTests(unittest.TestCase):
         self.assertIn(b'/movies/filter?genre_id=19&amp;release_start=2010-01-01&amp;release_end=2021-01-01', response.data)
         self.assertIn(b"Back to filter results", response.data)
         self.connect.assert_not_called()
-        mongo_db.movies.find_one.assert_called_once_with({"_id": Int64(9007199254740993)}, max_time_ms=2000)
+        mongo_db.movies.find_one.assert_called_once_with(
+            {"_id": Int64(9007199254740993), **eligible_mongo()}, max_time_ms=2000)
 
     def test_error_profile_retains_filter_context_and_invalid_context_is_discarded(self):
         self.assertIn(b'/movies/filter?genre_id=19', self.client.get('/movies/0?genre_id=19').data)

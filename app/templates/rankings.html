@@ -16,7 +16,7 @@
 {% set rated = ranking == 'top-rated' %}
 <section aria-labelledby="ranking-heading" class="ranking-results">
   <div class="results-heading"><h2 id="ranking-heading">{{ labels[ranking] }}</h2>{% if matches %}<span class="results-context">Top {{ matches|length }}</span>{% endif %}</div>
-  <p class="ranking-description">{% if rated %}Minimum 100 votes.{% else %}Reported revenue.{% endif %}</p>
+  <p class="ranking-description">{% if rated %}Minimum {{ top_rated_min_votes|count }} votes.{% else %}Reported revenue.{% endif %}</p>
   {% if not rated %}{% call about_data() %}<p>The source does not specify a currency, so amounts are shown as reported.</p>{% endcall %}{% endif %}
   {% if matches %}
   <ol class="rank-grid list-unstyled {{ 'ranking-rated' if rated else 'ranking-revenue' }}" role="list" aria-label="{{ labels[ranking] }} movies, in rank order">

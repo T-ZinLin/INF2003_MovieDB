@@ -1,18 +1,20 @@
 """Read-only MySQL movie queries, adapted from the Stage 2 SQL examples."""
 
 from .db import get_mysql
+from .catalogue import eligible_sql
 
 MAX_PREFIX_LENGTH = 500  # Movie.title is VARCHAR(500).
 RESULT_LIMIT = 20
 
 # Preserve Stage 2 projection, collation and ordering. The deadline only bounds
 # execution; no LOWER(), COLLATE override, CLI wrappers or user-supplied SQL.
-TITLE_PREFIX_QUERY = """
+TITLE_PREFIX_QUERY = f"""
 SELECT /*+ MAX_EXECUTION_TIME(2000) */
        m.movie_id, m.title, m.release_date,
        m.vote_average, m.vote_count, m.popularity, m.poster_path
 FROM Movie AS m
 WHERE m.title LIKE %s ESCAPE '='
+  AND {eligible_sql()}
 ORDER BY m.title ASC, m.movie_id ASC
 LIMIT %s
 """

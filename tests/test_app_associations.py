@@ -31,10 +31,10 @@ class AssociationQueryTests(unittest.TestCase):
                 identity = family + "_id"
                 db.executescript(f"""
                     CREATE TABLE {family} ({identity} INTEGER PRIMARY KEY, name TEXT);
-                    CREATE TABLE Movie (movie_id INTEGER PRIMARY KEY, release_date TEXT, popularity NUMERIC);
+                    CREATE TABLE Movie (movie_id INTEGER PRIMARY KEY, release_date TEXT, popularity NUMERIC, vote_count INTEGER);
                     CREATE TABLE Movie_{family} ({identity} INTEGER, movie_id INTEGER);
                     INSERT INTO {family} VALUES (6,'F'),(5,'E'),(4,'D'),(3,'C'),(2,'B'),(1,'A');
-                    INSERT INTO Movie VALUES (1,NULL,NULL),(2,'2018-01-01',0),(3,'2019-01-01',4);
+                    INSERT INTO Movie VALUES (1,'2017-01-01',NULL,1000),(2,'2018-01-01',0,1000),(3,'2019-01-01',4,1000);
                     INSERT INTO Movie_{family} VALUES (2,1),(2,2),(2,3),(3,1),(1,1);
                 """)
                 view_body = views.split(f"VIEW `{view}` AS", 1)[1].split(";", 1)[0]
@@ -42,15 +42,15 @@ class AssociationQueryTests(unittest.TestCase):
                 source = (ROOT / "sql/queries" / (script + ".sql")).read_text()
                 reference = source.split(f"PREPARE {script} FROM '", 1)[1].split("';", 1)[0]
                 query = re.sub(r" FORCE INDEX \(\w+\)", "", ASSOCIATION_QUERIES[family]).replace("%s", "?")
+                reference = re.sub(r" FORCE INDEX \(\w+\)", "", reference.replace("''", "'"))
                 expected = db.execute(reference, (5,)).fetchall()
                 result = db.execute(query, (5,))
                 self.assertEqual(result.description[1][0], name)
                 rows = result.fetchall()
                 self.assertEqual(rows, expected)
-                self.assertEqual([row[0] for row in rows], [2, 1, 3, 4, 5])
-                self.assertEqual(rows[0][2:], (3, 2, 1, 2, 2))
-                self.assertEqual(rows[1][2:], (1, 0, 1, 0, None))
-                self.assertEqual(rows[-1][2:], (0, 0, 0, 0, None))
+                self.assertEqual([row[0] for row in rows], [2, 1, 3])
+                self.assertEqual(rows[0][2:], (3, 3, 0, 2, 2))
+                self.assertEqual(rows[1][2:], (1, 1, 0, 0, None))
 
 
 class AssociationDashboardTests(unittest.TestCase):

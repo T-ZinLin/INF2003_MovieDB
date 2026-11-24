@@ -191,7 +191,7 @@ def movie_profile(movie_id):
         movie = get_movie_profile(movie_id)
         if movie is None:
             status, heading = 404, "Movie profile not found"
-            message = "No MongoDB profile is available for this TMDB movie ID."
+            message = "This movie is unavailable or outside the catalogue's vote and release-date limits."
     except InvalidMovieId:
         status, heading = 400, "Invalid movie ID"
         message = "Use a positive TMDB movie ID from 1 to 9223372036854775807, without leading zeros."

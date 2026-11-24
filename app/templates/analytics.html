@@ -30,13 +30,13 @@
   {% include "_analytics_chart.html" %}
   {{ detail_heading() }}
   <p id="yearly-table-caption" class="report-footnote">Yearly figures for {{ genre }}.</p>
-  {% call about_data() %}<p>Only years with dated releases appear. Genre ID <span class="movie-id">{{ rows[0].genre_id }}</span>. Rating averages include movies with a known rating and at least 100 votes. Popularity averages include movies with known popularity.</p>{% endcall %}
+  {% call about_data() %}<p>Only years with dated releases appear. Genre ID <span class="movie-id">{{ rows[0].genre_id }}</span>. Rating averages include movies with a known rating and at least {{ catalogue_min_votes|count }} votes. Popularity averages include movies with known popularity.</p>{% endcall %}
   <div class="table-responsive analytics-table" role="region" tabindex="0" aria-labelledby="yearly-table-caption">
     <table class="ranking-list report-table w-100">
       <caption class="visually-hidden">Yearly figures for {{ genre }}</caption>
       <thead><tr><th scope="col">Release year</th><th scope="col">Movies</th><th scope="col">Movies with popularity</th><th scope="col">Average popularity</th><th scope="col">Eligible rated movies</th><th scope="col">Average rating / 10</th></tr></thead>
       <tbody>{% for row in rows %}
-        <tr><th scope="row">{{ row.release_year }}</th><td>{{ row.movie_count|count }}</td><td>{{ row.popularity_known_movie_count|count }}</td><td>{{ row.avg_popularity|average }}</td><td>{{ row.rated_movie_count_min100|count }}</td><td>{{ row.avg_rating_min100|average }}</td></tr>
+        <tr><th scope="row">{{ row.release_year }}</th><td>{{ row.movie_count|count }}</td><td>{{ row.popularity_known_movie_count|count }}</td><td>{{ row.avg_popularity|average }}</td><td>{{ row.rated_movie_count|count }}</td><td>{{ row.avg_rating|average }}</td></tr>
       {% endfor %}</tbody>
     </table>
   </div>

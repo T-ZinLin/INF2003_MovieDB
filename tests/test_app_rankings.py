@@ -3,6 +3,7 @@
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
+import re
 import sqlite3
 import unittest
 from unittest.mock import patch
@@ -24,23 +25,24 @@ class RankingQueryTests(unittest.TestCase):
             popularity NUMERIC, budget INTEGER, revenue INTEGER, poster_path TEXT)""")
         self.db.executemany("""INSERT INTO Movie(movie_id, vote_average, vote_count, revenue)
                                VALUES (?, ?, ?, ?)""", [
-            (4, 9, 100, 10), (1, 9, 100, 10), (2, 9, 101, 1),
-            (3, 10, 99, 0), (5, 0, 100, None), (6, None, 101, -1),
-            (7, 10, None, 9007199254740993), (8, -1, 101, 9007199254740992),
+            (4, 9, 10000, 10), (1, 9, 10000, 10), (2, 9, 10001, 1),
+            (3, 10, 9999, 0), (5, 0, 10000, None), (6, None, 10001, -1),
+            (7, 10, None, 9007199254740993), (8, -1, 10001, 9007199254740992),
         ])
+        self.db.execute("UPDATE Movie SET release_date='2010-01-01'")
 
     def test_top_rated_threshold_nulls_and_all_three_ordering_keys(self):
-        rows = self.db.execute(TOP_RATED.replace("%s", "?"), (0, 100, 20))
+        rows = self.db.execute(TOP_RATED.replace("%s", "?"), (0, 10000, 20))
         self.assertEqual([row[0] for row in rows], [2, 1, 4, 5])
 
     def test_revenue_threshold_nulls_and_descending_id_ties(self):
         rows = self.db.execute(HIGHEST_REVENUE.replace("%s", "?"), (20,))
-        self.assertEqual([row[0] for row in rows], [7, 8, 4, 1, 2])
+        self.assertEqual([row[0] for row in rows], [8, 4, 1, 2])
 
     def test_both_queries_cap_results_with_more_than_twenty_eligible(self):
-        self.db.executemany("INSERT INTO Movie(movie_id,vote_average,vote_count,revenue) VALUES (?,8,100,1)",
+        self.db.executemany("INSERT INTO Movie(movie_id,vote_average,vote_count,revenue,release_date) VALUES (?,8,10000,1,'2010-01-01')",
                             [(i,) for i in range(20, 50)])
-        for query, params in ((TOP_RATED, (0, 100, 20)), (HIGHEST_REVENUE, (20,))):
+        for query, params in ((TOP_RATED, (0, 10000, 20)), (HIGHEST_REVENUE, (20,))):
             self.assertEqual(len(self.db.execute(query.replace("%s", "?"), params).fetchall()), 20)
 
     def test_selects_match_stage_two_sources(self):
@@ -48,7 +50,7 @@ class RankingQueryTests(unittest.TestCase):
         for name, query in (("top_rated_movies", TOP_RATED), ("highest_revenue_movies", HIGHEST_REVENUE)):
             script = (folder / (name + ".sql")).read_text()
             source = script.split(f"PREPARE {name} FROM '")[1].split("';")[0]
-            self.assertEqual(" ".join(source.replace("?", "%s").split()), " ".join(query.split()))
+            self.assertEqual(" ".join(source.replace("''", "'").replace("?", "%s").split()), " ".join(query.split()))
 
 
 class RankingPageTests(unittest.TestCase):
@@ -64,7 +66,7 @@ class RankingPageTests(unittest.TestCase):
     def test_default_ranking_exact_rating_votes_and_safe_link(self):
         response = self.client.get("/rankings?minimum_vote_count=0&limit=100000")
         self.assertEqual(response.status_code, 200)
-        self.cursor.execute.assert_called_once_with(TOP_RATED, (Decimal("0.000"), 100, 20))
+        self.cursor.execute.assert_called_once_with(TOP_RATED, (Decimal("0.000"), 10000, 20))
         for token in (b"9.010", b"12,345", b"1960-02-29", b"&lt;Example&gt;", b'<span class="visually-hidden">Rank </span>1</span>', b'title="9.010">9.0</span>',
                       b"/movies/9007199254740993?ranking=top-rated"):
             self.assertIn(token, response.data)

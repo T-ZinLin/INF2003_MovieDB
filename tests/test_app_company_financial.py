@@ -23,8 +23,8 @@ class QueryContracts(unittest.TestCase):
         for name, query in (("company_comparisons", COMPANY_SQL), ("financial_year_analysis", FINANCIAL_SQL)):
             script = (ROOT / "sql/queries" / (name + ".sql")).read_text()
             original = script.split(f"PREPARE {name} FROM '")[1].split("';")[0]
-            actual = query.replace("/*+ MAX_EXECUTION_TIME(10000) */", "")
-            self.assertEqual(actual.split(), original.replace("?", "%s").split())
+            actual = query
+            self.assertEqual(actual.split(), original.replace("''", "'").replace("?", "%s").split())
 
     def test_accepted_links_rank_first_and_preserve_unknown_metrics(self):
         db = sqlite3.connect(":memory:")
@@ -36,15 +36,15 @@ class QueryContracts(unittest.TestCase):
             CREATE TABLE Movie(movie_id, release_date, popularity, vote_count, vote_average);
             INSERT INTO Production_Company VALUES (3,'C'), (2,'B'), (1,'A'), (4,'Unlinked');
             INSERT INTO Movie_Company VALUES (2,1), (2,2), (3,2), (1,1);
-            INSERT INTO Movie VALUES (1,NULL,NULL,99,10), (2,'1990-01-01',0,100,8);
+            INSERT INTO Movie VALUES (1,'1980-01-01',NULL,1000,NULL), (2,'1990-01-01',0,1000,8);
         """)
-        rows = db.execute(COMPANY_SQL.replace("%s", "?"), (1, 5)).fetchall()
+        rows = db.execute(COMPANY_SQL.replace("%s", "?").replace(" FORCE INDEX (idx_movie_rating_votes_id)", ""), (1, 5)).fetchall()
         self.assertEqual([(r["company_id"], r["movie_count"]) for r in rows], [(2,2),(1,1),(3,1)])
         first = rows[0]
-        self.assertEqual((first["dated_movie_count"], first["undated_movie_count"]), (1, 1))
-        self.assertEqual((first["avg_rating_min100"], first["rated_movie_count_min100"]), (8, 1))
-        self.assertIsNone(rows[1]["first_release_date"])
-        self.assertIsNone(rows[1]["avg_rating_min100"])
+        self.assertEqual((first["dated_movie_count"], first["undated_movie_count"]), (2, 0))
+        self.assertEqual((first["avg_rating"], first["rated_movie_count"]), (8, 1))
+        self.assertEqual(rows[1]["first_release_date"], "1980-01-01")
+        self.assertIsNone(rows[1]["avg_rating"])
         self.assertIsNone(rows[1]["avg_popularity"])
 
     def test_financial_view_independent_coverage_and_unweighted_pair_ratios(self):
@@ -54,14 +54,14 @@ class QueryContracts(unittest.TestCase):
         self.addCleanup(db.close)
         db.row_factory = sqlite3.Row
         db.create_function("YEAR", 1, lambda d: int(d[:4]) if d else None)
-        db.execute("CREATE TABLE Movie(release_date TEXT,budget REAL,revenue REAL)")
-        db.executemany("INSERT INTO Movie VALUES (?,?,?)", [
+        db.execute("CREATE TABLE Movie(movie_id INTEGER PRIMARY KEY,release_date TEXT,budget REAL,revenue REAL,vote_count INTEGER DEFAULT 1000)")
+        db.executemany("INSERT INTO Movie(release_date,budget,revenue) VALUES (?,?,?)", [
             ("2018-01-01",100,50), ("2018-01-02",20,40), ("2018-01-01",None,7),
             ("2018-02-01",0,None), ("2019-02-01",None,None), (None,500,50), ("2020-01-01",30,60)])
         source = (ROOT / "sql/views/analytics_views.sql").read_text()
         view = source.split('VIEW `v_financial_year_analytics` AS', 1)[1].split(';',1)[0]
         db.execute("CREATE VIEW v_financial_year_analytics AS " + view)
-        a,b = db.execute(FINANCIAL_SQL.replace("%s","?"),(2018,2020,20)).fetchall()
+        a,b = db.execute(FINANCIAL_SQL.replace("%s","?").replace(" FORCE INDEX (idx_movie_rating_votes_id)", ""),(2018,2020,20)).fetchall()
         self.assertEqual((a["release_year"], b["release_year"]), (2018,2019))
         self.assertEqual((a["movie_count"], a["budget_known_movie_count"], a["revenue_known_movie_count"]), (4,3,3))
         self.assertEqual((a["positive_pair_movie_count"], a["total_reported_revenue"], a["paired_total_reported_revenue"]), (2,97,90))
@@ -107,7 +107,7 @@ class DashboardTests(unittest.TestCase):
         self.cursor.fetchall.return_value = [dict(company_name=label, company_id=1234, movie_count=2,
             first_release_date=None, latest_release_date=date(2010,2,1), dated_movie_count=1,
             undated_movie_count=1, popularity_known_movie_count=0, avg_popularity=None,
-            rated_movie_count_min100=0, avg_rating_min100=None)]
+            rated_movie_count=0, avg_rating=None)]
         response=self.client.post("/analytics/company", data={"limit":"250000"})
         self.cursor.execute.assert_called_once_with(COMPANY_SQL,(1,5))
         html=response.get_data(as_text=True)

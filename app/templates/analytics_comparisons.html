@@ -31,7 +31,7 @@
 {% include "_analytics_nav.html" %}
 {% if error %}{% include "_discovery_error.html" %}{% endif %}
 <form method="post" action="{{ url_for('main.analytics', family=family) }}" class="report-controls">
-  {% if company %}<p class="report-scope">Top five · all release dates</p>{% endif %}
+  {% if company %}<p class="report-scope">Top five · eligible releases</p>{% endif %}
   {% if not company %}
   <div class="row g-3">{% include "_analytics_years.html" %}</div>
   <p id="year-help" class="form-text mt-3">Up to {{ year_limit }} years. For 2010–2020, enter 2010 and 2021.</p>
@@ -43,7 +43,7 @@
   <section aria-labelledby="trend-title" class="report-results">
     <h2 id="trend-title">{{ 'Movie associations by company' if company else 'Financial coverage, ' ~ start ~ '–' ~ (end|int - 1) }}</h2>
     <p id="yearly-table-caption" class="report-explanation">{% if company %}Top five companies by accepted movie associations.{% else %}Releases with a reported budget or revenue, by year.{% endif %}</p>
-    {% call about_data() %}<p>{% if company %}A film can count toward more than one company. Ties use ascending company ID. Dates refer to associated movie releases. Rating averages include known ratings from films with at least 100 votes.{% else %}Only dated releases in the chosen years are included. Budget and revenue counts cover their own reporting populations, so a movie with both values contributes to both bars. Source currency is unspecified, and reported outliers are included.{% endif %}</p>{% endcall %}
+    {% call about_data() %}<p>{% if company %}A film can count toward more than one company. Ties use ascending company ID. Dates refer to associated movie releases. Rating averages include known ratings from films with at least {{ catalogue_min_votes|count }} votes.{% else %}Only dated releases in the chosen years are included. Budget and revenue counts cover their own reporting populations, so a movie with both values contributes to both bars. Source currency is unspecified, and reported outliers are included.{% endif %}</p>{% endcall %}
     {% include "_analytics_chart.html" %}
     {{ detail_heading() }}
     {% if company %}
@@ -53,7 +53,7 @@
       ('first_release_date','First release','display_date'), ('latest_release_date','Latest release','display_date')]) }}
     {{ figures('Popularity and eligible ratings', [('company_name','Company',none), ('company_id','Company ID','id'),
       ('popularity_known_movie_count','With popularity','count'), ('avg_popularity','Average popularity','average'),
-      ('rated_movie_count_min100','Eligible rated movies','count'), ('avg_rating_min100','Average rating / 10','average')]) }}
+      ('rated_movie_count','Eligible rated movies','count'), ('avg_rating','Average rating / 10','average')]) }}
     {% else %}
     {{ figures('Reporting coverage by release year', [('release_year','Year',none), ('movie_count','Movies','count'),
       ('budget_known_movie_count','Known budget','count'), ('budget_missing_movie_count','Missing budget','count'),

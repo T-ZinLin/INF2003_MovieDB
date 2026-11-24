@@ -4,13 +4,14 @@ from datetime import date
 import re
 
 from .db import get_mysql
+from .catalogue import eligible_sql
 from .movies import InvalidSearch, RESULT_LIMIT
 
 GENRES_QUERY = """
 SELECT /*+ MAX_EXECUTION_TIME(2000) */ genre_id, name
 FROM Genre ORDER BY name ASC, genre_id ASC
 """
-GENRE_DATE_QUERY = """
+GENRE_DATE_QUERY = f"""
 SELECT /*+ MAX_EXECUTION_TIME(5000) */
        m.movie_id, m.title, g.name AS genre, m.release_date,
        m.vote_average, m.popularity, m.vote_count, m.poster_path
@@ -18,7 +19,7 @@ FROM Genre AS g
 JOIN Movie_Genre AS mg ON mg.genre_id = g.genre_id
 JOIN Movie AS m ON m.movie_id = mg.movie_id
 WHERE g.genre_id = %s
-  AND m.release_date IS NOT NULL
+  AND {eligible_sql()}
 """
 
 
