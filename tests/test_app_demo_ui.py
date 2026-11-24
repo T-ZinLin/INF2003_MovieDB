@@ -79,6 +79,29 @@ class DemoUITests(unittest.TestCase):
         self.sync.state.assert_not_called()
         self.movies.delete.assert_not_called()
 
+    def test_sync_steps_retry_visibility_and_demo_number(self):
+        self.enable()
+        self.row.update(movie_id=ID_BASE + 7)
+        path = f"{self.base}/{ID_BASE + 7}"
+        pending = self.http.get(path).get_data(as_text=True)
+        self.assertIn("Demo #7", pending)
+        self.assertIn(str(ID_BASE + 7), pending)  # the full ID stays visible
+        for text in ("Saved in MySQL", "Projected to MongoDB", "Acknowledged",
+                     "Waiting for revision 2", "Last acknowledged revision 1", "Retry synchronisation"):
+            self.assertIn(text, pending)
+        self.assertNotIn("is-final", pending)
+        self.row["synced_revision"] = 2
+        self.sync.visible_profile.return_value = {"revision": 2, "title": "Demo", "release_date": None,
+                                                  "financials": {"budget": None}, "ratings": {"vote_average": None}}
+        synced = self.http.get(path).get_data(as_text=True)
+        self.assertIn("Profile revision 2 verified", synced)
+        self.assertIn("is-final", synced)
+        self.assertNotIn("Retry synchronisation", synced)
+        self.sync.visible_profile.return_value = None
+        attention = self.http.get(path).get_data(as_text=True)
+        self.assertIn("Needs verification", attention)
+        self.assertNotIn("Retry synchronisation", attention)
+
     def test_only_verified_profiles_can_be_displayed(self):
         self.enable()
         self.assertIn(b"Pending synchronisation", self.http.get(self.path).data)

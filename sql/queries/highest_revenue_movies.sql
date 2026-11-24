@@ -13,7 +13,7 @@ SET @result_limit = 20;
 -- Future Python: reuse this SELECT with a driver placeholder for the limit.
 PREPARE highest_revenue_movies FROM '
 SELECT m.movie_id, m.title, m.release_date,
-       m.budget, m.revenue, m.vote_average
+       m.budget, m.revenue, m.vote_average, m.poster_path
 FROM Movie AS m
 WHERE m.revenue > 0
 ORDER BY m.revenue DESC, m.movie_id DESC

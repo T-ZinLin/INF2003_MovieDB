@@ -42,7 +42,11 @@ class ApplicationTests(unittest.TestCase):
         for path in ("/movies", "/movies/filter", "/rankings?ranking=top-rated",
                      "/rankings?ranking=highest-revenue"):
             self.assertIn(f'href="{path}"'.encode(), main)
-        for asset in ("/static/app.css", "/static/vendor/bootstrap-5.3.8/bootstrap.min.css"):
+        # Static dataset snapshot: shown without any database query (asserted below).
+        for figure in (b"1,499,494", b"196,374", b"Production companies"):
+            self.assertIn(figure, main)
+        for asset in ("/static/app.css", "/static/vendor/bootstrap-5.3.8/bootstrap.min.css",
+                      "/static/posters.js", "/static/loading.js"):
             with self.client.get(asset) as static_response:
                 self.assertEqual(static_response.status_code, 200)
         self.mysql_connect.assert_not_called()

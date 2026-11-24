@@ -15,7 +15,7 @@ SET @result_limit = 20;
 -- Future Python: reuse this SELECT with driver placeholders in the same order.
 PREPARE top_rated_movies FROM '
 SELECT m.movie_id, m.title, m.release_date,
-       m.vote_average, m.vote_count, m.popularity
+       m.vote_average, m.vote_count, m.popularity, m.poster_path
 FROM Movie AS m
 WHERE m.vote_average >= ?
   AND m.vote_count >= ?

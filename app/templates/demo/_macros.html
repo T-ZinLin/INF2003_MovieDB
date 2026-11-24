@@ -3,6 +3,42 @@
 {% if row.is_deleted %}<span class="demo-status demo-status-deleted">Deleted</span>{% endif %}
 <span class="demo-status {{ 'demo-status-synced' if row.revision == row.synced_revision else 'demo-status-pending' }}">{{ 'Synchronised' if row.revision == row.synced_revision else 'Pending synchronisation' }}</span>
 {%- endmacro %}
+
+{# "Demo #<movie_id - ID_BASE>" as the main label; the full stored ID stays visible, smaller. #}
+{% macro demo_id(movie_id) -%}
+<span class="demo-number">Demo #{{ movie_id|demo_number }}</span>
+<span class="demo-full-id">ID <span class="movie-id">{{ movie_id }}</span></span>
+{%- endmacro %}
+
+{# Saved in MySQL -> Projected to MongoDB -> Acknowledged, from revision vs
+   synced_revision and the verified profile state. Text stays available to
+   screen readers; colour is never the only signal. #}
+{% macro sync_steps(row, profile, issue) -%}
+{% set acknowledged = row.revision == row.synced_revision %}
+{% if acknowledged and (row.is_deleted or (profile and not issue)) %}
+  {% set projected, projected_detail = 'done', ('Deletion projected; profile hidden' if row.is_deleted else 'Profile revision ' ~ profile.revision ~ ' verified') %}
+{% elif acknowledged %}
+  {% set projected, projected_detail = 'attention', issue or 'Profile could not be verified' %}
+{% else %}
+  {% set projected, projected_detail = 'pending', 'Waiting for revision ' ~ row.revision %}
+{% endif %}
+{% set steps = [
+  ('Saved in MySQL', 'done', 'Revision ' ~ row.revision ~ ' saved'),
+  ('Projected to MongoDB', projected, projected_detail),
+  ('Acknowledged', 'done' if acknowledged else 'pending', 'Last acknowledged revision ' ~ row.synced_revision),
+] %}
+{% set words = {'done': 'Done', 'pending': 'Pending', 'attention': 'Needs verification'} %}
+<ol class="sync-steps list-unstyled" role="list" aria-label="Synchronisation progress">
+  {% for label, state, detail in steps %}
+  <li class="sync-step is-{{ state }}{{ ' is-final' if loop.last and state == 'done' }}">
+    <span class="sync-marker" aria-hidden="true">{{ '✓' if state == 'done' else '!' if state == 'attention' else loop.index }}</span>
+    <span class="sync-text"><span class="sync-label">{{ label }}</span>
+      <span class="sync-state">{{ words[state] }}<span class="visually-hidden">: {{ detail }}.</span></span></span>
+  </li>
+  {% endfor %}
+</ol>
+{%- endmacro %}
+
 {% macro facts(title, released, budget, rating) %}
 <dl class="profile-facts profile-fact">
   <div><dt>Title</dt><dd>{{ title }}</dd></div>

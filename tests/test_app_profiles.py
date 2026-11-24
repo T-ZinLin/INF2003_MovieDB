@@ -119,6 +119,7 @@ class ProfileTests(unittest.TestCase):
         response=self.client.get('/movies/1')
         self.assertEqual(response.status_code, 200)
         self.assertIn(b'Not provided', response.data)
+        self.assertIn(b'profile-label-empty">No genre recorded</li>', response.data)
 
     def test_null_absent_and_zero_are_distinct(self):
         self.movie['financials']={"budget": None, "revenue": Int64(0)}

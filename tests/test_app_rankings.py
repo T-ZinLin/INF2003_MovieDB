@@ -48,8 +48,6 @@ class RankingQueryTests(unittest.TestCase):
         for name, query in (("top_rated_movies", TOP_RATED), ("highest_revenue_movies", HIGHEST_REVENUE)):
             script = (folder / (name + ".sql")).read_text()
             source = script.split(f"PREPARE {name} FROM '")[1].split("';")[0]
-            # Documented UI projection: poster thumbnails need poster_path.
-            source = source.replace("\nFROM Movie", ", m.poster_path\nFROM Movie", 1)
             self.assertEqual(" ".join(source.replace("?", "%s").split()), " ".join(query.split()))
 
 

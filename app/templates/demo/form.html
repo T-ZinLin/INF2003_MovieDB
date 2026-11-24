@@ -4,7 +4,7 @@
 {% block title %}{{ action }} · Demo movies{% endblock %}
 {% block demo_content %}
 <h1 class="status-title">{{ action }}</h1>
-<p class="lead mt-3">{% if row %}Editing revision {{ values.get('revision', '') }} of demo movie {{ row.movie_id }}.{% else %}The movie ID is assigned automatically.{% endif %}</p>
+<p class="lead mt-3">{% if row %}Demo #{{ row.movie_id|demo_number }} · revision {{ values.get('revision', '') }}.{% else %}The movie ID is assigned automatically.{% endif %}</p>
 <div class="demo-form-layout"><form class="search-form filter-form demo-form" method="post" {% if error %}aria-describedby="demo-error"{% endif %}>
   {{ csrf() }}
   {% if row %}<input type="hidden" name="revision" value="{{ values.get('revision', '') }}">{% else %}<input type="hidden" name="reservation" value="{{ reservation }}">{% endif %}

@@ -17,7 +17,7 @@ SET @result_limit = 20;
 -- To inspect the plan, prefix SELECT inside this string with EXPLAIN.
 PREPARE movies_by_genre_date FROM '
 SELECT m.movie_id, m.title, g.name AS genre, m.release_date,
-       m.vote_average, m.popularity
+       m.vote_average, m.popularity, m.poster_path
 FROM Genre AS g
 JOIN Movie_Genre AS mg ON mg.genre_id = g.genre_id
 JOIN Movie AS m ON m.movie_id = mg.movie_id

@@ -1,10 +1,12 @@
 {% extends "demo/layout.html" %}
-{% from "demo/_macros.html" import status, facts, csrf with context %}
+{% from "demo/_macros.html" import status, facts, csrf, demo_id, sync_steps with context %}
 {% block title %}{{ row.title or 'Deleted movie' }} · Demo movies{% endblock %}
 {% block demo_content %}
 <header class="demo-heading"><div><h1 class="status-title movie-title">{{ 'Deleted movie' if row.is_deleted else row.title }}</h1>
-<p class="demo-id">Demo ID <span class="movie-id">{{ row.movie_id }}</span> · Revision {{ row.revision }}</p></div>{% if not row.is_deleted %}<a class="btn btn-dark" href="{{ url_for('demo.edit', movie_id=row.movie_id) }}">Edit movie</a>{% endif %}</header>
-<div class="demo-sync-summary"><div>{% if issue %}<span class="demo-status demo-status-pending">Profile needs verification</span>{% else %}{{ status(row) }}{% endif %}</div><p>Current revision <strong>{{ row.revision }}</strong><span aria-hidden="true"> / </span> Last acknowledged <strong>{{ row.synced_revision }}</strong></p></div>
+<p class="demo-id">{{ demo_id(row.movie_id) }}</p>
+<div class="demo-badges">{% if issue %}<span class="demo-status demo-status-pending">Profile needs verification</span>{% else %}{{ status(row) }}{% endif %}</div></div>
+{% if not row.is_deleted %}<a class="btn btn-dark" href="{{ url_for('demo.edit', movie_id=row.movie_id) }}">Edit movie</a>{% endif %}</header>
+{{ sync_steps(row, profile, issue) }}
 <div class="row g-4 demo-detail-panels">
   <section class="col-md-6"><div class="profile-panel h-100"><p class="eyebrow">Saved source</p><h2 class="h4">MySQL record</h2>
   {% if row.is_deleted %}<p>The movie was deleted. Its ID remains reserved.</p>{% else %}
@@ -17,6 +19,8 @@
   {% elif profile %}<p>Verified profile revision {{ profile.revision }}.</p>
     {{ facts(profile.title, profile.release_date, profile.financials.budget, profile.ratings.vote_average) }}
   {% else %}<p>No acknowledged profile for this revision.</p>{% endif %}
+  {% if row.revision != row.synced_revision %}
   <form class="demo-panel-footer" method="post" action="{{ url_for('demo.retry', movie_id=row.movie_id) }}">{{ csrf() }}<button class="btn btn-outline-dark" type="submit">Retry synchronisation</button></form>
+  {% endif %}
   </div></section>
 </div>{% endblock %}

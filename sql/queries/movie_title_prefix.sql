@@ -22,7 +22,7 @@ SET @title_pattern = CONCAT(
 -- To inspect the plan, prefix SELECT inside this string with EXPLAIN.
 PREPARE movie_title_prefix FROM '
 SELECT m.movie_id, m.title, m.release_date,
-       m.vote_average, m.vote_count, m.popularity
+       m.vote_average, m.vote_count, m.popularity, m.poster_path
 FROM Movie AS m
 WHERE m.title LIKE ? ESCAPE ''=''
 ORDER BY m.title ASC, m.movie_id ASC

@@ -6,9 +6,9 @@
   <div class="hero-copy">
     <p class="eyebrow">Movie Industry Intelligence Platform</p>
     <h1 id="page-title">Explore the<br><em>Movie Industry.</em></h1>
-    <p class="hero-description">Search the movie catalogue.<br class="hero-linebreak"> Analyse industry data.</p>
+    <p class="hero-description">Search the catalogue, analyse the industry and manage your own records.</p>
     <div class="hero-actions d-flex flex-wrap gap-3">
-      <a class="btn btn-dark" href="{{ url_for('main.movies') }}">Explore movies <span aria-hidden="true">↗</span></a>
+      <a class="btn btn-dark" href="{{ url_for('main.movies') }}">Search movies <span aria-hidden="true">↗</span></a>
       <a class="btn btn-outline-light" href="{{ url_for('main.analytics_index') }}">View analytics</a>
     </div>
   </div>
@@ -16,41 +16,50 @@
     <img src="{{ url_for('static', filename='film-reel.svg') }}" alt="" width="560" height="520">
   </div>
 </section>
-<section class="home-directory" aria-labelledby="directory-title">
-  <div class="directory-heading">
-    <p class="eyebrow mb-0">Explore the catalogue</p>
-    <h2 id="directory-title">Browse the movie catalogue.</h2>
-  </div>
-  <div class="directory-layout">
-    <div class="discovery-entries">
-      <a class="directory-link" href="{{ url_for('main.movies') }}">
-        <span class="entry-number" aria-hidden="true">01</span>
-        <span><span class="entry-title">Find a film</span><span class="entry-description">Search by title and open a full profile.</span></span>
-        <span class="entry-arrow" aria-hidden="true">↗</span>
-      </a>
-      <a class="directory-link" href="{{ url_for('main.movie_filters') }}">
-        <span class="entry-number" aria-hidden="true">02</span>
-        <span><span class="entry-title">Explore by genre & date</span><span class="entry-description">Filter by genre and release date.</span></span>
-        <span class="entry-arrow" aria-hidden="true">↗</span>
-      </a>
-      <div class="directory-link ranking-entry">
-        <span class="entry-number" aria-hidden="true">03</span>
-        <div><h3 class="entry-title">Compare movie rankings</h3><p class="entry-description">By audience rating or reported revenue.</p>
-          <div class="d-flex flex-wrap gap-4"><a href="{{ url_for('main.rankings', ranking='top-rated') }}">Top Rated <span aria-hidden="true">↗</span></a><a href="{{ url_for('main.rankings', ranking='highest-revenue') }}">Highest Revenue <span aria-hidden="true">↗</span></a></div>
-        </div>
-      </div>
-    </div>
-    <aside class="research-feature" aria-labelledby="research-title">
-      <p class="eyebrow">Industry analytics</p>
-      <h3 id="research-title">Analyse<br><em>industry trends.</em></h3>
-      <p>Release trends, companies, finances, countries and languages.</p>
-      <a href="{{ url_for('main.analytics_index') }}" class="text-action">Explore industry analytics <span aria-hidden="true">↗</span></a>
-    </aside>
-  </div>
+
+{# Static figures from the frozen dataset snapshot; no database query. #}
+<section class="stats-strip" aria-labelledby="stats-title">
+  <h2 id="stats-title" class="stats-title">Dataset snapshot</h2>
+  <dl>
+    {% for value, label in [('1,499,494', 'Movies'), ('19', 'Genres'), ('196,374', 'Production companies'), ('250', 'Countries'), ('186', 'Languages')] %}
+    <div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>
+    {% endfor %}
+  </dl>
 </section>
-<section class="demo-entry" aria-labelledby="demo-title">
-  <div><p class="eyebrow mb-2">The demonstration workspace</p><h2 id="demo-title">Manage demo movies.</h2></div>
-  <p>Create, edit and delete movies in a separate workspace.</p>
-  <a href="{{ url_for('demo.index') }}" class="text-action">Open demo movies <span aria-hidden="true">↗</span></a>
+
+<section class="home-story" aria-labelledby="story-title">
+  <h2 id="story-title" class="visually-hidden">What you can do</h2>
+  <ol class="story-steps list-unstyled" role="list">
+    <li class="story-step">
+      <span class="story-number" aria-hidden="true">01</span>
+      <p class="story-source">MySQL search · MongoDB profiles</p>
+      <h3>Search</h3>
+      <p class="story-text">Find a film by title, genre or release date, then open its full profile.</p>
+      <ul class="story-links list-unstyled">
+        <li><a href="{{ url_for('main.movies') }}">Search by title</a></li>
+        <li><a href="{{ url_for('main.movie_filters') }}">Genre & dates</a></li>
+        <li><a href="{{ url_for('main.rankings', ranking='top-rated') }}">Top Rated</a></li>
+        <li><a href="{{ url_for('main.rankings', ranking='highest-revenue') }}">Highest Revenue</a></li>
+      </ul>
+    </li>
+    <li class="story-step">
+      <span class="story-number" aria-hidden="true">02</span>
+      <p class="story-source">MySQL analytics views</p>
+      <h3>Analyse</h3>
+      <p class="story-text">Five reports on releases, companies, finances, countries and languages.</p>
+      <ul class="story-links list-unstyled">
+        <li><a href="{{ url_for('main.analytics_index') }}">Open the reports</a></li>
+      </ul>
+    </li>
+    <li class="story-step">
+      <span class="story-number" aria-hidden="true">03</span>
+      <p class="story-source">MySQL writes · MongoDB sync</p>
+      <h3>Manage</h3>
+      <p class="story-text">Create, edit and delete demo movies, and watch each change reach MongoDB.</p>
+      <ul class="story-links list-unstyled">
+        <li><a href="{{ url_for('demo.index') }}">Open demo movies</a></li>
+      </ul>
+    </li>
+  </ol>
 </section>
 {% endblock %}

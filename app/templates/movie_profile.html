@@ -31,11 +31,11 @@
           {% if movie.runtime is defined and movie.runtime is not none %}<li>{{ movie.runtime|runtime }}</li>{% endif %}
         </ul>
         {% endif %}
-        {% if movie.genres is defined and movie.genres %}
         <ul class="genre-chips list-unstyled" aria-label="Genres">
+          {% if movie.genres is defined and movie.genres %}
           {% for genre in movie.genres %}<li class="profile-label">{{ genre.name|profile_value }}</li>{% endfor %}
+          {% else %}<li class="profile-label profile-label-empty">No genre recorded</li>{% endif %}
         </ul>
-        {% endif %}
         <dl class="film-rating">
           <div class="rating-score">
             <dt>Rating</dt>
