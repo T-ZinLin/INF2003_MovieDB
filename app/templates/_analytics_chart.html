@@ -1,7 +1,10 @@
+<div class="report-chart-block">
+  <div class="report-chart-toolbar"><span>Visual comparison</span><a href="#detailed-results">View exact figures <span aria-hidden="true">↓</span></a></div>
   <p class="search-note" id="chart-fallback">The exact figures are available in the table below.</p>
-  <div class="trend-chart" id="chart-panel" hidden>
+  <div class="trend-chart {{ 'report-chart-horizontal' if family in ('company', 'country', 'language') else '' }}" id="chart-panel" hidden>
     <canvas id="release-chart" role="img" aria-labelledby="trend-title" aria-describedby="yearly-table-caption"></canvas>
   </div>
-  <script type="application/json" id="release-series">{{ chart|tojson }}</script>
-  <script defer src="{{ url_for('static', filename='vendor/chartjs-4.5.1/chart.umd.min.js') }}"></script>
-  <script defer src="{{ url_for('static', filename='analytics_counts.js') }}"></script>
+</div>
+<script type="application/json" id="release-series">{{ chart|tojson }}</script>
+<script defer src="{{ url_for('static', filename='vendor/chartjs-4.5.1/chart.umd.min.js') }}"></script>
+<script defer src="{{ url_for('static', filename='analytics_counts.js') }}"></script>

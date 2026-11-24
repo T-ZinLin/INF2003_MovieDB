@@ -1,6 +1,7 @@
 {% macro csrf() %}<input type="hidden" name="csrf" value="{{ session.demo_csrf }}">{% endmacro %}
 {% macro status(row) -%}
-{% if row.is_deleted %}Deleted · {% endif %}{{ 'Synchronised' if row.revision == row.synced_revision else 'Pending synchronisation' }}
+{% if row.is_deleted %}<span class="demo-status demo-status-deleted">Deleted</span>{% endif %}
+<span class="demo-status {{ 'demo-status-synced' if row.revision == row.synced_revision else 'demo-status-pending' }}">{{ 'Synchronised' if row.revision == row.synced_revision else 'Pending synchronisation' }}</span>
 {%- endmacro %}
 {% macro facts(title, released, budget, rating) %}
 <dl class="profile-facts profile-fact">

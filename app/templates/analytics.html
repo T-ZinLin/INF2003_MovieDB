@@ -1,12 +1,14 @@
 {% extends "base.html" %}
+{% from "_analytics_ui.html" import report_heading, report_state, detail_heading %}
 {% block title %}Genre and year analytics{% endblock %}
+{% block main_class %}analytics-page{% endblock %}
 {% block content %}
+{{ report_heading('01', 'Movie releases', 'by year.', 'View annual release counts for a genre, with average popularity and eligible audience ratings.') }}
 {% include "_analytics_nav.html" %}
-<h1 class="status-title">Movie releases <em>by year.</em></h1>
-<p class="lead">Explore how many movies a genre released each year, with their average popularity and audience rating.</p>
 {% if error %}{% include "_discovery_error.html" %}{% endif %}
 {% if genres %}
-<form method="post" action="{{ url_for('main.analytics') }}" class="search-form filter-form my-4">
+<form method="post" action="{{ url_for('main.analytics') }}" class="report-controls">
+  <p class="eyebrow">01 / Report parameters</p>
   <div class="row g-3">
     <div class="col-12 col-md-5">
       <label class="form-label fw-semibold" for="analytics-genre">Genre</label>
@@ -17,27 +19,31 @@
     </div>
     {% include "_analytics_years.html" %}
   </div>
-  <p class="form-text mt-3" id="year-help">Choose up to {{ year_limit }} years. For 2010 through 2020, enter 2010 and 2021.</p>
-  <button type="submit" class="btn btn-dark">Run analysis</button>
+  <div class="report-submit-row"><p class="form-text" id="year-help">Choose up to {{ year_limit }} years. For 2010 through 2020, enter 2010 and 2021.<br>The start year is included; the end year is excluded.</p><button type="submit" class="btn btn-dark">Run analysis</button></div>
 </form>
-{% elif not error %}<p class="search-note">There are no genre choices available.</p>{% endif %}
+{% elif not error %}{{ report_state('No genre choices.', 'There are no genre choices available.') }}{% endif %}
 
 {% if submitted and not error %}
-<section aria-labelledby="trend-title">
-  <h2 id="trend-title" class="h3">{{ genre }} releases, {{ start }}–{{ end|int - 1 }}</h2>
+<section aria-labelledby="trend-title" class="report-results">
+  <p class="eyebrow">02 / Releases over time</p>
+  <h2 id="trend-title">{{ genre }} releases, {{ start }}–{{ end|int - 1 }}</h2>
   {% if rows %}
-  <p>Only years with dated releases appear.</p>
+  <p class="report-explanation">Only years with dated releases appear.</p>
   {% include "_analytics_chart.html" %}
-  <div class="table-responsive mt-4" role="region" tabindex="0" aria-labelledby="yearly-table-caption">
-    <table class="ranking-list w-100">
-      <caption id="yearly-table-caption" class="caption-top">Yearly figures for {{ genre }} (genre ID {{ rows[0].genre_id }}). Rating averages include movies with a known rating and at least 100 votes. Popularity averages include movies with known popularity.</caption>
+  {{ detail_heading() }}
+  <p id="yearly-table-caption" class="report-footnote">Yearly figures for {{ genre }} (genre ID {{ rows[0].genre_id }}). Rating averages include movies with a known rating and at least 100 votes. Popularity averages include movies with known popularity.</p>
+  <div class="table-responsive analytics-table" role="region" tabindex="0" aria-labelledby="yearly-table-caption">
+    <table class="ranking-list report-table w-100">
+      <caption class="visually-hidden">Yearly figures for {{ genre }}</caption>
       <thead><tr><th scope="col">Release year</th><th scope="col">Movies</th><th scope="col">Movies with popularity</th><th scope="col">Average popularity</th><th scope="col">Eligible rated movies</th><th scope="col">Average rating / 10</th></tr></thead>
       <tbody>{% for row in rows %}
         <tr><th scope="row">{{ row.release_year }}</th><td>{{ row.movie_count|profile_value }}</td><td>{{ row.popularity_known_movie_count|profile_value }}</td><td>{{ row.avg_popularity|profile_value }}</td><td>{{ row.rated_movie_count_min100|profile_value }}</td><td>{{ row.avg_rating_min100|profile_value }}</td></tr>
       {% endfor %}</tbody>
     </table>
   </div>
-  {% else %}<p class="search-note">No dated releases match this genre and year range.</p>{% endif %}
+  {% else %}{{ report_state('No matching releases.', 'No dated releases match this genre and year range.') }}{% endif %}
 </section>
+{% elif not submitted and not error and genres %}
+{{ report_state('Choose a genre and year range.', 'Choose a genre and year range, then run the analysis to see the chart and detailed results.') }}
 {% endif %}
 {% endblock %}

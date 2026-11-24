@@ -6,8 +6,8 @@
 {%- endmacro %}
 
 {% macro relationships(label, entries, empty_message='No accepted associations recorded.') -%}
-<section class="profile-panel h-100">
-  <h3 class="h5 mb-3">{{ label }}</h3>
+<section class="film-relationship">
+  <h3>{{ label }}</h3>
   {% if entries is undefined or entries is none %}
   <p class="mb-0">{{ entries|profile_value }}</p>
   {% elif entries %}

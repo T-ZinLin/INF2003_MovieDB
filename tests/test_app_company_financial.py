@@ -8,6 +8,7 @@ import re
 import sqlite3
 import unittest
 from unittest.mock import patch
+from xml.etree import ElementTree
 
 import mysql.connector
 
@@ -86,6 +87,20 @@ class DashboardTests(unittest.TestCase):
                 self.assertIn(label, response.get_data(as_text=True))
             self.assertNotIn(b"<canvas",response.data)
         self.connect.assert_not_called()
+
+    def test_brand_and_report_link_names_include_visible_words(self):
+        html = self.client.get("/analytics/company").get_data(as_text=True)
+        brand = re.search(r'<a class="brand".*?</a>', html, re.S)
+        report_nav = re.search(r'<nav class="report-nav".*?</nav>', html, re.S)
+        self.assertIsNotNone(brand)
+        self.assertIsNotNone(report_nav)
+        links = [ElementTree.fromstring(brand.group())]
+        links.extend(ElementTree.fromstring(report_nav.group()).findall("a"))
+        for link in links:
+            with self.subTest(href=link.get("href")):
+                visible = " ".join(text.strip() for text in link.itertext() if text.strip())
+                name = link.get("aria-label", visible)
+                self.assertIn(visible.casefold(), name.casefold())
 
     def test_company_fixed_bound_safe_labels_and_missing_dates(self):
         label = "Long name </script><script>alert(1)</script>"

@@ -1,26 +1,35 @@
 {% extends "base.html" %}
+{% from "_analytics_ui.html" import report_heading, report_state, detail_heading %}
+{% block main_class %}analytics-page{% endblock %}
 {% set country = family == 'country' %}
 {% set label = 'Production country' if country else 'Spoken language' %}
 {% set name = 'country_name' if country else 'spoken_language_name' %}
 {% block title %}{{ label }} analytics{% endblock %}
 {% block content %}
+{% if country %}
+{{ report_heading('04', 'Production', 'countries.', 'A co-production counts once for each linked production country. Filming locations, nationalities and company headquarters are separate facts.') }}
+{% else %}
+{{ report_heading('05', 'Spoken', 'languages.', 'A multilingual movie counts once for each linked spoken language. The catalogue records the movie’s original-language code separately.') }}
+{% endif %}
 {% include "_analytics_nav.html" %}
-<h1 class="status-title">{% if country %}Production <em>countries.</em>{% else %}Spoken <em>languages.</em>{% endif %}</h1>
-<p class="lead">{% if country %}A co-production counts once for each linked production country. Filming locations, nationalities and company headquarters are separate facts.
-{% else %}A multilingual movie counts once for each linked spoken language. The catalogue records the movie’s original-language code separately.{% endif %}</p>
 {% if error %}{% include "_discovery_error.html" %}{% endif %}
-<form method="post" class="my-4">
+<form method="post" class="report-controls">
+  <p class="eyebrow">01 / Report parameters</p>
+  <p class="report-scope">All release dates · Top five stored {{ 'production-country' if country else 'spoken-language' }} labels by movie associations.</p>
   <button class="btn btn-dark" type="submit">Compare top five {{ 'countries' if country else 'languages' }}</button>
 </form>
 {% if submitted and not error %}
   {% if rows %}
-  <section aria-labelledby="trend-title">
-    <h2 id="trend-title" class="h3">Movie associations by {{ label|lower }}</h2>
-    <p id="yearly-table-caption">Counts include undated movies. Ties follow ascending {{ family }} ID. Average popularity includes only movies with a known popularity value.</p>
+  <section aria-labelledby="trend-title" class="report-results">
+    <p class="eyebrow">02 / {{ 'Production geography' if country else 'Languages on screen' }}</p>
+    <h2 id="trend-title">Movie associations by {{ label|lower }}</h2>
+    <p id="yearly-table-caption" class="report-explanation">Counts include undated movies. Ties follow ascending {{ family }} ID. Average popularity includes only movies with a known popularity value.</p>
     {% include "_analytics_chart.html" %}
-    <div class="table-responsive analytics-table mt-4" role="region" tabindex="0" aria-label="{{ label }} results">
-      <table class="ranking-list w-100">
-        <caption class="caption-top">Top {{ rows|length }} by movie associations across all release dates</caption>
+    {{ detail_heading() }}
+    <p class="report-footnote">Top {{ rows|length }} by movie associations across all release dates</p>
+    <div class="table-responsive analytics-table" role="region" tabindex="0" aria-label="{{ label }} results">
+      <table class="ranking-list report-table w-100">
+        <caption class="visually-hidden">Top {{ rows|length }} by movie associations across all release dates</caption>
         <thead><tr>{% for heading in [label, 'ID', 'Movie associations', 'Dated', 'Undated', 'With popularity', 'Average popularity'] %}
           <th scope="col">{{ heading }}</th>{% endfor %}</tr></thead>
         <tbody>{% for row in rows %}
@@ -31,6 +40,8 @@
       </table>
     </div>
   </section>
-  {% else %}<p class="search-note">No {{ label|lower }} labels are available.</p>{% endif %}
+  {% else %}{{ report_state('No matching labels.', 'No ' ~ label|lower ~ ' labels are available.') }}{% endif %}
+{% elif not submitted and not error %}
+{{ report_state('Run the comparison.', 'Run the comparison to see movie associations by ' ~ label|lower ~ ', alongside dated releases and popularity coverage.') }}
 {% endif %}
 {% endblock %}

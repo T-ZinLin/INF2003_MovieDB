@@ -1,72 +1,69 @@
 {% extends "base.html" %}
 {% from "_profile_macros.html" import fact, relationships %}
 {% block title %}{{ movie.title|profile_value }}{% endblock %}
+{% block main_class %}movie-profile-page{% endblock %}
 {% block content %}
 {% set ratings = movie.get('ratings') or {} %}
 {% set financials = movie.get('financials') or {} %}
 {% set source = movie.get('source') or {} %}
 {% set company_parse = source.get('company_parse') or {} %}
-<a class="d-inline-block mb-4" href="{{ back_url }}">← Back to {{ back_label }}</a>
-<header class="profile-header pb-4 mb-4">
-  <p class="eyebrow">Movie profile / TMDB {{ movie._id }}</p>
+<div class="profile-breadcrumb"><a href="{{ back_url }}">← Back to {{ back_label }}</a><span>MongoDB · Movie profile</span></div>
+<header class="film-heading">
+  <p class="eyebrow">Movie profile <span class="film-identifier">/ TMDB {{ movie._id }}</span></p>
   <h1 class="profile-title">{{ movie.title|profile_value }}</h1>
-  {% if movie.original_title is defined and movie.original_title is not none %}
-  <p class="mt-3 mb-0">Original title: {{ movie.original_title }}</p>
-  {% endif %}
+  <div class="film-heading-meta">
+    <p class="film-original">Original title: <span>{{ movie.original_title|profile_value }}</span></p>
+    <p class="film-release">Release date (UTC): <span>{{ movie.release_date|utc_date }}</span></p>
+  </div>
   {% if movie.tagline is defined and movie.tagline is not none %}
-  <p class="profile-tagline mt-3 mb-0">{{ movie.tagline }}</p>
+  <p class="profile-tagline">{{ movie.tagline }}</p>
   {% endif %}
 </header>
 
-<div class="row g-4">
-  <div class="col-lg-8">
-    <section class="mb-4" aria-labelledby="overview-heading">
-      <h2 id="overview-heading" class="h3">Overview</h2>
-      <p class="profile-text mb-0">{{ movie.overview|profile_value }}</p>
+<div class="film-editorial">
+    <section class="film-overview" aria-labelledby="overview-heading">
+      <p class="eyebrow">The story</p>
+      <h2 id="overview-heading">Overview</h2>
+      <p class="profile-text">{{ movie.overview|profile_value }}</p>
     </section>
-    <section class="profile-panel" aria-labelledby="details-heading">
-      <h2 id="details-heading" class="h4 mb-4">Movie details</h2>
-      <dl class="profile-facts mb-0">
-        {{ fact('Release date (UTC)', movie.release_date, date=true) }}
-        {{ fact('Runtime', movie.runtime) }}
-        {{ fact('Status', movie.status) }}
-        {{ fact('Original-language code', movie.original_language) }}
-      </dl>
-    </section>
-  </div>
-  <aside class="col-lg-4" aria-labelledby="ratings-heading">
-    <section class="profile-panel profile-ratings h-100">
-      <p class="eyebrow">Audience & activity</p>
-      <h2 id="ratings-heading" class="h4 mb-4">Ratings</h2>
-      <dl class="mb-0">
-        {{ fact('Vote average (out of 10)', ratings.vote_average) }}
-        {{ fact('Vote count', ratings.vote_count) }}
-        {{ fact('Popularity', movie.popularity) }}
-      </dl>
-    </section>
+  <aside class="film-ratings" aria-labelledby="ratings-heading">
+    <p class="eyebrow">Audience & activity</p>
+    <h2 id="ratings-heading">Ratings</h2>
+    <dl>
+      {{ fact('Vote average (out of 10)', ratings.vote_average) }}
+      {{ fact('Vote count', ratings.vote_count) }}
+      {{ fact('Popularity', movie.popularity) }}
+    </dl>
   </aside>
+  <section class="film-details" aria-labelledby="details-heading">
+    <h2 id="details-heading">Movie details</h2>
+    <dl class="film-detail-facts">
+      {{ fact('Runtime', movie.runtime) }}
+      {{ fact('Status', movie.status) }}
+      {{ fact('Original-language code', movie.original_language) }}
+    </dl>
+  </section>
 </div>
 
-<section class="mt-5" aria-labelledby="financial-heading">
-  <h2 id="financial-heading" class="h3">Reported finances</h2>
-  <p class="small">Amounts are preserved as reported. The source does not establish currency units.</p>
-  <dl class="profile-facts profile-panel">
+<section class="film-section film-finances" aria-labelledby="financial-heading">
+  <div class="film-section-intro"><p class="eyebrow">Reported figures</p><h2 id="financial-heading">Budget & revenue</h2><p>Amounts are preserved as reported. The source does not establish currency units.</p></div>
+  <dl class="film-financial-facts">
     {{ fact('Budget', financials.budget) }}
     {{ fact('Revenue', financials.revenue) }}
   </dl>
 </section>
 
-<section class="mt-5" aria-labelledby="relationships-heading">
-  <h2 id="relationships-heading" class="h3 mb-3">Genres & production</h2>
-  <div class="row g-3">
-    <div class="col-md-6">{{ relationships('Genres', movie.genres) }}</div>
-    <div class="col-md-6">{{ relationships('Production companies', movie.production_companies, 'No accepted company associations recorded. This does not establish that no company was involved.') }}</div>
-    <div class="col-md-6">{{ relationships('Production countries', movie.production_countries) }}</div>
-    <div class="col-md-6">{{ relationships('Spoken languages', movie.spoken_languages) }}</div>
+<section class="film-section film-connections" aria-labelledby="relationships-heading">
+  <div class="film-section-intro"><p class="eyebrow">Movie associations</p><h2 id="relationships-heading">Genres & production</h2><p>Recorded genres, production companies, production countries and spoken languages.</p></div>
+  <div class="film-relationships">
+    {{ relationships('Genres', movie.genres) }}
+    {{ relationships('Production companies', movie.production_companies, 'No accepted company associations recorded. This does not establish that no company was involved.') }}
+    {{ relationships('Production countries', movie.production_countries) }}
+    {{ relationships('Spoken languages', movie.spoken_languages) }}
+    {% if company_parse.status == 'AMBIGUOUS' %}
+    <p class="search-note mt-3">The source company text is ambiguous. No company relationships were inferred from it; the original text and parsing provenance are available below.</p>
+    {% endif %}
   </div>
-  {% if company_parse.status == 'AMBIGUOUS' %}
-  <p class="search-note mt-3">The source company text is ambiguous. No company relationships were inferred from it; the original text and parsing provenance are available below.</p>
-  {% endif %}
 </section>
 
 <details class="profile-source mt-5">

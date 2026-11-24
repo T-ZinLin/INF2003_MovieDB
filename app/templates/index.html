@@ -1,25 +1,60 @@
 {% extends "base.html" %}
+{% block title %}MovieDB · Movie Industry Intelligence{% endblock %}
+{% block main_class %}home-page{% endblock %}
 {% block content %}
-<header class="hero mb-4" aria-labelledby="page-title">
-  <h1 id="page-title">Movie Industry<br><em>Intelligence.</em></h1>
-  <p class="lead mt-4 mb-0">Explore films by title, genre, rating or reported revenue. Open any result to see its story, production details and source information.</p>
-</header>
-<section class="discovery-grid" aria-label="Explore the movie catalogue">
-  <article>
-    <h2 class="h3"><a href="{{ url_for('main.movies') }}">Search movies</a></h2>
-    <p>Know the beginning of a title? Find matching films and compare their release dates.</p>
-  </article>
-  <article>
-    <h2 class="h3"><a href="{{ url_for('main.movie_filters') }}">Genre &amp; dates</a></h2>
-    <p>Choose a genre and an optional date range to browse releases, newest first.</p>
-  </article>
-  <article>
-    <h2 class="h3">Rankings</h2>
-    <p>Explore the catalogue’s highest ratings and reported revenues.</p>
-    <div class="d-flex flex-wrap gap-3">
-      <a href="{{ url_for('main.rankings', ranking='top-rated') }}">Top Rated</a>
-      <a href="{{ url_for('main.rankings', ranking='highest-revenue') }}">Highest Revenue</a>
+<section class="home-hero" aria-labelledby="page-title">
+  <div class="hero-copy">
+    <p class="eyebrow">Movie Industry Intelligence Platform</p>
+    <h1 id="page-title">Explore the<br><em>Movie Industry.</em></h1>
+    <p class="hero-description">Search the movie catalogue.<br class="hero-linebreak"> Analyse industry data.</p>
+    <p class="hero-intro">Find movie profiles, compare ratings and revenue, and examine release and production trends.</p>
+    <div class="hero-actions d-flex flex-wrap gap-3">
+      <a class="btn btn-dark" href="{{ url_for('main.movies') }}">Explore movies <span aria-hidden="true">↗</span></a>
+      <a class="btn btn-outline-light" href="{{ url_for('main.analytics_index') }}">View analytics</a>
     </div>
-  </article>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <img src="{{ url_for('static', filename='film-reel.svg') }}" alt="" width="560" height="520">
+    <span class="art-caption">MovieDB · Industry research</span>
+  </div>
+</section>
+<section class="home-directory" aria-labelledby="directory-title">
+  <div class="directory-heading">
+    <p class="eyebrow mb-0">Explore the catalogue</p>
+    <h2 id="directory-title">Browse the movie catalogue.</h2>
+  </div>
+  <div class="directory-layout">
+    <div class="discovery-entries">
+      <a class="directory-link" href="{{ url_for('main.movies') }}">
+        <span class="entry-number" aria-hidden="true">01</span>
+        <span><span class="entry-title">Find a film</span><span class="entry-description">Search by title to view a film’s synopsis, genres and production details.</span></span>
+        <span class="entry-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="directory-link" href="{{ url_for('main.movie_filters') }}">
+        <span class="entry-number" aria-hidden="true">02</span>
+        <span><span class="entry-title">Explore by genre & date</span><span class="entry-description">Filter movies by genre and an optional release-date range.</span></span>
+        <span class="entry-arrow" aria-hidden="true">↗</span>
+      </a>
+      <div class="directory-link ranking-entry">
+        <span class="entry-number" aria-hidden="true">03</span>
+        <div><h3 class="entry-title">Compare movie rankings</h3><p class="entry-description">Browse rankings by audience rating or reported revenue.</p>
+          <div class="d-flex flex-wrap gap-4"><a href="{{ url_for('main.rankings', ranking='top-rated') }}">Top Rated <span aria-hidden="true">↗</span></a><a href="{{ url_for('main.rankings', ranking='highest-revenue') }}">Highest Revenue <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </div>
+    </div>
+    <aside class="research-feature" aria-labelledby="research-title">
+      <p class="eyebrow">Industry analytics</p>
+      <h3 id="research-title">Analyse<br><em>industry trends.</em></h3>
+      <p>Investigate release trends, production companies, reported finances, countries and languages.</p>
+      <a href="{{ url_for('main.analytics_index') }}" class="text-action">Explore industry analytics <span aria-hidden="true">↗</span></a>
+      <span class="research-rule" aria-hidden="true"></span>
+      <p class="research-note">Five reports provide charts and detailed tables for comparing the catalogue.</p>
+    </aside>
+  </div>
+</section>
+<section class="demo-entry" aria-labelledby="demo-title">
+  <div><p class="eyebrow mb-2">The demonstration workspace</p><h2 id="demo-title">Manage demo movies.</h2></div>
+  <p>Create, edit and delete demonstration movies separately from the imported catalogue.</p>
+  <a href="{{ url_for('demo.index') }}" class="text-action">Open demo movies <span aria-hidden="true">↗</span></a>
 </section>
 {% endblock %}

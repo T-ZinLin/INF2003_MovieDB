@@ -18,12 +18,13 @@ using the original TMDB ID; the back link retains your search. See the
 Open [Genre & dates](http://127.0.0.1:5000/movies/filter) to choose a genre and
 optional release dates. The start is inclusive and the end is exclusive.
 
-**Demo movies:** Normal startup shows a deployment approval notice at
-`/demo-movies`. To try create, edit, delete and sync recovery locally, run
-`& '.\.venv\Scripts\python.exe' tests\verify_separate_demo.py --serve`, then open
-[the disposable Option B demo](http://127.0.0.1:5003/demo-movies). Ctrl+C ends the
-session and discards its synthetic catalogue and demo data. The
-[Stage 4D-4 setup guide](docs/stage4d4_separate_demo.md) covers the approved-target launcher and recovery.
+**Demo movies.** Normal startup displays the catalogue with editing disabled.
+For the verified persistent demo, start the existing database services, stop the
+normal Flask listener if necessary and run
+`& '.\.venv\Scripts\python.exe' run_app.py --demo`. Open the
+[demo register](http://127.0.0.1:5000/demo-movies). The separate disposable
+rehearsal uses port 5003. See the [user manual](docs/user_manual.md) for setup,
+both launch modes and instructions for using the application.
 
 [Rankings](http://127.0.0.1:5000/rankings) shows up to 20 movies by rating
 (at least 100 votes) or positive reported revenue. Select a title to open its

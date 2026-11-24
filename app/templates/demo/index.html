@@ -2,16 +2,23 @@
 {% from "demo/_macros.html" import status %}
 {% block title %}Demo movies{% endblock %}
 {% block demo_content %}
-<h1 class="status-title">Demo <em>movies.</em></h1>
-<p class="lead mt-3">Manage your demonstration movies and check when their MongoDB profiles catch up.</p>
-<a class="btn btn-dark" href="{{ url_for('demo.create') }}">Create movie</a>
-<section class="mt-5" aria-labelledby="records"><h2 class="h4" id="records">Movie register</h2>
-{% if rows %}<ul class="movie-list list-unstyled">{% for row in rows %}
-  <li class="movie-result py-3">
-    <h3 class="movie-title h5"><a href="{{ url_for('demo.detail', movie_id=row.movie_id) }}">{{ row.title if not row.is_deleted else 'Deleted movie · ' ~ row.movie_id }}</a></h3>
-    <p class="mb-2">{% if not row.is_deleted %}Release date: {{ row.release_date|profile_value }} · {% endif %}Revision {{ row.revision }} · {{ status(row) }}</p>
-    {% if not row.is_deleted %}<a href="{{ url_for('demo.edit', movie_id=row.movie_id) }}" aria-label="Edit {{ row.title }}">Edit movie</a>{% endif %}
-  </li>{% endfor %}</ul>
-{% else %}<p class="search-note">No demo movies on this page.</p>{% endif %}
-{% if more %}<a href="{{ url_for('demo.index', after=rows[-1].movie_id) }}">Next 20 records →</a>{% endif %}
+<header class="demo-heading"><div><h1 class="status-title">Manage <em>demo movies.</em></h1>
+<p class="lead">Manage demonstration movies and check their synchronisation status.</p></div>
+<a class="btn btn-dark" href="{{ url_for('demo.create') }}">+ Create movie</a></header>
+<section class="demo-register" aria-labelledby="records">
+<div class="demo-section-heading"><h2 id="records">Movie register</h2><p>{{ rows|length }} {{ 'record' if rows|length == 1 else 'records' }} on this page</p></div>
+{% if rows %}
+<p class="demo-help" id="register-help">Synchronisation reflects the last acknowledged revision. Open a record to verify its current profile. Scroll the table to see all columns on smaller screens.</p>
+<div class="demo-table-scroll" tabindex="0" role="region" aria-labelledby="records" aria-describedby="register-help">
+<table class="demo-table"><caption class="visually-hidden">Demonstration movies, revisions and available actions</caption>
+<thead><tr><th scope="col">Movie / demo ID</th><th scope="col">Release date</th><th scope="col">Revision</th><th scope="col">Synchronisation</th><th scope="col">Actions</th></tr></thead>
+<tbody>{% for row in rows %}<tr>
+<th scope="row"><a class="demo-record-title" href="{{ url_for('demo.detail', movie_id=row.movie_id) }}">{{ row.title if not row.is_deleted else 'Deleted movie' }}</a><span class="demo-id">{{ row.movie_id }}</span></th>
+<td>{{ row.release_date|profile_value if not row.is_deleted else 'Not applicable' }}</td>
+<td><span class="demo-revision">{{ row.revision }}</span><small>Acknowledged: {{ row.synced_revision }}</small></td>
+<td>{{ status(row) }}</td>
+<td><div class="demo-row-actions"><a href="{{ url_for('demo.detail', movie_id=row.movie_id) }}" aria-label="View demo movie {{ row.movie_id }}">View</a>{% if not row.is_deleted %}<a href="{{ url_for('demo.edit', movie_id=row.movie_id) }}" aria-label="Edit {{ row.title }}">Edit</a><a class="demo-delete-link" href="{{ url_for('demo.delete', movie_id=row.movie_id) }}" aria-label="Delete {{ row.title }}">Delete</a>{% endif %}</div></td>
+</tr>{% endfor %}</tbody></table></div>
+{% else %}<div class="demo-state"><span class="eyebrow">Movie register</span><h3>No demo movies on this page.</h3><p>Create a demonstration movie to begin, or return to the first page to review earlier records.</p><div class="demo-actions"><a class="btn btn-dark" href="{{ url_for('demo.create') }}">Create movie</a>{% if request.args.get('after') %}<a href="{{ url_for('demo.index') }}">First page</a>{% endif %}</div></div>{% endif %}
+<div class="demo-register-footer"><p>Demo records are managed independently of imported movies.</p>{% if more %}<a href="{{ url_for('demo.index', after=rows[-1].movie_id) }}">Next 20 records →</a>{% endif %}</div>
 </section>{% endblock %}

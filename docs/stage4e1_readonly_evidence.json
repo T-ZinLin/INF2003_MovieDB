@@ -1,0 +1,1416 @@
+{
+  "stage": "4E-1",
+  "verified_at_utc": "2026-11-13T08:48:16.051497+00:00",
+  "scope": "Read-only metadata, point lookups, bounded indexed results, planner-only explains; no performance timings or full-catalogue aggregation/count scans.",
+  "mysql": {
+    "version": "8.4.13",
+    "objects": [
+      {
+        "TABLE_NAME": "country",
+        "TABLE_TYPE": "BASE TABLE",
+        "ENGINE": "InnoDB"
+      },
+      {
+        "TABLE_NAME": "genre",
+        "TABLE_TYPE": "BASE TABLE",
+        "ENGINE": "InnoDB"
+      },
+      {
+        "TABLE_NAME": "language",
+        "TABLE_TYPE": "BASE TABLE",
+        "ENGINE": "InnoDB"
+      },
+      {
+        "TABLE_NAME": "movie",
+        "TABLE_TYPE": "BASE TABLE",
+        "ENGINE": "InnoDB"
+      },
+      {
+        "TABLE_NAME": "movie_company",
+        "TABLE_TYPE": "BASE TABLE",
+        "ENGINE": "InnoDB"
+      },
+      {
+        "TABLE_NAME": "movie_country",
+        "TABLE_TYPE": "BASE TABLE",
+        "ENGINE": "InnoDB"
+      },
+      {
+        "TABLE_NAME": "movie_genre",
+        "TABLE_TYPE": "BASE TABLE",
+        "ENGINE": "InnoDB"
+      },
+      {
+        "TABLE_NAME": "movie_language",
+        "TABLE_TYPE": "BASE TABLE",
+        "ENGINE": "InnoDB"
+      },
+      {
+        "TABLE_NAME": "production_company",
+        "TABLE_TYPE": "BASE TABLE",
+        "ENGINE": "InnoDB"
+      },
+      {
+        "TABLE_NAME": "v_company_analytics",
+        "TABLE_TYPE": "VIEW",
+        "ENGINE": null
+      },
+      {
+        "TABLE_NAME": "v_country_analytics",
+        "TABLE_TYPE": "VIEW",
+        "ENGINE": null
+      },
+      {
+        "TABLE_NAME": "v_financial_year_analytics",
+        "TABLE_TYPE": "VIEW",
+        "ENGINE": null
+      },
+      {
+        "TABLE_NAME": "v_genre_year_analytics",
+        "TABLE_TYPE": "VIEW",
+        "ENGINE": null
+      },
+      {
+        "TABLE_NAME": "v_spoken_language_analytics",
+        "TABLE_TYPE": "VIEW",
+        "ENGINE": null
+      }
+    ],
+    "constraints": [
+      {
+        "CONSTRAINT_TYPE": "CHECK",
+        "n": 17
+      },
+      {
+        "CONSTRAINT_TYPE": "FOREIGN KEY",
+        "n": 8
+      },
+      {
+        "CONSTRAINT_TYPE": "PRIMARY KEY",
+        "n": 9
+      },
+      {
+        "CONSTRAINT_TYPE": "UNIQUE",
+        "n": 4
+      }
+    ],
+    "indexes": [
+      {
+        "TABLE_NAME": "country",
+        "INDEX_NAME": "PRIMARY",
+        "SEQ_IN_INDEX": 1,
+        "COLUMN_NAME": "country_id",
+        "COLLATION": "A",
+        "NON_UNIQUE": 0
+      },
+      {
+        "TABLE_NAME": "country",
+        "INDEX_NAME": "uq_country_name",
+        "SEQ_IN_INDEX": 1,
+        "COLUMN_NAME": "name",
+        "COLLATION": "A",
+        "NON_UNIQUE": 0
+      },
+      {
+        "TABLE_NAME": "genre",
+        "INDEX_NAME": "PRIMARY",
+        "SEQ_IN_INDEX": 1,
+        "COLUMN_NAME": "genre_id",
+        "COLLATION": "A",
+        "NON_UNIQUE": 0
+      },
+      {
+        "TABLE_NAME": "genre",
+        "INDEX_NAME": "uq_genre_name",
+        "SEQ_IN_INDEX": 1,
+        "COLUMN_NAME": "name",
+        "COLLATION": "A",
+        "NON_UNIQUE": 0
+      },
+      {
+        "TABLE_NAME": "language",
+        "INDEX_NAME": "PRIMARY",
+        "SEQ_IN_INDEX": 1,
+        "COLUMN_NAME": "language_id",
+        "COLLATION": "A",
+        "NON_UNIQUE": 0
+      },
+      {
+        "TABLE_NAME": "language",
+        "INDEX_NAME": "uq_language_name",
+        "SEQ_IN_INDEX": 1,
+        "COLUMN_NAME": "name",
+        "COLLATION": "A",
+        "NON_UNIQUE": 0
+      },
+      {
+        "TABLE_NAME": "movie",
+        "INDEX_NAME": "idx_movie_language_release",
+        "SEQ_IN_INDEX": 1,
+        "COLUMN_NAME": "original_language",
+        "COLLATION": "A",
+        "NON_UNIQUE": 1
+      },
+      {
+        "TABLE_NAME": "movie",
+        "INDEX_NAME": "idx_movie_language_release",
+        "SEQ_IN_INDEX": 2,
+        "COLUMN_NAME": "release_date",
+        "COLLATION": "A",
+        "NON_UNIQUE": 1
+      },
+      {
+        "TABLE_NAME": "movie",
+        "INDEX_NAME": "idx_movie_popularity",
+        "SEQ_IN_INDEX": 1,
+        "COLUMN_NAME": "popularity",
+        "COLLATION": "A",
+        "NON_UNIQUE": 1
+      },
+      {
+        "TABLE_NAME": "movie",
+        "INDEX_NAME": "idx_movie_rating_votes_id",
+        "SEQ_IN_INDEX": 1,
+        "COLUMN_NAME": "vote_average",
+        "COLLATION": "D",
+        "NON_UNIQUE": 1
+      },
+      {
+        "TABLE_NAME": "movie",
+        "INDEX_NAME": "idx_movie_rating_votes_id",
+        "SEQ_IN_INDEX": 2,
+        "COLUMN_NAME": "vote_count",
+        "COLLATION": "D",
+        "NON_UNIQUE": 1
+      },
+      {
+        "TABLE_NAME": "movie",
+        "INDEX_NAME": "idx_movie_rating_votes_id",
+        "SEQ_IN_INDEX": 3,
+        "COLUMN_NAME": "movie_id",
+        "COLLATION": "A",
+        "NON_UNIQUE": 1
+      },
+      {
+        "TABLE_NAME": "movie",
+        "INDEX_NAME": "idx_movie_release_date",
+        "SEQ_IN_INDEX": 1,
+        "COLUMN_NAME": "release_date",
+        "COLLATION": "A",
+        "NON_UNIQUE": 1
+      },
+      {
+        "TABLE_NAME": "movie",
+        "INDEX_NAME": "idx_movie_revenue",
+        "SEQ_IN_INDEX": 1,
+        "COLUMN_NAME": "revenue",
+        "COLLATION": "A",
+        "NON_UNIQUE": 1
+      },
+      {
+        "TABLE_NAME": "movie",
+        "INDEX_NAME": "idx_movie_status_release",
+        "SEQ_IN_INDEX": 1,
+        "COLUMN_NAME": "status",
+        "COLLATION": "A",
+        "NON_UNIQUE": 1
+      },
+      {
+        "TABLE_NAME": "movie",
+        "INDEX_NAME": "idx_movie_status_release",
+        "SEQ_IN_INDEX": 2,
+        "COLUMN_NAME": "release_date",
+        "COLLATION": "A",
+        "NON_UNIQUE": 1
+      },
+      {
+        "TABLE_NAME": "movie",
+        "INDEX_NAME": "idx_movie_title",
+        "SEQ_IN_INDEX": 1,
+        "COLUMN_NAME": "title",
+        "COLLATION": "A",
+        "NON_UNIQUE": 1
+      },
+      {
+        "TABLE_NAME": "movie",
+        "INDEX_NAME": "idx_movie_vote_average",
+        "SEQ_IN_INDEX": 1,
+        "COLUMN_NAME": "vote_average",
+        "COLLATION": "A",
+        "NON_UNIQUE": 1
+      },
+      {
+        "TABLE_NAME": "movie",
+        "INDEX_NAME": "PRIMARY",
+        "SEQ_IN_INDEX": 1,
+        "COLUMN_NAME": "movie_id",
+        "COLLATION": "A",
+        "NON_UNIQUE": 0
+      },
+      {
+        "TABLE_NAME": "movie_company",
+        "INDEX_NAME": "idx_movie_company_company_movie",
+        "SEQ_IN_INDEX": 1,
+        "COLUMN_NAME": "company_id",
+        "COLLATION": "A",
+        "NON_UNIQUE": 1
+      },
+      {
+        "TABLE_NAME": "movie_company",
+        "INDEX_NAME": "idx_movie_company_company_movie",
+        "SEQ_IN_INDEX": 2,
+        "COLUMN_NAME": "movie_id",
+        "COLLATION": "A",
+        "NON_UNIQUE": 1
+      },
+      {
+        "TABLE_NAME": "movie_company",
+        "INDEX_NAME": "PRIMARY",
+        "SEQ_IN_INDEX": 1,
+        "COLUMN_NAME": "movie_id",
+        "COLLATION": "A",
+        "NON_UNIQUE": 0
+      },
+      {
+        "TABLE_NAME": "movie_company",
+        "INDEX_NAME": "PRIMARY",
+        "SEQ_IN_INDEX": 2,
+        "COLUMN_NAME": "company_id",
+        "COLLATION": "A",
+        "NON_UNIQUE": 0
+      },
+      {
+        "TABLE_NAME": "movie_country",
+        "INDEX_NAME": "idx_movie_country_country_movie",
+        "SEQ_IN_INDEX": 1,
+        "COLUMN_NAME": "country_id",
+        "COLLATION": "A",
+        "NON_UNIQUE": 1
+      },
+      {
+        "TABLE_NAME": "movie_country",
+        "INDEX_NAME": "idx_movie_country_country_movie",
+        "SEQ_IN_INDEX": 2,
+        "COLUMN_NAME": "movie_id",
+        "COLLATION": "A",
+        "NON_UNIQUE": 1
+      },
+      {
+        "TABLE_NAME": "movie_country",
+        "INDEX_NAME": "PRIMARY",
+        "SEQ_IN_INDEX": 1,
+        "COLUMN_NAME": "movie_id",
+        "COLLATION": "A",
+        "NON_UNIQUE": 0
+      },
+      {
+        "TABLE_NAME": "movie_country",
+        "INDEX_NAME": "PRIMARY",
+        "SEQ_IN_INDEX": 2,
+        "COLUMN_NAME": "country_id",
+        "COLLATION": "A",
+        "NON_UNIQUE": 0
+      },
+      {
+        "TABLE_NAME": "movie_genre",
+        "INDEX_NAME": "idx_movie_genre_genre_movie",
+        "SEQ_IN_INDEX": 1,
+        "COLUMN_NAME": "genre_id",
+        "COLLATION": "A",
+        "NON_UNIQUE": 1
+      },
+      {
+        "TABLE_NAME": "movie_genre",
+        "INDEX_NAME": "idx_movie_genre_genre_movie",
+        "SEQ_IN_INDEX": 2,
+        "COLUMN_NAME": "movie_id",
+        "COLLATION": "A",
+        "NON_UNIQUE": 1
+      },
+      {
+        "TABLE_NAME": "movie_genre",
+        "INDEX_NAME": "PRIMARY",
+        "SEQ_IN_INDEX": 1,
+        "COLUMN_NAME": "movie_id",
+        "COLLATION": "A",
+        "NON_UNIQUE": 0
+      },
+      {
+        "TABLE_NAME": "movie_genre",
+        "INDEX_NAME": "PRIMARY",
+        "SEQ_IN_INDEX": 2,
+        "COLUMN_NAME": "genre_id",
+        "COLLATION": "A",
+        "NON_UNIQUE": 0
+      },
+      {
+        "TABLE_NAME": "movie_language",
+        "INDEX_NAME": "idx_movie_language_language_movie",
+        "SEQ_IN_INDEX": 1,
+        "COLUMN_NAME": "language_id",
+        "COLLATION": "A",
+        "NON_UNIQUE": 1
+      },
+      {
+        "TABLE_NAME": "movie_language",
+        "INDEX_NAME": "idx_movie_language_language_movie",
+        "SEQ_IN_INDEX": 2,
+        "COLUMN_NAME": "movie_id",
+        "COLLATION": "A",
+        "NON_UNIQUE": 1
+      },
+      {
+        "TABLE_NAME": "movie_language",
+        "INDEX_NAME": "PRIMARY",
+        "SEQ_IN_INDEX": 1,
+        "COLUMN_NAME": "movie_id",
+        "COLLATION": "A",
+        "NON_UNIQUE": 0
+      },
+      {
+        "TABLE_NAME": "movie_language",
+        "INDEX_NAME": "PRIMARY",
+        "SEQ_IN_INDEX": 2,
+        "COLUMN_NAME": "language_id",
+        "COLLATION": "A",
+        "NON_UNIQUE": 0
+      },
+      {
+        "TABLE_NAME": "production_company",
+        "INDEX_NAME": "PRIMARY",
+        "SEQ_IN_INDEX": 1,
+        "COLUMN_NAME": "company_id",
+        "COLLATION": "A",
+        "NON_UNIQUE": 0
+      },
+      {
+        "TABLE_NAME": "production_company",
+        "INDEX_NAME": "uq_production_company_name",
+        "SEQ_IN_INDEX": 1,
+        "COLUMN_NAME": "name",
+        "COLLATION": "A",
+        "NON_UNIQUE": 0
+      }
+    ],
+    "physical_index_count": 25,
+    "movie_columns": [
+      {
+        "COLUMN_NAME": "movie_id",
+        "COLUMN_TYPE": "bigint unsigned",
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": null,
+        "EXTRA": ""
+      },
+      {
+        "COLUMN_NAME": "title",
+        "COLUMN_TYPE": "varchar(500)",
+        "IS_NULLABLE": "NO",
+        "COLLATION_NAME": "utf8mb4_unicode_ci",
+        "EXTRA": ""
+      },
+      {
+        "COLUMN_NAME": "original_title",
+        "COLUMN_TYPE": "varchar(500)",
+        "IS_NULLABLE": "YES",
+        "COLLATION_NAME": "utf8mb4_unicode_ci",
+        "EXTRA": ""
+      },
+      {
+        "COLUMN_NAME": "release_date",
+        "COLUMN_TYPE": "date",
+        "IS_NULLABLE": "YES",
+        "COLLATION_NAME": null,
+        "EXTRA": ""
+      },
+      {
+        "COLUMN_NAME": "runtime",
+        "COLUMN_TYPE": "int unsigned",
+        "IS_NULLABLE": "YES",
+        "COLLATION_NAME": null,
+        "EXTRA": ""
+      },
+      {
+        "COLUMN_NAME": "overview",
+        "COLUMN_TYPE": "text",
+        "IS_NULLABLE": "YES",
+        "COLLATION_NAME": "utf8mb4_unicode_ci",
+        "EXTRA": ""
+      },
+      {
+        "COLUMN_NAME": "tagline",
+        "COLUMN_TYPE": "varchar(500)",
+        "IS_NULLABLE": "YES",
+        "COLLATION_NAME": "utf8mb4_unicode_ci",
+        "EXTRA": ""
+      },
+      {
+        "COLUMN_NAME": "status",
+        "COLUMN_TYPE": "varchar(30)",
+        "IS_NULLABLE": "YES",
+        "COLLATION_NAME": "utf8mb4_unicode_ci",
+        "EXTRA": ""
+      },
+      {
+        "COLUMN_NAME": "adult",
+        "COLUMN_TYPE": "tinyint(1)",
+        "IS_NULLABLE": "YES",
+        "COLLATION_NAME": null,
+        "EXTRA": ""
+      },
+      {
+        "COLUMN_NAME": "budget",
+        "COLUMN_TYPE": "bigint unsigned",
+        "IS_NULLABLE": "YES",
+        "COLLATION_NAME": null,
+        "EXTRA": ""
+      },
+      {
+        "COLUMN_NAME": "revenue",
+        "COLUMN_TYPE": "bigint unsigned",
+        "IS_NULLABLE": "YES",
+        "COLLATION_NAME": null,
+        "EXTRA": ""
+      },
+      {
+        "COLUMN_NAME": "popularity",
+        "COLUMN_TYPE": "decimal(20,16)",
+        "IS_NULLABLE": "YES",
+        "COLLATION_NAME": null,
+        "EXTRA": ""
+      },
+      {
+        "COLUMN_NAME": "vote_average",
+        "COLUMN_TYPE": "decimal(5,3)",
+        "IS_NULLABLE": "YES",
+        "COLLATION_NAME": null,
+        "EXTRA": ""
+      },
+      {
+        "COLUMN_NAME": "vote_count",
+        "COLUMN_TYPE": "int unsigned",
+        "IS_NULLABLE": "YES",
+        "COLLATION_NAME": null,
+        "EXTRA": ""
+      },
+      {
+        "COLUMN_NAME": "original_language",
+        "COLUMN_TYPE": "varchar(10)",
+        "IS_NULLABLE": "YES",
+        "COLLATION_NAME": "utf8mb4_unicode_ci",
+        "EXTRA": ""
+      },
+      {
+        "COLUMN_NAME": "imdb_id",
+        "COLUMN_TYPE": "varchar(20)",
+        "IS_NULLABLE": "YES",
+        "COLLATION_NAME": "utf8mb4_unicode_ci",
+        "EXTRA": ""
+      },
+      {
+        "COLUMN_NAME": "homepage",
+        "COLUMN_TYPE": "varchar(2048)",
+        "IS_NULLABLE": "YES",
+        "COLLATION_NAME": "utf8mb4_unicode_ci",
+        "EXTRA": ""
+      },
+      {
+        "COLUMN_NAME": "poster_path",
+        "COLUMN_TYPE": "varchar(255)",
+        "IS_NULLABLE": "YES",
+        "COLLATION_NAME": "utf8mb4_unicode_ci",
+        "EXTRA": ""
+      },
+      {
+        "COLUMN_NAME": "backdrop_path",
+        "COLUMN_TYPE": "varchar(255)",
+        "IS_NULLABLE": "YES",
+        "COLLATION_NAME": "utf8mb4_unicode_ci",
+        "EXTRA": ""
+      }
+    ],
+    "planner_only_explains": {
+      "title": {
+        "parameters": [
+          "Inception%",
+          20
+        ],
+        "plan": {
+          "query_block": {
+            "select_id": 1,
+            "cost_info": {
+              "query_cost": "9.16"
+            },
+            "ordering_operation": {
+              "using_filesort": false,
+              "table": {
+                "table_name": "m",
+                "access_type": "range",
+                "possible_keys": [
+                  "idx_movie_title"
+                ],
+                "key": "idx_movie_title",
+                "used_key_parts": [
+                  "title"
+                ],
+                "key_length": "2002",
+                "rows_examined_per_scan": 7,
+                "rows_produced_per_join": 7,
+                "filtered": "100.00",
+                "index_condition": "(`movie_industry_db`.`m`.`title` like 'Inception%' escape '=')",
+                "cost_info": {
+                  "read_cost": "8.46",
+                  "eval_cost": "0.70",
+                  "prefix_cost": "9.16",
+                  "data_read_per_join": "113K"
+                },
+                "used_columns": [
+                  "movie_id",
+                  "title",
+                  "release_date",
+                  "popularity",
+                  "vote_average",
+                  "vote_count"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "genre_date": {
+        "parameters": [
+          1,
+          "2010-01-01",
+          "2021-01-01",
+          20
+        ],
+        "plan": {
+          "query_block": {
+            "select_id": 1,
+            "cost_info": {
+              "query_cost": "210172.59"
+            },
+            "ordering_operation": {
+              "using_temporary_table": true,
+              "using_filesort": true,
+              "cost_info": {
+                "sort_cost": "53479.57"
+              },
+              "nested_loop": [
+                {
+                  "table": {
+                    "table_name": "g",
+                    "access_type": "const",
+                    "possible_keys": [
+                      "PRIMARY"
+                    ],
+                    "key": "PRIMARY",
+                    "used_key_parts": [
+                      "genre_id"
+                    ],
+                    "key_length": "4",
+                    "ref": [
+                      "const"
+                    ],
+                    "rows_examined_per_scan": 1,
+                    "rows_produced_per_join": 1,
+                    "filtered": "100.00",
+                    "cost_info": {
+                      "read_cost": "0.00",
+                      "eval_cost": "0.10",
+                      "prefix_cost": "0.00",
+                      "data_read_per_join": "408"
+                    },
+                    "used_columns": [
+                      "genre_id",
+                      "name"
+                    ]
+                  }
+                },
+                {
+                  "table": {
+                    "table_name": "mg",
+                    "access_type": "ref",
+                    "possible_keys": [
+                      "PRIMARY",
+                      "idx_movie_genre_genre_movie"
+                    ],
+                    "key": "idx_movie_genre_genre_movie",
+                    "used_key_parts": [
+                      "genre_id"
+                    ],
+                    "key_length": "4",
+                    "ref": [
+                      "const"
+                    ],
+                    "rows_examined_per_scan": 133724,
+                    "rows_produced_per_join": 133724,
+                    "filtered": "100.00",
+                    "using_index": true,
+                    "cost_info": {
+                      "read_cost": "392.00",
+                      "eval_cost": "13372.40",
+                      "prefix_cost": "13764.40",
+                      "data_read_per_join": "2M"
+                    },
+                    "used_columns": [
+                      "movie_id",
+                      "genre_id"
+                    ]
+                  }
+                },
+                {
+                  "table": {
+                    "table_name": "m",
+                    "access_type": "eq_ref",
+                    "possible_keys": [
+                      "PRIMARY",
+                      "idx_movie_release_date"
+                    ],
+                    "key": "PRIMARY",
+                    "used_key_parts": [
+                      "movie_id"
+                    ],
+                    "key_length": "8",
+                    "ref": [
+                      "movie_industry_db.mg.movie_id"
+                    ],
+                    "rows_examined_per_scan": 1,
+                    "rows_produced_per_join": 53479,
+                    "filtered": "39.99",
+                    "cost_info": {
+                      "read_cost": "129556.22",
+                      "eval_cost": "5347.96",
+                      "prefix_cost": "156693.03",
+                      "data_read_per_join": "844M"
+                    },
+                    "used_columns": [
+                      "movie_id",
+                      "title",
+                      "release_date",
+                      "popularity",
+                      "vote_average",
+                      "vote_count"
+                    ],
+                    "attached_condition": "((`movie_industry_db`.`m`.`release_date` is not null) and (`movie_industry_db`.`m`.`release_date` >= DATE'2010-01-01') and (`movie_industry_db`.`m`.`release_date` < DATE'2021-01-01'))"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "top_rated": {
+        "parameters": [
+          "0.000",
+          100,
+          20
+        ],
+        "plan": {
+          "query_block": {
+            "select_id": 1,
+            "cost_info": {
+              "query_cost": "236420.43"
+            },
+            "ordering_operation": {
+              "using_filesort": false,
+              "table": {
+                "table_name": "m",
+                "access_type": "range",
+                "possible_keys": [
+                  "idx_movie_vote_average",
+                  "idx_movie_rating_votes_id"
+                ],
+                "key": "idx_movie_rating_votes_id",
+                "used_key_parts": [
+                  "vote_average"
+                ],
+                "key_length": "9",
+                "rows_examined_per_scan": 768644,
+                "rows_produced_per_join": 279096,
+                "filtered": "33.33",
+                "index_condition": "((`movie_industry_db`.`m`.`vote_average` >= 0.000) and (`movie_industry_db`.`m`.`vote_count` >= 100))",
+                "cost_info": {
+                  "read_cost": "208510.82",
+                  "eval_cost": "27909.61",
+                  "prefix_cost": "236420.43",
+                  "data_read_per_join": "4G"
+                },
+                "used_columns": [
+                  "movie_id",
+                  "title",
+                  "release_date",
+                  "popularity",
+                  "vote_average",
+                  "vote_count"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "highest_revenue": {
+        "parameters": [
+          20
+        ],
+        "plan": {
+          "query_block": {
+            "select_id": 1,
+            "cost_info": {
+              "query_cost": "59558.90"
+            },
+            "ordering_operation": {
+              "using_filesort": false,
+              "table": {
+                "table_name": "m",
+                "access_type": "range",
+                "possible_keys": [
+                  "idx_movie_revenue"
+                ],
+                "key": "idx_movie_revenue",
+                "used_key_parts": [
+                  "revenue"
+                ],
+                "key_length": "9",
+                "rows_examined_per_scan": 53392,
+                "rows_produced_per_join": 53392,
+                "filtered": "100.00",
+                "index_condition": "(`movie_industry_db`.`m`.`revenue` > 0)",
+                "backward_index_scan": true,
+                "using_MRR": true,
+                "cost_info": {
+                  "read_cost": "54219.70",
+                  "eval_cost": "5339.20",
+                  "prefix_cost": "59558.90",
+                  "data_read_per_join": "842M"
+                },
+                "used_columns": [
+                  "movie_id",
+                  "title",
+                  "release_date",
+                  "budget",
+                  "revenue",
+                  "vote_average"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "profile": {
+    "id": 27205,
+    "title": "Inception",
+    "bson_bytes": 2107,
+    "top_level_fields": [
+      "_id",
+      "schema_version",
+      "title",
+      "original_title",
+      "overview",
+      "tagline",
+      "status",
+      "original_language",
+      "imdb_id",
+      "homepage",
+      "poster_path",
+      "backdrop_path",
+      "release_date",
+      "runtime",
+      "adult",
+      "ratings",
+      "popularity",
+      "financials",
+      "genres",
+      "production_companies",
+      "production_countries",
+      "spoken_languages",
+      "keywords",
+      "source"
+    ],
+    "types": {
+      "_id": "Int64",
+      "release_date": "datetime",
+      "vote_average": "Decimal128",
+      "budget": "Int64"
+    },
+    "ratings": {
+      "vote_average": "8.364",
+      "vote_count": 34495
+    },
+    "financials": {
+      "budget": 160000000,
+      "revenue": 825532764
+    },
+    "original_language": "en",
+    "company_parse": {
+      "status": "SAFE",
+      "reason": "normal_comma_space_list",
+      "source_row": 1
+    },
+    "keyword_representation": "str"
+  },
+  "point_association_comparisons": {
+    "genres": {
+      "sql": "SELECT d.genre_id, d.name FROM Movie_Genre AS j JOIN Genre AS d ON d.genre_id=j.genre_id WHERE j.movie_id=%s ORDER BY d.genre_id",
+      "parameters": [
+        27205
+      ],
+      "rows": [
+        {
+          "genre_id": 1,
+          "name": "Action"
+        },
+        {
+          "genre_id": 2,
+          "name": "Adventure"
+        },
+        {
+          "genre_id": 15,
+          "name": "Science Fiction"
+        }
+      ],
+      "equal_to_embedded_array": true
+    },
+    "production_companies": {
+      "sql": "SELECT d.company_id, d.name FROM Movie_Company AS j JOIN Production_Company AS d ON d.company_id=j.company_id WHERE j.movie_id=%s ORDER BY d.company_id",
+      "parameters": [
+        27205
+      ],
+      "rows": [
+        {
+          "company_id": 97322,
+          "name": "Legendary Pictures"
+        },
+        {
+          "company_id": 164407,
+          "name": "Syncopy"
+        },
+        {
+          "company_id": 184374,
+          "name": "Warner Bros. Pictures"
+        }
+      ],
+      "equal_to_embedded_array": true
+    },
+    "production_countries": {
+      "sql": "SELECT d.country_id, d.name FROM Movie_Country AS j JOIN Country AS d ON d.country_id=j.country_id WHERE j.movie_id=%s ORDER BY d.country_id",
+      "parameters": [
+        27205
+      ],
+      "rows": [
+        {
+          "country_id": 236,
+          "name": "United Kingdom"
+        },
+        {
+          "country_id": 238,
+          "name": "United States of America"
+        }
+      ],
+      "equal_to_embedded_array": true
+    },
+    "spoken_languages": {
+      "sql": "SELECT d.language_id, d.name FROM Movie_Language AS j JOIN Language AS d ON d.language_id=j.language_id WHERE j.movie_id=%s ORDER BY d.language_id",
+      "parameters": [
+        27205
+      ],
+      "rows": [
+        {
+          "language_id": 40,
+          "name": "English"
+        },
+        {
+          "language_id": 47,
+          "name": "French"
+        },
+        {
+          "language_id": 75,
+          "name": "Japanese"
+        },
+        {
+          "language_id": 153,
+          "name": "Swahili"
+        }
+      ],
+      "equal_to_embedded_array": true
+    }
+  },
+  "title_search": {
+    "prefix": "Inception",
+    "rows": [
+      {
+        "movie_id": 27205,
+        "title": "Inception",
+        "release_date": "2010-07-15",
+        "vote_average": "8.364",
+        "vote_count": 34495,
+        "popularity": "83.9520000000000000"
+      },
+      {
+        "movie_id": 1352799,
+        "title": "Inception",
+        "release_date": null,
+        "vote_average": "0.000",
+        "vote_count": 0,
+        "popularity": "0.9000000000000000"
+      },
+      {
+        "movie_id": 1394217,
+        "title": "Inception",
+        "release_date": null,
+        "vote_average": "0.000",
+        "vote_count": 0,
+        "popularity": "0E-16"
+      },
+      {
+        "movie_id": 1394852,
+        "title": "Inception Test",
+        "release_date": null,
+        "vote_average": "0.000",
+        "vote_count": 0,
+        "popularity": "0.6000000000000000"
+      },
+      {
+        "movie_id": 957443,
+        "title": "Inception: Jump Right Into the Action",
+        "release_date": null,
+        "vote_average": "9.500",
+        "vote_count": 2,
+        "popularity": "0.6000000000000000"
+      },
+      {
+        "movie_id": 973484,
+        "title": "Inception: Music from the Motion Picture",
+        "release_date": "2010-12-07",
+        "vote_average": "6.000",
+        "vote_count": 1,
+        "popularity": "1.0130000000000000"
+      },
+      {
+        "movie_id": 64956,
+        "title": "Inception: The Cobol Job",
+        "release_date": "2010-12-07",
+        "vote_average": "7.255",
+        "vote_count": 290,
+        "popularity": "8.3550000000000000"
+      }
+    ],
+    "comparison": "Actual MySQL application query; no Mongo title equivalence asserted."
+  },
+  "mongodb": {
+    "version": "8.0.34",
+    "indexes": [
+      {
+        "v": 2,
+        "key": {
+          "_id": 1
+        },
+        "name": "_id_"
+      },
+      {
+        "v": 2,
+        "key": {
+          "ratings.vote_average": -1,
+          "ratings.vote_count": -1,
+          "_id": 1
+        },
+        "name": "idx_movies_rating_votes_id"
+      },
+      {
+        "v": 2,
+        "key": {
+          "financials.revenue": -1,
+          "_id": -1
+        },
+        "name": "idx_movies_revenue_id"
+      },
+      {
+        "v": 2,
+        "key": {
+          "genres.genre_id": 1,
+          "release_date": -1,
+          "_id": -1
+        },
+        "name": "idx_movies_genre_date_id"
+      }
+    ],
+    "validation": {
+      "level": "strict",
+      "action": "error",
+      "matches_loader_schema": true
+    },
+    "planner_only_explains": {
+      "profile": {
+        "command_canonical_ejson": {
+          "find": "movies",
+          "filter": {
+            "_id": {
+              "$numberLong": "27205"
+            }
+          },
+          "limit": {
+            "$numberInt": "1"
+          }
+        },
+        "winning_plan": {
+          "isCached": false,
+          "stage": "EXPRESS_IXSCAN",
+          "keyPattern": "{ _id: 1 }",
+          "indexName": "_id_"
+        }
+      },
+      "top_rated": {
+        "command_canonical_ejson": {
+          "find": "movies",
+          "filter": {
+            "ratings.vote_average": {
+              "$gte": {
+                "$numberDecimal": "0.000"
+              }
+            },
+            "ratings.vote_count": {
+              "$gte": {
+                "$numberInt": "100"
+              }
+            }
+          },
+          "projection": {
+            "_id": {
+              "$numberInt": "1"
+            },
+            "title": {
+              "$numberInt": "1"
+            },
+            "release_date": {
+              "$numberInt": "1"
+            },
+            "ratings.vote_average": {
+              "$numberInt": "1"
+            },
+            "ratings.vote_count": {
+              "$numberInt": "1"
+            },
+            "popularity": {
+              "$numberInt": "1"
+            }
+          },
+          "sort": {
+            "ratings.vote_average": {
+              "$numberInt": "-1"
+            },
+            "ratings.vote_count": {
+              "$numberInt": "-1"
+            },
+            "_id": {
+              "$numberInt": "1"
+            }
+          },
+          "limit": {
+            "$numberInt": "20"
+          },
+          "collation": {
+            "locale": "simple"
+          }
+        },
+        "winning_plan": {
+          "isCached": false,
+          "stage": "LIMIT",
+          "limitAmount": 20,
+          "inputStage": {
+            "stage": "PROJECTION_DEFAULT",
+            "transformBy": {
+              "_id": 1,
+              "title": 1,
+              "release_date": 1,
+              "ratings.vote_average": 1,
+              "ratings.vote_count": 1,
+              "popularity": 1
+            },
+            "inputStage": {
+              "stage": "FETCH",
+              "inputStage": {
+                "stage": "IXSCAN",
+                "keyPattern": {
+                  "ratings.vote_average": -1,
+                  "ratings.vote_count": -1,
+                  "_id": 1
+                },
+                "indexName": "idx_movies_rating_votes_id",
+                "isMultiKey": false,
+                "multiKeyPaths": {
+                  "ratings.vote_average": [],
+                  "ratings.vote_count": [],
+                  "_id": []
+                },
+                "isUnique": false,
+                "isSparse": false,
+                "isPartial": false,
+                "indexVersion": 2,
+                "direction": "forward",
+                "indexBounds": {
+                  "ratings.vote_average": [
+                    "[inf.0, 0.000]"
+                  ],
+                  "ratings.vote_count": [
+                    "[inf.0, 100]"
+                  ],
+                  "_id": [
+                    "[MinKey, MaxKey]"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "genre_date": {
+        "command_canonical_ejson": {
+          "find": "movies",
+          "filter": {
+            "genres.genre_id": {
+              "$numberInt": "1"
+            },
+            "release_date": {
+              "$gte": {
+                "$date": {
+                  "$numberLong": "1262304000000"
+                }
+              },
+              "$lt": {
+                "$date": {
+                  "$numberLong": "1609459200000"
+                }
+              }
+            }
+          },
+          "sort": {
+            "release_date": {
+              "$numberInt": "-1"
+            },
+            "_id": {
+              "$numberInt": "-1"
+            }
+          },
+          "limit": {
+            "$numberInt": "20"
+          },
+          "collation": {
+            "locale": "simple"
+          }
+        },
+        "winning_plan": {
+          "isCached": false,
+          "stage": "LIMIT",
+          "limitAmount": 20,
+          "inputStage": {
+            "stage": "FETCH",
+            "inputStage": {
+              "stage": "IXSCAN",
+              "keyPattern": {
+                "genres.genre_id": 1,
+                "release_date": -1,
+                "_id": -1
+              },
+              "indexName": "idx_movies_genre_date_id",
+              "isMultiKey": true,
+              "multiKeyPaths": {
+                "genres.genre_id": [
+                  "genres"
+                ],
+                "release_date": [],
+                "_id": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "genres.genre_id": [
+                  "[1, 1]"
+                ],
+                "release_date": [
+                  "(new Date(1609459200000), new Date(1262304000000)]"
+                ],
+                "_id": [
+                  "[MaxKey, MinKey]"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "equivalent_top_rated": {
+    "rows": 20,
+    "fields_and_order_equal": true,
+    "ordered_ids": [
+      596601,
+      665399,
+      730647,
+      939984,
+      529414,
+      1022102,
+      364150,
+      753230,
+      621949,
+      18942,
+      238,
+      278,
+      553674,
+      714187,
+      122019,
+      768141,
+      576712,
+      373558,
+      595723,
+      240
+    ],
+    "conditions": "rating >= 0.000; votes >= 100; rating DESC, votes DESC, ID ASC; limit 20",
+    "timed": false
+  },
+  "demo_read_only": {
+    "activation_checks_passed": true,
+    "states": [
+      {
+        "id": "5192946440950263783",
+        "revision": 3,
+        "acknowledged": 3,
+        "deleted": true
+      },
+      {
+        "id": "6364164430129480604",
+        "revision": 3,
+        "acknowledged": 3,
+        "deleted": true
+      }
+    ],
+    "recovery_tombstone": {
+      "id": "5192946440950263783",
+      "revision": 3,
+      "acknowledged": 3,
+      "mongo_revision": 3,
+      "both_deleted": true,
+      "mongo_shared_fields_removed": true
+    }
+  },
+  "source_hashes": {
+    "app\\movies.py": "94703f7b657c085a841918018ad10877d6f39e0ead4c60ced16a0aa2265c8298",
+    "app\\filters.py": "f20b991651df89b289b19583cc2171cd4fa2f3dce2586a1bf07983074d2e6a07",
+    "app\\rankings.py": "0b58e0fe49a55da0fab8de87dbeaf65af7efd2dc24b4e8bee3cfd625168802be",
+    "app\\profiles.py": "cf7e9476aa50c500549cc9cd7a0fa4f57deec98f34cec2700ea322ba0644b2b9",
+    "app\\analytics.py": "b84d76df1f06f88312428f264aee48ad17481e0fdb0fc12f3f7b89a68e81a417",
+    "mongodb\\queries\\top_rated_movies.js": "6ae36993783e04fdd4521eb66c28a9a19f6b8e7aa3766127dd867dc99139c5f3",
+    "src\\database\\load_mongodb.py": "4ed71f1956a17e08de79f0727d26de51e95fc16d85da221c80ce0281ed7695b3"
+  },
+  "historical_evidence_review": {
+    "mysql_top_rated": {
+      "date": "2026-10-31",
+      "source_log": "data/audit/stage2c_index_experiment.log",
+      "method": "Identical parameters/session settings. One result-fetch warm-up then two EXPLAIN ANALYZE runs per phase. No cache flush. Retain only for identical results/order, automatic index selection and >=20% plus >=50 ms mean improvement. Single-user sequence, cache not fully controlled.",
+      "before_ms": [
+        6388,
+        6261
+      ],
+      "after_ms": [
+        4.27,
+        5.29
+      ],
+      "stored_source_text_matches_current_query": true,
+      "results_identical": true
+    },
+    "mongo_top_rated_movies": {
+      "date": "2026-11-03",
+      "method": "One ordinary warm-up, two ordinary client fetch timings and one executionStats explain per phase; no controlled cache flush.",
+      "before": {
+        "source_log": "data/audit/stage3dc_top_rated_movies_before.log",
+        "source_sha256": "6ae36993783e04fdd4521eb66c28a9a19f6b8e7aa3766127dd867dc99139c5f3",
+        "source_matches_current": true,
+        "fetch_ms": [
+          1070.3656000000592,
+          1108.0337999999301
+        ],
+        "mean_fetch_ms": 1089.1996999999947,
+        "docs_examined": 1499494,
+        "keys_examined": 0,
+        "output_equality": "PASS"
+      },
+      "after": {
+        "source_log": "data/audit/stage3dc_top_rated_movies_after.log",
+        "source_sha256": "6ae36993783e04fdd4521eb66c28a9a19f6b8e7aa3766127dd867dc99139c5f3",
+        "source_matches_current": true,
+        "fetch_ms": [
+          0.7686999999805266,
+          0.7200999998531188
+        ],
+        "mean_fetch_ms": 0.7443999999168227,
+        "docs_examined": 20,
+        "keys_examined": 132,
+        "output_equality": "PASS"
+      }
+    },
+    "mongo_movie_title_prefix": {
+      "date": "2026-11-03",
+      "method": "One ordinary warm-up, two ordinary client fetch timings and one executionStats explain per phase; no controlled cache flush.",
+      "before": {
+        "source_log": "data/audit/stage3dc_movie_title_prefix_before.log",
+        "source_sha256": "5a6db5c9f2b4f2a6e47d691a1de0ee557fea33ecf5be773e1630c8f73072708b",
+        "source_matches_current": true,
+        "fetch_ms": [
+          798.781100000042,
+          822.5683999999092
+        ],
+        "mean_fetch_ms": 810.6747499999756,
+        "docs_examined": 1499494,
+        "keys_examined": 0,
+        "output_equality": "PASS"
+      },
+      "after": {
+        "source_log": "data/audit/stage3dc_movie_title_prefix_after.log",
+        "source_sha256": "5a6db5c9f2b4f2a6e47d691a1de0ee557fea33ecf5be773e1630c8f73072708b",
+        "source_matches_current": true,
+        "fetch_ms": [
+          688.6021000000255,
+          651.4891000001626
+        ],
+        "mean_fetch_ms": 670.045600000094,
+        "docs_examined": 20,
+        "keys_examined": 986914,
+        "output_equality": "PASS"
+      }
+    },
+    "mongo_genre_trends": {
+      "date": "2026-11-03",
+      "method": "One ordinary warm-up, two ordinary client fetch timings and one executionStats explain per phase; no controlled cache flush.",
+      "before": {
+        "source_log": "data/audit/stage3dc_genre_trends_before.log",
+        "source_sha256": "0643d619c5889db4a4df4862983edc14582fdd3649df6fe60270e3de4607c2e5",
+        "source_matches_current": false,
+        "fetch_ms": [
+          2488.1804999999986,
+          2515.41189999989
+        ],
+        "mean_fetch_ms": 2501.7961999999443,
+        "docs_examined": 1499494,
+        "keys_examined": 0,
+        "output_equality": "PASS"
+      },
+      "after": {
+        "source_log": "data/audit/stage3dc_genre_trends_after.log",
+        "source_sha256": "8c4706d585cbd6790344065d3ae9062f5b36d99e3945655802b0d3e54d7b836c",
+        "source_matches_current": true,
+        "fetch_ms": [
+          146.16109999997207,
+          115.43720000008761
+        ],
+        "mean_fetch_ms": 130.79915000002984,
+        "docs_examined": 13041,
+        "keys_examined": 13041,
+        "output_equality": "PASS"
+      }
+    },
+    "interpretation": "Historical within-engine experiments, not a cross-engine benchmark. Genre baseline source differs because the documented prefilter was subsequently added; other reviewed query sources match. No historical workload rerun in Stage 4E-1."
+  }
+}

@@ -1,10 +1,11 @@
 {% extends "base.html" %}
+{% block main_class %}demo-page{% endblock %}
 {% block content %}
-<p class="eyebrow mb-2">Local demonstration</p>
-{% if request.endpoint != 'demo.index' %}<p><a href="{{ url_for('demo.index') }}">← Demo movie list</a></p>{% endif %}
+<div class="demo-context"><p class="eyebrow">Demonstration workspace</p><span>Separate from the imported catalogue</span></div>
+{% if request.endpoint != 'demo.index' %}<p class="demo-back"><a href="{{ url_for('demo.index') }}">← Demo movie list</a></p>{% endif %}
 {% for category, text in get_flashed_messages(with_categories=true) %}
-<p class="alert alert-{{ category }}" role="status">{{ text }}</p>
+<p class="alert alert-{{ category }} demo-notice" role="status"><strong>{{ 'Confirmed' if category == 'success' else 'Attention needed' }}</strong>{{ text }}</p>
 {% endfor %}
-{% if error %}<p class="alert alert-danger" role="alert">{{ error }}</p>{% endif %}
+{% if error %}<div class="alert alert-danger demo-notice" id="demo-error" role="alert"><strong>Check your submission</strong><p class="mb-0">{{ error }}</p></div>{% endif %}
 {% block demo_content %}{% endblock %}
 {% endblock %}

@@ -1,0 +1,14 @@
+{% macro page_heading(kicker, title, emphasis, description) -%}
+<header class="catalogue-heading">
+  <p class="eyebrow">{{ kicker }}</p>
+  <h1 class="status-title">{{ title }} <em>{{ emphasis }}</em></h1>
+  <p class="lead">{{ description }}</p>
+</header>
+{%- endmacro %}
+
+{% macro empty_state(title, message) -%}
+<div class="catalogue-state">
+  <span class="state-mark" aria-hidden="true">—</span>
+  <div><h3>{{ title }}</h3><p>{{ message }}</p>{% if caller is defined %}{{ caller() }}{% endif %}</div>
+</div>
+{%- endmacro %}

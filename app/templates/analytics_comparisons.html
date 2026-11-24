@@ -1,10 +1,14 @@
 {% extends "base.html" %}
+{% from "_analytics_ui.html" import report_heading, report_state, detail_heading %}
+{% block main_class %}analytics-page{% endblock %}
 {% set company = family == 'company' %}
 {% block title %}{{ 'Company' if company else 'Financial' }} analytics{% endblock %}
 {% macro figures(caption, columns) %}
-<div class="table-responsive analytics-table mt-4" role="region" tabindex="0" aria-label="{{ caption }}">
-  <table class="ranking-list w-100">
-    <caption class="caption-top">{{ caption }}</caption>
+<section class="report-table-block">
+<h4>{{ caption }}</h4>
+<div class="table-responsive analytics-table" role="region" tabindex="0" aria-label="{{ caption }}">
+  <table class="ranking-list report-table w-100">
+    <caption class="visually-hidden">{{ caption }}</caption>
     <thead><tr>{% for key, label in columns %}<th scope="col">{{ label }}</th>{% endfor %}</tr></thead>
     <tbody>{% for row in rows %}
       <tr>{% for key, label in columns %}
@@ -14,30 +18,34 @@
     {% endfor %}</tbody>
   </table>
 </div>
+</section>
 {% endmacro %}
 {% block content %}
-{% include "_analytics_nav.html" %}
-<h1 class="status-title">{% if company %}Production <em>companies.</em>{% else %}Movie finances <em>by year.</em>{% endif %}</h1>
 {% if company %}
-<p class="lead">Compare the five company labels with the most accepted movie associations. A film can count toward more than one company.</p>
+{{ report_heading('02', 'Production', 'companies.', 'Compare the five company labels with the most accepted movie associations. A film can count toward more than one company.') }}
 {% else %}
-<p class="lead">See how many releases have a reported budget or revenue, and compare amounts for films that report both.</p>
+{{ report_heading('03', 'Movie finances', 'by year.', 'See how many releases have a reported budget or revenue, and compare amounts for films that report both.') }}
 {% endif %}
+{% include "_analytics_nav.html" %}
 {% if error %}{% include "_discovery_error.html" %}{% endif %}
-<form method="post" action="{{ url_for('main.analytics', family=family) }}" class="my-4 {% if not company %}search-form filter-form{% endif %}">
+<form method="post" action="{{ url_for('main.analytics', family=family) }}" class="report-controls">
+  <p class="eyebrow">01 / Report parameters</p>
+  {% if company %}<p class="report-scope">All release dates · Top five company labels with at least one accepted movie association.</p>{% endif %}
   {% if not company %}
   <div class="row g-3">{% include "_analytics_years.html" %}</div>
-  <p id="year-help" class="form-text mt-3">Choose up to {{ year_limit }} years. Only dated releases in that range are included.</p>
+  <p id="year-help" class="form-text mt-3">Choose up to {{ year_limit }} years. Only dated releases in that range are included. The start year is included; the end year is excluded.</p>
   {% endif %}
   <button class="btn btn-dark" type="submit">{{ 'Compare top five companies' if company else 'Run financial analysis' }}</button>
 </form>
 {% if submitted and not error %}
   {% if rows %}
-  <section aria-labelledby="trend-title">
-    <h2 id="trend-title" class="h3">{{ 'Movie associations by company' if company else 'Financial coverage, ' ~ start ~ '–' ~ (end|int - 1) }}</h2>
-    <p id="yearly-table-caption">{% if company %}Ties use ascending company ID. Dates refer to associated movie releases. Rating averages include known ratings from films with at least 100 votes.
+  <section aria-labelledby="trend-title" class="report-results">
+    <p class="eyebrow">02 / {{ 'Company associations' if company else 'Financial coverage' }}</p>
+    <h2 id="trend-title">{{ 'Movie associations by company' if company else 'Financial coverage, ' ~ start ~ '–' ~ (end|int - 1) }}</h2>
+    <p id="yearly-table-caption" class="report-explanation">{% if company %}Ties use ascending company ID. Dates refer to associated movie releases. Rating averages include known ratings from films with at least 100 votes.
     {% else %}Budget and revenue counts cover their own reporting populations. A movie with both values contributes to both bars. Source currency is unspecified, and reported outliers are included.{% endif %}</p>
     {% include "_analytics_chart.html" %}
+    {{ detail_heading() }}
     {% if company %}
     {{ figures('Accepted movie associations and release dates', [
       ('company_name','Company'), ('company_id','Company ID'), ('movie_count','Movie associations'),
@@ -53,14 +61,16 @@
     {{ figures('Reported amounts for each known population', [('release_year','Year'),
       ('avg_reported_budget','Average budget'), ('total_reported_budget','Total budget'),
       ('avg_reported_revenue','Average revenue'), ('total_reported_revenue','Total revenue')]) }}
-    <h3 class="h4 mt-5">Movies with positive budget and revenue</h3>
-    <p>Difference means reported revenue minus budget, before other costs. The average ROI ratio is the unweighted mean of each movie’s difference divided by its budget. A ratio of 0.10 represents 10%.</p>
+    <h4 class="report-subheading">Movies with positive budget and revenue</h4>
+    <p class="report-footnote">Difference means reported revenue minus budget, before other costs. The average ROI ratio is the unweighted mean of each movie’s difference divided by its budget. A ratio of 0.10 represents 10%.</p>
     {{ figures('Positive-pair amounts and ratios', [('release_year','Year'), ('positive_pair_movie_count','Eligible movies'),
       ('paired_total_reported_budget','Paired total budget'), ('paired_total_reported_revenue','Paired total revenue'),
       ('avg_reported_revenue_minus_budget','Average difference'), ('total_reported_revenue_minus_budget','Total difference'),
       ('avg_reported_roi_ratio','Average ROI ratio')]) }}
     {% endif %}
   </section>
-  {% else %}<p class="search-note">{{ 'No company labels have accepted movie associations.' if company else 'No dated releases match this year range.' }}</p>{% endif %}
+  {% else %}{{ report_state('No matching records.', 'No company labels have accepted movie associations.' if company else 'No dated releases match this year range.') }}{% endif %}
+{% elif not submitted and not error %}
+{{ report_state('Ready to compare.', 'Run the report to see company associations and detailed figures.' if company else 'Choose a year range and run the analysis to compare financial coverage and reported amounts.') }}
 {% endif %}
 {% endblock %}

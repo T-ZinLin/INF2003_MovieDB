@@ -1,5 +1,7 @@
 # MongoDB local setup — Stage 3B
 
+> This page records the historical Stage 3B installation. The imported dataset now exists. For restarting the existing catalogue and authenticated demo instances, use the [13 November integration recovery runbook](live_integration_recovery.md); do not recreate storage or rerun imports.
+
 **Completed 2 November 2026 (Singapore). Stage 3C may begin when authorised.**
 Stage 3A's [document model](mongodb_document_model.md) was approved. This stage
 sets up the environment only; its original implementation roadmap's loading work

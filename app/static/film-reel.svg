@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="520" viewBox="0 0 560 520" fill="none">
+  <defs>
+    <linearGradient id="brass" x1="100" y1="60" x2="470" y2="420" gradientUnits="userSpaceOnUse"><stop stop-color="#d6b397"/><stop offset=".48" stop-color="#8c6751"/><stop offset="1" stop-color="#3c302a"/></linearGradient>
+    <radialGradient id="face"><stop stop-color="#6d5040"/><stop offset=".7" stop-color="#302720"/><stop offset="1" stop-color="#1a1918"/></radialGradient>
+    <linearGradient id="strip" x1="80" y1="450" x2="460" y2="420" gradientUnits="userSpaceOnUse"><stop stop-color="#101112"/><stop offset=".5" stop-color="#634034"/><stop offset="1" stop-color="#24201f"/></linearGradient>
+    <mask id="perforated"><rect width="560" height="520" fill="white"/><g fill="black"><ellipse cx="308" cy="143" rx="39" ry="59"/><ellipse cx="308" cy="143" rx="39" ry="59" transform="rotate(72 308 260)"/><ellipse cx="308" cy="143" rx="39" ry="59" transform="rotate(144 308 260)"/><ellipse cx="308" cy="143" rx="39" ry="59" transform="rotate(216 308 260)"/><ellipse cx="308" cy="143" rx="39" ry="59" transform="rotate(288 308 260)"/></g></mask>
+  </defs>
+  <!-- An original decorative reel study; no catalogue imagery or data. -->
+  <g opacity=".28" stroke="#847166" stroke-width=".7"><circle cx="308" cy="260" r="220"/><path d="M65 260h486M308 18v484"/><path d="M79 66h35M79 66v35M500 435v29h-29"/></g>
+  <g transform="rotate(18 308 260)">
+    <circle cx="316" cy="267" r="191" fill="#171615" stroke="#594235" stroke-width="9"/>
+    <circle cx="308" cy="260" r="190" fill="url(#face)" stroke="url(#brass)" stroke-width="5" mask="url(#perforated)"/>
+    <g stroke="url(#brass)" stroke-width="2"><circle cx="308" cy="260" r="181"/><ellipse cx="308" cy="143" rx="39" ry="59"/><ellipse cx="308" cy="143" rx="39" ry="59" transform="rotate(72 308 260)"/><ellipse cx="308" cy="143" rx="39" ry="59" transform="rotate(144 308 260)"/><ellipse cx="308" cy="143" rx="39" ry="59" transform="rotate(216 308 260)"/><ellipse cx="308" cy="143" rx="39" ry="59" transform="rotate(288 308 260)"/><circle cx="308" cy="260" r="47"/><circle cx="308" cy="260" r="28"/></g>
+    <circle cx="308" cy="260" r="12" fill="#101112" stroke="#ab8467" stroke-width="3"/>
+    <g fill="#111213" stroke="#97735a"><circle cx="308" cy="224" r="4"/><circle cx="342" cy="271" r="4"/><circle cx="287" cy="289" r="4"/></g>
+  </g>
+  <path d="M500 351C461 499 280 366 210 414S131 488 31 444" stroke="#84614b" stroke-width="65"/>
+  <path d="M500 351C461 499 280 366 210 414S131 488 31 444" stroke="url(#strip)" stroke-width="63"/>
+  <g stroke="#b08a6d" stroke-width="5" stroke-dasharray="7 9" opacity=".65"><path d="M478 346C446 466 279 339 197 392S141 463 41 421"/><path d="M522 356C476 532 280 393 223 436S121 513 21 467"/></g>
+  <path d="m414 403-8 41m-51-50-3 43m-54-51 5 43m-58-43 16 38m-59-20 26 29m-64 7 18 36m-65-20-1 40m-48-48-13 39" stroke="#b08a6d" opacity=".4"/>
+</svg>

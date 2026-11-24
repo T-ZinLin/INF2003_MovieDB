@@ -4,14 +4,15 @@
 {% block title %}{{ action }} · Demo movies{% endblock %}
 {% block demo_content %}
 <h1 class="status-title">{{ action }}</h1>
-<p class="lead mt-3">{% if row %}Editing revision {{ values.get('revision', '') }}.{% else %}The movie ID is assigned automatically.{% endif %} Only the title is required.</p>
-<form class="search-form filter-form mt-4" method="post">
+<p class="lead mt-3">{% if row %}Editing revision {{ values.get('revision', '') }} of demo movie {{ row.movie_id }}.{% else %}Add a record to your demonstration workspace. The movie ID is assigned automatically.{% endif %}</p>
+<div class="demo-form-layout"><form class="search-form filter-form demo-form" method="post" {% if error %}aria-describedby="demo-error"{% endif %}>
   {{ csrf() }}
   {% if row %}<input type="hidden" name="revision" value="{{ values.get('revision', '') }}">{% else %}<input type="hidden" name="reservation" value="{{ reservation }}">{% endif %}
-  <div class="row g-3">
-    <div class="col-12"><label class="form-label" for="title">Title</label><input class="form-control" id="title" name="title" value="{{ values.get('title', '') }}" required maxlength="500"></div>
-    <div class="col-md-4"><label class="form-label" for="release_date">Release date</label><input class="form-control" type="date" min="1000-01-01" max="9999-12-31" id="release_date" name="release_date" value="{{ values.get('release_date') or '' }}"></div>
-    <div class="col-md-4"><label class="form-label" for="budget">Budget</label><input class="form-control" inputmode="numeric" id="budget" name="budget" value="{{ values.get('budget') or '' }}" aria-describedby="budget-help"><small id="budget-help">Positive whole amount</small></div>
-    <div class="col-md-4"><label class="form-label" for="vote_average">Vote average</label><input class="form-control" type="number" min="0" max="10" step="0.001" id="vote_average" name="vote_average" value="{{ values.get('vote_average') if values.get('vote_average') is not none else '' }}" aria-describedby="vote-help"><small id="vote-help">0–10, up to three decimal places</small></div>
-  </div><div class="d-flex gap-3 align-items-center mt-4"><button class="btn btn-dark" type="submit">{{ 'Save changes' if row else action }}</button><a href="{{ url_for('demo.detail', movie_id=row.movie_id) if row else url_for('demo.index') }}">Cancel</a></div>
-</form>{% endblock %}
+  <fieldset><legend>Movie information</legend><p class="demo-help">Only the title is required. Leave optional fields blank if unknown.</p>
+  <div class="row g-4">
+    <div class="col-12"><label class="form-label" for="title">Title <span class="demo-field-note">(required)</span></label><input class="form-control" id="title" name="title" value="{{ values.get('title', '') }}" required maxlength="500" aria-describedby="title-help"><small id="title-help" class="form-text">Up to 500 characters.</small></div>
+    <div class="col-12"><label class="form-label" for="release_date">Release date <span class="demo-field-note">(optional)</span></label><input class="form-control" type="date" min="1000-01-01" max="9999-12-31" id="release_date" name="release_date" value="{{ values.get('release_date') or '' }}"></div>
+    <div class="col-md-6"><label class="form-label" for="budget">Budget <span class="demo-field-note">(optional)</span></label><input class="form-control" inputmode="numeric" id="budget" name="budget" value="{{ values.get('budget') if values.get('budget') is not none else '' }}" aria-describedby="budget-help"><small class="form-text" id="budget-help">Positive whole amount</small></div>
+    <div class="col-md-6"><label class="form-label" for="vote_average">Vote average <span class="demo-field-note">(optional)</span></label><input class="form-control" type="number" min="0" max="10" step="0.001" id="vote_average" name="vote_average" value="{{ values.get('vote_average') if values.get('vote_average') is not none else '' }}" aria-describedby="vote-help"><small class="form-text" id="vote-help">0–10, up to three decimal places</small></div>
+  </div></fieldset><div class="demo-actions demo-form-actions"><button class="btn btn-dark" type="submit">{{ 'Save changes' if row else action }}</button><a class="btn btn-outline-dark" href="{{ url_for('demo.detail', movie_id=row.movie_id) if row else url_for('demo.index') }}">Cancel</a></div>
+</form><aside class="demo-form-aside" aria-labelledby="save-note"><p class="eyebrow">About this record</p><h2 id="save-note">Save, then synchronise.</h2><p>Changes are saved to the demonstration MySQL database. The MongoDB demo profile is synchronised separately.</p><p>After saving, review the record’s status. If synchronisation needs attention, you can retry from its detail page.</p>{% if row %}<p>Your form keeps revision {{ values.get('revision', '') }}. If another operation changes this movie, reload its current revision before editing again.</p>{% endif %}</aside></div>{% endblock %}

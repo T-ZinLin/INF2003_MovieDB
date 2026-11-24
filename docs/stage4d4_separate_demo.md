@@ -1,6 +1,8 @@
 # Stage 4D-4 · Separate demo storage
 
-The integrated Flask application passed isolated verification and is ready for controlled activation after provisioning approval. Normal startup serves the catalogue with demo writes disabled. The following rehearsal is available immediately from the project root.
+> The approved persistent local stores were recovered and live-verified on 13 November 2026. For ordinary restart, use the [integration recovery runbook](live_integration_recovery.md). The first-time provisioning and disposable rehearsal below are historical setup procedures, not required to restart the existing deployment.
+
+The approved persistent local deployment passed the [17 November integration checks](stage4e2_final_verification.md). Start it with `run_app.py --demo` on port 5000. Normal startup serves the catalogue with demo writes disabled. For a separate disposable rehearsal, use the following command from the project root.
 
 ```powershell
 & '.\.venv\Scripts\python.exe' tests\verify_separate_demo.py --serve
@@ -91,7 +93,7 @@ A second Mongo process gives the demo its own enforced credentials while the ori
 
 For the approved smoke test use one new synthetic title. Confirm revision 1 in SQL and Mongo, absence from ordinary title search, revision 2 after one edit, and an acknowledged tombstone after confirmed deletion. For a pending revision restore the dedicated Mongo instance on its original port and directory, reload the demo detail page and submit **Retry synchronisation**. For an uncertain SQL commit check the existing ID before resubmitting. Inspect a conflicting or newer Mongo revision under operator control. Keep both tombstones.
 
-To resume ordinary read-only startup, stop the demo Flask process and run `& '.\.venv\Scripts\python.exe' run_app.py`. Keep demo data and grants available for review or separately approved retirement. Production provisioning, credential distribution, restore evidence and the final controlled smoke test remain operator decisions.
+To resume ordinary read-only startup, stop the demo Flask process and run `& '.\.venv\Scripts\python.exe' run_app.py`. Keep demo data and grants available for review or separately approved retirement. Provisioning a different target, credential distribution and restore verification remain operator responsibilities.
 
 An approved local operator can also retry one known ID from the project root using the same preflight and reconciler as the web action:
 

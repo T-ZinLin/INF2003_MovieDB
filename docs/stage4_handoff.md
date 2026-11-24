@@ -1,9 +1,9 @@
 # Stage 4 technical handoff
 
 **Repository:** `C:\UNI WORK\INF2003_MovieDB` · **Reviewed:** 3 November 2026.
-Stages 1–3 are complete; **Stage 4 is not implemented**. Counts below reuse completed
-validation. Start with [project status](project_status.md); older milestone documents
-describe historical states.
+This handoff records the 3 November state, when stages 1–3 were complete and
+Stage 4 implementation had yet to begin. For the completed application, see
+the [user manual](user_manual.md) and [project status](project_status.md).
 
 ## 1. Repository map
 

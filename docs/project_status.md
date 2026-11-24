@@ -1,4 +1,154 @@
-# Project status — 6 November 2026
+# Project status — 17 November 2026
+
+## Stage 4E-3 — final report and user manual prepared for review
+
+The [report draft](final_report_draft.md) documents the completed database
+design, comparison and verification. It includes an architecture diagram, ERD,
+evidence tables and a ten-page allocation. The [user manual](user_manual.md)
+covers Windows setup, both launch modes, all five reports, CRUD and recovery.
+The official brief was reviewed. The team still needs the XSite template, final
+cover details and a pagination check after export. This documentation stage
+reuses the 160-test verification from Stage 4E-2.
+
+## Stage 4E-2 complete — final integration and regression testing
+
+All 160 Python tests passed with zero skips, including 123 application tests.
+The Node index checks and four disposable native integration harnesses passed.
+Live discovery, profiles, all five dashboards and demo CRUD passed against the
+existing stores. Both catalogues retained 1,499,494 movies. The temporary demo
+record ended at acknowledged deletion revision 3, with zero active demo movies.
+The Mongo startup runbook now covers the Windows package-cache paths. Shared
+navigation link names were corrected and the accessibility checks passed.
+**Ready for documentation and presentation.** See the [verification report](stage4e2_final_verification.md)
+for evidence and pre-presentation checks.
+
+## Stage 4E-1 complete — SQL vs NoSQL comparison and evidence
+
+The [technical comparison](sql_vs_nosql_comparison.md) explains the actual division
+of responsibilities: MySQL discovery/analytics and authoritative demo transactions,
+MongoDB embedded profiles and versioned demo projections. It includes five evidence
+examples, a report-ready summary, five presentation findings and explicit consistency
+and measurement limits. Standalone Mongo queries/pipelines are distinguished from
+the SQL-backed web dashboards; historical proposals are distinguished from deployment.
+
+New [read-only evidence](stage4e1_readonly_evidence.json) confirms nine catalogue
+tables, five views, 25 SQL indexes, the strict Mongo validator and four Mongo indexes.
+Inception's four association arrays match SQL joins; equivalent top-rated queries
+match all 20 rows and projected values/order. Planner-only inspection and a read of
+the existing revision-3 demo tombstone also passed. Historical timing logs/methods
+were reviewed without rerunning full-catalogue benchmarks. No cross-engine speed
+ranking is supported by their differing methods/cache settings.
+
+Application, UI, schemas, query sources, indexes, configuration and data were not
+changed. Only this status, the comparison and its evidence JSON were written;
+references/JSON and unchanged implementation hashes were checked. The preceding
+recovery's 122 passing tests remain historical evidence, not a new test run here.
+No commit or push. **Stop after Stage 4E-1; Stage 4E-2, 4E-3 and 4E-4 have not begun.**
+
+## Live integration recovered — existing stores verified
+
+Both stopped MongoDB processes were restarted using their existing configurations
+and populated storage. MySQL84 and the approved demo schemas/accounts/grants were
+already available. The first demo activation failure was the catalogue Mongo
+`hello` timeout; the separate authenticated demo Mongo process was also stopped.
+No provisioning or credential changes were needed. The port-5000 Flask instance
+was restarted with the existing `run_app.py --demo` mode.
+
+Live health/search/Inception profile and Demo CRUD now work. A real browser
+create/update/delete cycle verified revisions 1/2/3, SQL transaction isolation
+and rollback, exact Mongo values, CSRF/validation, stale edit/delete rejection,
+retry acknowledgement and permanent deletion tombstones. The temporary movie
+was deleted normally. Existing demo state and checked catalogue data were
+unchanged; both catalogue counts remain 1,499,494. All 122 automated tests passed.
+No browser JavaScript errors or unexpected Flask failures remained.
+
+Use <http://127.0.0.1:5000/> and <http://127.0.0.1:5000/demo-movies>.
+The [recovery runbook](live_integration_recovery.md) records causes, live evidence,
+service ports, exact PowerShell startup commands and the distinction between
+runtime recovery and the earlier UI fixture checks. It supersedes the UI-5
+availability limitations below. Application/frontend/configuration files were
+unchanged; only documentation was updated. No commit or push. **Stop after
+integration recovery; Stage 4E has not begun.**
+
+## UI-5 complete — Demo CRUD and final UI review ready for approval
+
+The demonstration workspace now has a semantic movie register, explicit record
+and revision actions, grouped create/edit forms, source/profile detail panels,
+clear deletion confirmation and consistent recovery/disabled states. MySQL saves,
+MongoDB acknowledgements and profile verification remain distinct. The imported
+catalogue and demonstration stores retain their existing separation.
+
+All 122 application tests passed. Twenty-nine isolated fixture states passed 145
+layout checks from 320–1440px, with no automated accessibility violations or
+browser JavaScript errors. Keyboard scrolling, mobile navigation, native form
+validation and no-JavaScript behaviour were checked. Desktop/mobile regression
+comparisons confirm UI-2, UI-3 and UI-4 remain visually unchanged. New CSS is scoped
+to Demo CRUD; no backend, data, infrastructure or credentials were changed.
+
+The existing read-only demo activation check still refuses activation. Live CRUD
+was therefore not exercised; enabled screens used the existing safe mock fixtures.
+The live catalogue profile currently returns HTTP 503, so populated profile review
+also used an existing fixture. Analytics regression used saved UI-4 live results.
+These current limitations supersede earlier successful availability checks.
+See the [UI-5 handoff](ui5_review.md) for changed files, evidence and review steps.
+No commit or push was made. **Stop after UI-5, pending visual review. Stage 4E and
+final submission preparation have not begun.**
+
+## UI-4 complete and visually approved — analytics redesign
+
+The analytics directory and all five reports now follow the approved Cinematic
+Editorial design. Shared report navigation, parameter panels, readable charts,
+exact-result tables and initial/empty/error states preserve the existing
+on-demand workflow. Chart changes affect presentation only; numerical precision,
+series mappings, calculations, query parameters and deadlines remain unchanged.
+
+All 122 application tests passed. All five live report submissions matched
+their pre-redesign table values, ordering and chart payloads. Responsive checks
+covered 32 states from 320–1440px, with no automated accessibility violations
+or browser JavaScript errors. Tables remained usable with missing/failed charts
+and with JavaScript disabled. UI-2/UI-3 screenshots remained unchanged.
+See the [UI-4 handoff](ui4_review.md) for files, verification and review commands.
+No commit or push was made. The user visually approved UI-4 and authorised UI-5;
+the latest review status is recorded above.
+
+The MongoDB catalogue was restarted separately at the user's request between
+UI-3 and UI-4; application health and the Inception profile returned HTTP 200.
+UI-4 made no database infrastructure or credential changes.
+
+## UI-3 complete and visually approved — movie discovery and profiles
+
+Search and genre/date filtering now share compact, aligned metadata rows and
+clear initial/empty/error states. Rankings have a comparison-focused table with
+release information and TMDB identities. Profiles prioritise the title, story
+and audience ratings, followed by reported finances, production relationships
+and expandable source provenance. The approved UI-2 homepage and navigation
+remain visually unchanged.
+
+All 122 existing application tests passed. Live MySQL comparisons preserved
+every ordered ID, title, profile URL and displayed value across search, filters
+and both rankings. Desktop/mobile checks, automated accessibility checks and
+19 isolated fixture states passed. Live MongoDB profiles remain unavailable;
+profile layouts were verified with safe fixtures without infrastructure changes.
+See the [UI-3 handoff](ui3_review.md) for files, evidence and launch instructions.
+No commit or push was made. The user visually approved UI-3 and authorised UI-4;
+the latest UI-4 review status is recorded above.
+
+## UI-2 complete and visually approved — global theme, navigation and homepage
+
+The shared frontend now uses the Cinematic Editorial palette, serif headings,
+burgundy actions and dark surfaces. The MovieDB navigation preserves all six
+destinations, adds a keyboard-accessible mobile menu and retains active section
+states on profiles. The redesigned homepage combines a film-reel illustration,
+discovery links, industry research and the demonstration workspace. Existing
+pages receive shared styling only; chart changes are presentation-only.
+
+All 122 focused application tests passed. Desktop/mobile browser checks covered
+navigation, discovery, analytics and isolated profile/CRUD fixtures. MySQL
+workflows and one live genre report worked; MongoDB profiles were unavailable
+and demo activation was refused by existing provisioning checks. Infrastructure
+was left unchanged. See the [UI-2 handoff](ui2_review.md) for evidence and launch
+instructions. No commit or push was made. The user visually approved UI-2 and
+authorised UI-3; the latest UI-3 review status is recorded above.
 
 ## Stage 4D closed — persistent local integration verified
 
