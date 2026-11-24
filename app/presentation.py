@@ -34,8 +34,8 @@ def utc_date(value):
 
 
 # --- Readable display -------------------------------------------------------
-# Rounded figures for people; the exact stored value stays in a title="" so
-# nothing is lost. Missing values keep the profile_value wording exactly.
+# Rounded figures expose their exact value to hover, keyboard and touch users.
+# Missing values keep the profile_value wording exactly.
 
 _MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun",
            "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
@@ -74,7 +74,11 @@ def _rounded(value, places):
 def _with_title(exact, shown):
     if shown == exact:
         return shown
-    return Markup('<span class="num" title="{}">{}</span>').format(exact, shown)
+    return Markup(
+        '<button type="button" class="exact-value" data-exact="{}" '
+        'aria-label="{}; exact value {}">'
+        '<span class="num" title="{}">{}</span></button>'
+    ).format(exact, shown, exact, exact, shown)
 
 
 def _number(value, places, scale=1, suffix=""):

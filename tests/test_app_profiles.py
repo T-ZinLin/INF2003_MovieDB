@@ -153,6 +153,8 @@ class ProfileTests(unittest.TestCase):
         self.assertIn('alt="Poster for Inception"', html)
         self.assertIn('data-fallback="/static/film-reel.svg"', html)
         self.assertIn('title="8.364">8.4</span>', html)
+        self.assertIn('type="button" class="exact-value" data-exact="8.364"', html)
+        self.assertIn('aria-label="8.4; exact value 8.364"', html)
         # Missing or malformed paths never reach TMDB: plain header, local placeholder.
         for poster in (None, 'javascript:alert(1)', '/../../x.jpg'):
             self.movie.update(poster_path=poster, backdrop_path=poster)

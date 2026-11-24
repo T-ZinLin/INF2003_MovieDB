@@ -83,8 +83,10 @@ h1 em { font-weight: 400; color: var(--accent-text); }
 .movie-title, .search-summary, .search-note { overflow-wrap: anywhere; }
 /* Monospace is reserved for identifiers. */
 .movie-id { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; font-variant-numeric: tabular-nums; }
-/* Rounded figures keep their exact stored value in title="". */
-.num { cursor: help; }
+/* Exact values are available by hover, focus or tap without changing layout. */
+.exact-value { appearance: none; border: 0; padding: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: inherit; cursor: help; text-decoration: underline dotted; text-underline-offset: .2em; }
+.exact-value:focus-visible { outline: var(--focus-ring); outline-offset: 3px; border-radius: 2px; }
+.exact-value-tooltip { position: fixed; z-index: 1000; max-width: min(26rem, calc(100vw - 16px)); padding: .5rem .7rem; border: 1px solid var(--control-border); border-radius: var(--radius-sm); background: var(--surface-raised); color: var(--ink); font: .9rem/1.4 var(--sans); overflow-wrap: anywhere; box-shadow: 0 4px 16px #0006; }
 .movie-result dt, .profile-fact dt { font-size: .8rem; font-weight: 600; color: var(--muted); margin-bottom: .4rem; }
 .movie-result dd, .profile-fact dd { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 .movie-title a { text-decoration-thickness: 1px; }
@@ -472,6 +474,7 @@ h1 em { font-weight: 400; color: var(--accent-text); }
 .rank-feature .rank-title { font: 400 1.45rem/1.25 var(--serif); }
 .card-link { text-decoration: none; }
 .card-link::after { content: ''; position: absolute; inset: 0; z-index: 2; border-radius: var(--radius); }
+.rank-metric .exact-value { position: relative; z-index: 3; }
 .card-link:focus-visible { outline: none; }
 .card-link:focus-visible::after { outline: var(--focus-ring); outline-offset: 3px; }
 .rank-card:hover .card-link { color: var(--accent-text); text-decoration: underline; text-decoration-thickness: 1px; }

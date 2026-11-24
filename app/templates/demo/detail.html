@@ -19,7 +19,7 @@
   {% elif profile %}<p>Verified profile revision {{ profile.revision }}.</p>
     {{ facts(profile.title, profile.release_date, profile.financials.budget, profile.ratings.vote_average) }}
   {% else %}<p>No acknowledged profile for this revision.</p>{% endif %}
-  {% if row.revision != row.synced_revision %}
+  {% if row.revision != row.synced_revision or issue %}
   <form class="demo-panel-footer" method="post" action="{{ url_for('demo.retry', movie_id=row.movie_id) }}">{{ csrf() }}<button class="btn btn-outline-dark" type="submit">Retry synchronisation</button></form>
   {% endif %}
   </div></section>

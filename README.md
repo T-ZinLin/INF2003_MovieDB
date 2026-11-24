@@ -37,7 +37,7 @@ year. [Company Analytics](http://127.0.0.1:5000/analytics/company) compares the
 five company labels with the most accepted movie associations.
 [Financial Analytics](http://127.0.0.1:5000/analytics/financial) charts budget and
 revenue coverage by release year and gives the figures in tables, rounded for
-reading; hover a figure to see its exact stored value.
+reading; hover, focus or tap a rounded figure to see its exact stored value.
 [Production Country Analytics](http://127.0.0.1:5000/analytics/country) and
 [Spoken Language Analytics](http://127.0.0.1:5000/analytics/language) rank the
 five stored labels with the most linked movies across all dates.

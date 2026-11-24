@@ -101,7 +101,11 @@ class DemoUITests(unittest.TestCase):
         self.sync.visible_profile.return_value = None
         attention = self.http.get(path).get_data(as_text=True)
         self.assertIn("Needs verification", attention)
-        self.assertNotIn("Retry synchronisation", attention)
+        self.assertIn("Retry synchronisation", attention)
+        token = self.enable()
+        self.sync.sync_one.return_value = {"status": "applied"}
+        self.assertEqual(303, self.http.post(path + "/reconcile", data={"csrf": token}).status_code)
+        self.sync.sync_one.assert_called_once_with(ID_BASE + 7)
 
     def test_only_verified_profiles_can_be_displayed(self):
         self.enable()
@@ -113,6 +117,7 @@ class DemoUITests(unittest.TestCase):
         self.sync.visible_profile.side_effect = ConnectionFailure("private connection details")
         response = self.http.get(self.path)
         self.assertIn(b"currently unavailable", response.data)
+        self.assertIn(b"Retry synchronisation", response.data)
         self.assertNotIn(b"private connection details", response.data)
         self.row["is_deleted"] = True
         self.sync.visible_profile.reset_mock()
