@@ -7,7 +7,7 @@ from .movies import InvalidSearch, RESULT_LIMIT
 
 TOP_RATED = """
 SELECT m.movie_id, m.title, m.release_date,
-       m.vote_average, m.vote_count, m.popularity
+       m.vote_average, m.vote_count, m.popularity, m.poster_path
 FROM Movie AS m
 WHERE m.vote_average >= %s
   AND m.vote_count >= %s
@@ -17,7 +17,7 @@ LIMIT %s
 
 HIGHEST_REVENUE = """
 SELECT m.movie_id, m.title, m.release_date,
-       m.budget, m.revenue, m.vote_average
+       m.budget, m.revenue, m.vote_average, m.poster_path
 FROM Movie AS m
 WHERE m.revenue > 0
 ORDER BY m.revenue DESC, m.movie_id DESC

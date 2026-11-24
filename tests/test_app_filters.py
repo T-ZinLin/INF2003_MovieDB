@@ -68,7 +68,7 @@ class MovieFilterTests(unittest.TestCase):
         original = (Path(__file__).resolve().parents[1] / "sql/queries/movies_by_genre_date.sql").read_text()
         original = original.split("PREPARE movies_by_genre_date FROM '")[1].split("';")[0]
         expected = original.replace("?", "%s").replace("g.name = %s", "g.genre_id = %s")
-        expected = expected.replace("m.vote_average, m.popularity", "m.vote_average, m.popularity, m.vote_count")
+        expected = expected.replace("m.vote_average, m.popularity", "m.vote_average, m.popularity, m.vote_count, m.poster_path")
         actual = re.sub(r"/\*\+.*?\*/", "", query).replace("AND m.release_date IS NOT NULL", "")
         self.assertEqual(" ".join(actual.split()), " ".join(expected.split()))
 

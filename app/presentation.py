@@ -1,5 +1,6 @@
 """Exact, HTML-escaped-by-Jinja presentation of native MongoDB values."""
 
+import re
 from datetime import date, datetime, timezone
 from decimal import ROUND_HALF_UP, Decimal, InvalidOperation, localcontext
 
@@ -108,6 +109,32 @@ def percent(value):
     return _number(value, 0, scale=100, suffix="%")
 
 
+def rating(value):
+    """Audience ratings in lists and the profile meter: 8.364 -> 8.4."""
+    return _number(value, 1)
+
+
+def rating_percent(value):
+    """0-100 width for a rating meter out of 10; None when there is no rating."""
+    number = None if _missing(value) else _as_decimal(value)
+    if number is None:
+        return None
+    return float(min(max(number, Decimal(0)), Decimal(10)) * 10)
+
+
+# --- TMDB images --------------------------------------------------------------
+# Only stored file names like "/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg" become URLs;
+# anything else falls back to the local placeholder.
+_TMDB_PATH = re.compile(r"/[A-Za-z0-9_-]{1,100}\.(?:jpg|jpeg|png|webp)")
+TMDB_SIZES = {"w92", "w185", "w342", "w780", "w1280"}
+
+
+def tmdb_image(path, size="w342"):
+    if size not in TMDB_SIZES or not isinstance(path, str) or not _TMDB_PATH.fullmatch(path):
+        return None
+    return f"https://image.tmdb.org/t/p/{size}{path}"
+
+
 def _calendar_date(value):
     if isinstance(value, datetime):
         if value.tzinfo is None:
@@ -132,6 +159,14 @@ def display_date(value):
         return profile_value(value)
     return Markup('<time datetime="{}">{} {} {}</time>').format(
         day.isoformat(), day.day, _MONTHS[day.month - 1], day.year)
+
+
+def release_year(value):
+    """<time datetime="2010-07-15">2010</time>; empty when there is no date."""
+    day = None if _missing(value) else _calendar_date(value)
+    if day is None:
+        return ""
+    return Markup('<time datetime="{}">{}</time>').format(day.isoformat(), day.year)
 
 
 def runtime(value):
@@ -168,6 +203,7 @@ def language_name(value):
 DISPLAY_FILTERS = {
     "count": count, "money": money, "average": average, "percent": percent,
     "display_date": display_date, "runtime": runtime, "language_name": language_name,
+    "rating": rating, "rating_percent": rating_percent, "tmdb_image": tmdb_image, "release_year": release_year,
 }
 
 

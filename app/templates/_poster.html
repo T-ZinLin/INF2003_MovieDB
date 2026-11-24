@@ -1,0 +1,15 @@
+{# One poster pattern everywhere: fixed 2:3 frame (no layout shift), lazy TMDB
+   image, and a dimmed local film-reel placeholder when the path is missing or
+   the image fails to load (see static/posters.js). #}
+{% macro poster(path, title, size='w92', width=46, height=69, lazy=true, extra_class='') -%}
+{%- set src = path|tmdb_image(size) -%}
+{%- set placeholder = url_for('static', filename='film-reel.svg') -%}
+<span class="poster {{ extra_class }}{{ ' is-fallback' if not src }}">
+  {%- if src -%}
+  <img src="{{ src }}" alt="Poster for {{ title or 'this movie' }}" width="{{ width }}" height="{{ height }}"
+       {% if lazy %}loading="lazy"{% else %}fetchpriority="high"{% endif %} decoding="async" data-fallback="{{ placeholder }}">
+  {%- else -%}
+  <img src="{{ placeholder }}" alt="" width="{{ width }}" height="{{ height }}">
+  {%- endif -%}
+</span>
+{%- endmacro %}

@@ -13,7 +13,7 @@ FROM Genre ORDER BY name ASC, genre_id ASC
 GENRE_DATE_QUERY = """
 SELECT /*+ MAX_EXECUTION_TIME(5000) */
        m.movie_id, m.title, g.name AS genre, m.release_date,
-       m.vote_average, m.popularity, m.vote_count
+       m.vote_average, m.popularity, m.vote_count, m.poster_path
 FROM Genre AS g
 JOIN Movie_Genre AS mg ON mg.genre_id = g.genre_id
 JOIN Movie AS m ON m.movie_id = mg.movie_id

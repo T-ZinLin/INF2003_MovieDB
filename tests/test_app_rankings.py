@@ -21,7 +21,7 @@ class RankingQueryTests(unittest.TestCase):
         self.addCleanup(self.db.close)
         self.db.execute("""CREATE TABLE Movie(movie_id INTEGER, title TEXT,
             release_date TEXT, vote_average NUMERIC, vote_count INTEGER,
-            popularity NUMERIC, budget INTEGER, revenue INTEGER)""")
+            popularity NUMERIC, budget INTEGER, revenue INTEGER, poster_path TEXT)""")
         self.db.executemany("""INSERT INTO Movie(movie_id, vote_average, vote_count, revenue)
                                VALUES (?, ?, ?, ?)""", [
             (4, 9, 100, 10), (1, 9, 100, 10), (2, 9, 101, 1),
@@ -48,6 +48,8 @@ class RankingQueryTests(unittest.TestCase):
         for name, query in (("top_rated_movies", TOP_RATED), ("highest_revenue_movies", HIGHEST_REVENUE)):
             script = (folder / (name + ".sql")).read_text()
             source = script.split(f"PREPARE {name} FROM '")[1].split("';")[0]
+            # Documented UI projection: poster thumbnails need poster_path.
+            source = source.replace("\nFROM Movie", ", m.poster_path\nFROM Movie", 1)
             self.assertEqual(" ".join(source.replace("?", "%s").split()), " ".join(query.split()))
 
 
@@ -65,7 +67,7 @@ class RankingPageTests(unittest.TestCase):
         response = self.client.get("/rankings?minimum_vote_count=0&limit=100000")
         self.assertEqual(response.status_code, 200)
         self.cursor.execute.assert_called_once_with(TOP_RATED, (Decimal("0.000"), 100, 20))
-        for token in (b"9.010", b"12,345", b"1960-02-29", b"&lt;Example&gt;", b"<td>1</td>",
+        for token in (b"9.010", b"12,345", b"1960-02-29", b"&lt;Example&gt;", b'<span class="visually-hidden">Rank </span>1</span>', b'title="9.010">9.0</span>',
                       b"/movies/9007199254740993?ranking=top-rated"):
             self.assertIn(token, response.data)
         self.assertEqual(response.headers["Cache-Control"], "no-store")

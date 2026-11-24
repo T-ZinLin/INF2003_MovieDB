@@ -10,7 +10,7 @@ RESULT_LIMIT = 20
 TITLE_PREFIX_QUERY = """
 SELECT /*+ MAX_EXECUTION_TIME(2000) */
        m.movie_id, m.title, m.release_date,
-       m.vote_average, m.vote_count, m.popularity
+       m.vote_average, m.vote_count, m.popularity, m.poster_path
 FROM Movie AS m
 WHERE m.title LIKE %s ESCAPE '='
 ORDER BY m.title ASC, m.movie_id ASC

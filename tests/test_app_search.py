@@ -59,6 +59,8 @@ class MovieSearchTests(unittest.TestCase):
         source = (Path(__file__).resolve().parents[1] / "sql/queries/movie_title_prefix.sql").read_text()
         original = source.split("PREPARE movie_title_prefix FROM '", 1)[1].split("';", 1)[0]
         original = original.replace("''", "'").replace("?", "%s")
+        # Documented UI projection: poster thumbnails need poster_path.
+        original = original.replace("m.vote_count, m.popularity", "m.vote_count, m.popularity, m.poster_path")
         query = re.sub(r"/\*\+.*?\*/", "", TITLE_PREFIX_QUERY)
         self.assertEqual(" ".join(query.split()), " ".join(original.split()))
 

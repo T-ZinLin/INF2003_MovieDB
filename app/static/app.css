@@ -226,7 +226,8 @@ a.directory-link:hover .entry-title { color: var(--accent-text); }
 .catalogue-list > li { border-bottom: 1px solid var(--line); }
 .catalogue-list > li:hover, .catalogue-list > li:focus-within { background: var(--surface); }
 .catalogue-result { display: grid; grid-template-columns: 46% 54%; padding: 1.2rem 1.25rem; align-items: center; }
-.result-identity { min-width: 0; padding-right: 1.5rem; }
+.result-identity { display: flex; align-items: center; gap: 1rem; min-width: 0; padding-right: 1.5rem; }
+.result-text { min-width: 0; }
 .result-identity h3 { font: 600 1.08rem/1.45 var(--sans); margin: 0 0 .35rem; }
 .result-identity h3 a { text-decoration: none; }
 .result-identity h3 a:hover { text-decoration: underline; }
@@ -246,43 +247,12 @@ a.directory-link:hover .entry-title { color: var(--accent-text); }
 .ranking-switcher { display: inline-flex; flex-wrap: wrap; gap: .25rem; padding: .3rem; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); }
 .ranking-switcher a { padding: .65rem 1.25rem; border-radius: 3px; text-decoration: none; font-size: .9rem; }
 .ranking-switcher [aria-current] { background: #532c32; color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px var(--accent-text); }
-.catalogue-ranking { table-layout: fixed; }
-.catalogue-ranking .rank-column { width: 4rem; }
-.catalogue-ranking .metric-column, .catalogue-ranking .votes-column { width: 18%; }
-.catalogue-ranking.ranking-revenue .metric-column { width: 30%; }
-.catalogue-ranking th, .catalogue-ranking td { padding: 1.2rem 1rem; overflow-wrap: anywhere; }
-.catalogue-ranking thead th { font-size: .75rem; padding-block: .8rem; }
-.catalogue-ranking tbody td:first-child { font: 1.5rem/1.3 var(--serif); }
-.catalogue-ranking tbody td:nth-child(3) { font-weight: 600; }
-.catalogue-ranking .movie-title > a { font: 600 1.08rem/1.45 var(--sans); text-decoration: none; }
-.catalogue-ranking .movie-title > a:hover { text-decoration: underline; }
-.rank-release, .rank-identity { display: block; font-size: .75rem; font-weight: 400; color: var(--muted); margin-top: .35rem; }
-.rank-identity { font-size: .68rem; }
 
 /* Profiles: narrative and ratings, followed by reported facts and connections. */
 .profile-breadcrumb { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; font-size: .85rem; margin-bottom: 2.5rem; }
 .profile-breadcrumb > span { color: var(--muted); font-size: .72rem; }
-.film-heading { border-bottom: 1px solid var(--line); padding-bottom: 2rem; }
-.film-heading .eyebrow { margin-bottom: 1.3rem; }
 .film-identifier { color: var(--muted); letter-spacing: .06em; margin-left: .5rem; overflow-wrap: anywhere; }
-.film-heading .profile-title { max-width: 66rem; margin-bottom: 1.25rem; }
-.film-heading-meta { display: flex; flex-wrap: wrap; gap: .5rem 2rem; color: var(--muted); font-size: .85rem; }
-.film-heading-meta p { margin: 0; overflow-wrap: anywhere; }
-.film-heading-meta span { color: #d7d0cb; }
-.film-heading .profile-tagline { color: #d7b6a6; margin: 1.5rem 0 0; max-width: 60rem; overflow-wrap: anywhere; }
-.film-editorial { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, .42fr); gap: 1.5rem 4rem; padding-block: 2.5rem; align-items: start; }
-.film-overview h2, .film-ratings h2 { font-size: 2rem; margin-bottom: 1rem; }
 .film-overview .profile-text { color: #d7d0cb; font-size: 1.05rem; line-height: 1.85; max-width: 50rem; margin-bottom: 0; }
-.film-details { grid-column: 1; grid-row: 2; border-top: 1px solid var(--line); padding-top: 1.5rem; }
-.film-details h2 { font-size: 1.4rem; margin-bottom: 1.25rem; }
-.film-detail-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin: 0; }
-.film-detail-facts dd { margin: 0; }
-.film-ratings { grid-column: 2; grid-row: 1 / span 2; align-self: start; border: 1px solid var(--line); border-top: 2px solid var(--accent); border-radius: 5px; background: var(--surface); padding: 1.75rem; }
-.film-ratings .eyebrow { font-size: .65rem; }
-.film-ratings dl { margin: 0; }
-.film-ratings .profile-fact:first-child { border-bottom: 1px solid var(--line); margin-bottom: 1.25rem; }
-.film-ratings .profile-fact:first-child dd { font: 400 2.7rem/1.3 var(--serif); color: #e5bdaf; margin-top: .5rem; }
-.film-ratings .profile-fact:last-child dd { margin-bottom: 0; }
 .film-section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 3rem; padding-block: 2.5rem; border-top: 1px solid var(--line); }
 .film-section-intro h2 { font-size: 1.8rem; }
 .film-section-intro > p:not(.eyebrow) { color: var(--muted); font-size: .85rem; max-width: 24rem; margin: 1rem 0 0; }
@@ -294,15 +264,13 @@ a.directory-link:hover .entry-title { color: var(--accent-text); }
 .film-relationship:last-child { border-bottom: 0; padding-bottom: 0; }
 .film-relationship h3 { font: 600 .85rem/1.5 var(--sans); color: var(--muted); margin: 0 0 .75rem; }
 .film-relationship .profile-label { font-size: .85rem; padding: .3rem .65rem; }
-.movie-profile-page .profile-source { margin-top: 0 !important; }
+.movie-profile-page .profile-source { margin-top: 1rem; }
 .movie-profile-page .profile-source summary .h4 { font-size: 1.5rem; }
 .movie-profile-page .profile-source summary .small { color: var(--muted); }
 .profile-unavailable { border-block: 1px solid var(--line); padding-block: 3rem; }
 .profile-unavailable .lead { margin-top: 1.5rem; }
 
 @media (max-width: 991px) {
-  .film-editorial { gap: 2rem; grid-template-columns: minmax(0, 1fr) minmax(240px, .5fr); }
-  .film-detail-facts { grid-template-columns: 1fr; gap: 1rem; }
   .film-section { gap: 2rem; }
   .catalogue-filter-fields { gap: 1.25rem; grid-template-columns: 1fr 2fr; }
 }
@@ -322,23 +290,6 @@ a.directory-link:hover .entry-title { color: var(--accent-text); }
   .catalogue-state { padding: 1.75rem 1.25rem; gap: 1rem; }
   .catalogue-state h3 { font-size: 1.4rem; }
   .catalogue-state p { font-size: .9rem; }
-  .catalogue-ranking .rank-column { width: 2.4rem; }
-  .catalogue-ranking .metric-column, .catalogue-ranking .votes-column { width: 21%; }
-  .catalogue-ranking.ranking-revenue .metric-column { width: 37%; }
-  .catalogue-ranking th, .catalogue-ranking td { padding: 1rem .35rem; font-size: .8rem; }
-  .catalogue-ranking thead th { font-size: .65rem; }
-  .catalogue-ranking tbody td:first-child { font-size: 1.25rem; }
-  .catalogue-ranking .movie-title > a { font-size: .95rem; }
-  .rank-release { font-size: .68rem; }
-  .rank-identity { font-size: .6rem; }
-  .film-editorial { grid-template-columns: 1fr; gap: 2rem; padding-block: 2rem; }
-  .film-detail-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-  .film-ratings { grid-column: auto; grid-row: auto; padding: 1.5rem; }
-  .film-details { grid-column: auto; grid-row: auto; }
-  .film-ratings dl { display: grid; grid-template-columns: 1fr; gap: 1rem; }
-  .film-ratings .profile-fact:first-child { grid-column: 1 / -1; margin: 0; }
-  .film-ratings dd { margin-bottom: 0; }
-  .film-ratings .profile-fact:first-child dd { margin-bottom: 1rem; }
   .film-section { grid-template-columns: 1fr; gap: 1.5rem; padding-block: 2rem; }
   .film-financial-facts { gap: 1.25rem; }
   .film-financial-facts dd { font-size: 1.3rem; }
@@ -352,8 +303,6 @@ a.directory-link:hover .entry-title { color: var(--accent-text); }
   .release-window-inputs { grid-template-columns: 1fr; }
   .ranking-switcher { display: flex; }
   .ranking-switcher a { flex: 1; text-align: center; padding-inline: .55rem; font-size: .8rem; }
-  .film-detail-facts { grid-template-columns: 1fr 1fr; }
-  .film-detail-facts > :last-child { grid-column: 1 / -1; }
   .film-financial-facts { grid-template-columns: 1fr; }
 }
 
@@ -546,3 +495,101 @@ a.directory-link:hover .entry-title { color: var(--accent-text); }
 .about-data-body { padding: .75rem 1rem; margin-top: .4rem; border-left: 2px solid var(--line); background: var(--surface); border-radius: 0 4px 4px 0; }
 .about-data-body p { max-width: 62rem; margin: 0; line-height: 1.7; }
 .about-data-body p + p { margin-top: .5rem; }
+
+/* ---------------------------------------------------------------------------
+   Image-led layouts: posters, ranking grid and the profile hero.
+   --------------------------------------------------------------------------- */
+/* Posters keep a fixed 2:3 frame, so nothing shifts while images load. */
+.poster { position: relative; display: block; flex-shrink: 0; aspect-ratio: 2 / 3; overflow: hidden; border-radius: 6px; background: var(--surface-raised); box-shadow: inset 0 0 0 1px rgba(242, 234, 229, .07); }
+.poster img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.poster.is-fallback img { object-fit: contain; padding: 16%; opacity: .32; filter: grayscale(.5); }
+.catalogue-result .poster { width: 46px; border-radius: 4px; }
+.footer-credit a { margin-left: .2rem; }
+
+/* Rankings: 5-column poster grid; the top three are larger feature cards. */
+.rank-grid { display: grid; grid-template-columns: repeat(30, minmax(0, 1fr)); gap: 2.25rem 1.25rem; margin: 1.75rem 0 0; }
+.rank-card { position: relative; grid-column: span 6; display: flex; flex-direction: column; min-width: 0; }
+.rank-feature { grid-column: span 10; padding: 1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.rank-number { position: absolute; z-index: 1; top: .5rem; left: .5rem; min-width: 2.1rem; padding: .1rem .5rem; border-radius: 4px; background: rgba(16, 17, 18, .88); color: var(--ink); font: 1.1rem/1.5 var(--serif); text-align: center; font-variant-numeric: tabular-nums; }
+.rank-feature .rank-number { top: 1.5rem; left: 1.5rem; background: var(--accent); color: #fff; font-size: 1.5rem; min-width: 2.6rem; }
+.rank-body { padding-top: .85rem; min-width: 0; }
+.rank-title { font: 600 1rem/1.4 var(--sans); margin: 0 0 .3rem; overflow-wrap: anywhere; }
+.rank-feature .rank-title { font: 400 1.45rem/1.25 var(--serif); }
+.card-link { text-decoration: none; }
+.card-link::after { content: ''; position: absolute; inset: 0; z-index: 2; border-radius: 8px; }
+.card-link:focus-visible { outline: none; }
+.card-link:focus-visible::after { outline: 3px solid #edb9a7; outline-offset: 4px; }
+.rank-card:hover .card-link { color: var(--accent-text); text-decoration: underline; text-decoration-thickness: 1px; }
+.rank-year { margin: 0; color: var(--muted); font-size: .8rem; }
+.rank-metric { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .5rem; margin: .45rem 0 0; font-variant-numeric: tabular-nums; }
+.rank-score { font-weight: 600; color: var(--ink); }
+.rank-unit { color: var(--muted); font-size: .8rem; margin-left: -.35rem; }
+.rank-votes, .rank-label { color: var(--muted); font-size: .8rem; }
+.rank-money { overflow-wrap: anywhere; }
+.rank-feature .rank-score { font: 1.6rem/1.2 var(--serif); color: #e5bdaf; }
+.rank-feature .rank-money { font-size: 1.35rem; }
+@media (max-width: 991px) {
+  .rank-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1rem; }
+  .rank-card, .rank-feature { grid-column: span 1; }
+  .rank-feature .rank-title { font: 600 1.05rem/1.4 var(--sans); }
+  .rank-feature .rank-score { font-size: 1.3rem; }
+}
+@media (max-width: 575px) {
+  .rank-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem .85rem; }
+  .rank-feature { padding: .6rem; }
+  .rank-feature .rank-number { top: 1.1rem; left: 1.1rem; font-size: 1.2rem; }
+  .rank-feature:first-child { grid-column: span 2; }
+  .rank-feature:first-child .rank-title { font: 400 1.4rem/1.25 var(--serif); }
+  .rank-title { font-size: .92rem; }
+  .rank-money { font-size: .9rem; }
+}
+
+/* Profile hero: backdrop under a dark gradient; plain header without one.
+   The overlay stays >= .86 opaque wherever text sits, so muted text keeps
+   4.5:1 even over a pure-white backdrop pixel. */
+.movie-profile-page { padding-top: 0; }
+.film-hero { position: relative; isolation: isolate; overflow: hidden; padding-block: 2rem 3rem; border-bottom: 1px solid var(--line); background: var(--canvas); }
+.film-hero-backdrop { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+.film-hero.has-backdrop::before { content: ''; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(0deg, var(--canvas) 0%, rgba(16, 17, 18, 0) 30%),
+              linear-gradient(90deg, rgba(16, 17, 18, .95) 0%, rgba(16, 17, 18, .88) 50%, rgba(16, 17, 18, .86) 72%, rgba(16, 17, 18, .5) 100%); }
+.film-hero.has-backdrop .film-hero-copy { text-shadow: 0 1px 2px rgba(0, 0, 0, .55); }
+.film-hero .profile-breadcrumb { margin-bottom: 2.25rem; }
+.film-hero-layout { display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 40rem); gap: 3rem; align-items: end; }
+.film-hero-poster { width: 100%; border-radius: 8px; box-shadow: 0 18px 40px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(242, 234, 229, .08); }
+.film-hero-copy { min-width: 0; }
+.film-hero .eyebrow { margin-bottom: 1rem; }
+.film-hero .profile-title { margin: 0 0 .75rem; font-size: clamp(2.4rem, 4.6vw, 4.4rem); }
+.film-hero .profile-tagline { margin: 0 0 1.25rem; color: #e0c4b6; font-size: 1.25rem; overflow-wrap: anywhere; }
+.film-meta { display: flex; flex-wrap: wrap; margin: 0 0 1rem; color: #ddd5d0; font-size: .95rem; font-variant-numeric: tabular-nums; }
+.film-meta li + li::before { content: '·'; margin-inline: .6rem; color: var(--muted); }
+.genre-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.75rem; }
+.genre-chips .profile-label { padding: .25rem .75rem; border-radius: 999px; font-size: .8rem; text-shadow: none; }
+.film-rating { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem 2.5rem; margin: 0; }
+.film-rating dt { margin-bottom: .4rem; color: var(--muted); font-size: .7rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.film-rating dd { margin: 0; }
+.rating-value { font: 2.6rem/1 var(--serif); color: #e5bdaf; font-variant-numeric: tabular-nums; }
+.rating-scale { color: var(--muted); font-size: 1rem; }
+.rating-meter { display: block; width: 15rem; max-width: 100%; height: 6px; margin-top: .8rem; overflow: hidden; border-radius: 999px; background: rgba(242, 234, 229, .16); }
+.rating-meter > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), #e5bdaf); }
+.rating-votes dd { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+
+/* Profile body: overview with a details card, then production and finances. */
+.film-editorial { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, .5fr); gap: 2rem 4rem; padding-block: 3rem 2.5rem; align-items: start; }
+.film-overview h2, .film-details h2 { font-size: 1.6rem; margin-bottom: 1rem; }
+.film-overview .profile-text { color: #d7d0cb; font-size: 1.05rem; line-height: 1.85; max-width: 50rem; margin-bottom: 0; }
+.film-details { padding: 1.5rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.film-detail-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem 1.5rem; margin: 0; }
+.film-detail-facts dd { margin-bottom: .85rem; }
+@media (max-width: 767px) {
+  .film-hero { padding-block: 1.25rem 2rem; }
+  .film-hero.has-backdrop::before { background: linear-gradient(180deg, rgba(16, 17, 18, .86) 0%, rgba(16, 17, 18, .9) 60%, var(--canvas) 100%); }
+  .film-hero .profile-breadcrumb { margin-bottom: 1.5rem; }
+  .film-hero-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .film-hero-poster { width: 132px; }
+  .film-hero .profile-title { font-size: clamp(2.1rem, 9vw, 2.8rem); }
+  .film-hero .profile-tagline { font-size: 1.1rem; }
+  .rating-value { font-size: 2.2rem; }
+  .film-editorial { grid-template-columns: minmax(0, 1fr); padding-block: 2rem; }
+}
+@media (max-width: 420px) { .film-detail-facts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .25rem 1rem; } }

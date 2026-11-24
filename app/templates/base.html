@@ -7,6 +7,7 @@
   <link href="{{ url_for('static', filename='vendor/bootstrap-5.3.8/bootstrap.min.css') }}" rel="stylesheet">
   <link href="{{ url_for('static', filename='app.css') }}" rel="stylesheet">
   <script defer src="{{ url_for('static', filename='navigation.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='posters.js') }}"></script>
 </head>
 <body>
   <a class="skip-link visually-hidden-focusable" href="#main">Skip to content</a>
@@ -28,10 +29,11 @@
       </div>
     </nav>
   </header>
-  <main id="main" tabindex="-1" class="container page-content {% block main_class %}{% endblock %}">{% block content %}{% endblock %}</main>
+  <main id="main" tabindex="-1" class="page-content {% block main_class %}{% endblock %}">{% block full_bleed %}{% endblock %}<div class="container">{% block content %}{% endblock %}</div></main>
   <footer class="container site-footer mt-auto">
     <div class="d-flex flex-wrap justify-content-between gap-2 border-top pt-3 small">
       <span>Singapore Institute of Technology · INF2003 Database Systems</span>
+      <span class="footer-credit">Images: <a href="https://www.themoviedb.org/" rel="noopener">TMDB</a></span>
       <a href="{{ url_for('main.health') }}" {% if request.endpoint == 'main.health' %}aria-current="page"{% endif %}>Connection status</a>
     </div>
   </footer>

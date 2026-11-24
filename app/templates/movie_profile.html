@@ -1,62 +1,81 @@
 {% extends "base.html" %}
 {% from "_profile_macros.html" import fact, relationships %}
-{% block title %}{{ movie.title|profile_value }}{% endblock %}
-{% block main_class %}movie-profile-page{% endblock %}
-{% block content %}
+{% from "_poster.html" import poster %}
 {% set ratings = movie.get('ratings') or {} %}
 {% set financials = movie.get('financials') or {} %}
 {% set source = movie.get('source') or {} %}
 {% set company_parse = source.get('company_parse') or {} %}
-<div class="profile-breadcrumb"><a href="{{ back_url }}">← Back to {{ back_label }}</a><span>MongoDB</span></div>
-<header class="film-heading">
-  <p class="eyebrow">Movie profile <span class="film-identifier">/ TMDB {{ movie._id }}</span></p>
-  <h1 class="profile-title">{{ movie.title|profile_value }}</h1>
-  <div class="film-heading-meta">
-    <p class="film-release">Release date: <span>{{ movie.release_date|display_date }}</span></p>
-    {% if movie.original_title is undefined or movie.original_title != movie.title %}
-    <p class="film-original">Original title: <span>{{ movie.original_title|profile_value }}</span></p>
-    {% endif %}
-  </div>
-  {% if movie.tagline is defined and movie.tagline is not none %}
-  <p class="profile-tagline">{{ movie.tagline }}</p>
-  {% endif %}
-</header>
+{% set backdrop = movie.backdrop_path|tmdb_image('w1280') %}
+{% set rating_width = ratings.vote_average|rating_percent %}
+{% set show_original = movie.original_title is undefined or movie.original_title != movie.title %}
+{% block title %}{{ movie.title|profile_value }}{% endblock %}
+{% block main_class %}movie-profile-page{% endblock %}
 
+{% block full_bleed %}
+<section class="film-hero{{ ' has-backdrop' if backdrop }}" aria-labelledby="film-title">
+  {% if backdrop %}<img class="film-hero-backdrop" src="{{ backdrop }}" alt="" width="1280" height="720" fetchpriority="high" decoding="async" data-fallback="remove">{% endif %}
+  <div class="container">
+    <div class="profile-breadcrumb"><a href="{{ back_url }}">← Back to {{ back_label }}</a><span>MongoDB</span></div>
+    <div class="film-hero-layout">
+      {{ poster(movie.poster_path, movie.title, 'w342', 342, 513, lazy=false, extra_class='film-hero-poster') }}
+      <div class="film-hero-copy">
+        <p class="eyebrow">Movie profile <span class="film-identifier">/ TMDB {{ movie._id }}</span></p>
+        <h1 id="film-title" class="profile-title">{{ movie.title|profile_value }}</h1>
+        {% if movie.tagline is defined and movie.tagline is not none %}
+        <p class="profile-tagline">{{ movie.tagline }}</p>
+        {% endif %}
+        {% set year = movie.release_date|release_year %}
+        {% if year or (movie.runtime is defined and movie.runtime is not none) %}
+        <ul class="film-meta list-unstyled" aria-label="Year and runtime">
+          {% if year %}<li>{{ year }}</li>{% endif %}
+          {% if movie.runtime is defined and movie.runtime is not none %}<li>{{ movie.runtime|runtime }}</li>{% endif %}
+        </ul>
+        {% endif %}
+        {% if movie.genres is defined and movie.genres %}
+        <ul class="genre-chips list-unstyled" aria-label="Genres">
+          {% for genre in movie.genres %}<li class="profile-label">{{ genre.name|profile_value }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+        <dl class="film-rating">
+          <div class="rating-score">
+            <dt>Rating</dt>
+            <dd>{% if rating_width is not none %}<span class="rating-value">{{ ratings.vote_average|rating }}</span><span class="rating-scale"> / 10</span>
+              <span class="rating-meter" aria-hidden="true"><span style="width: {{ '%.1f'|format(rating_width) }}%"></span></span>
+              {%- else %}{{ ratings.vote_average|profile_value }}{% endif %}</dd>
+          </div>
+          <div class="rating-votes">
+            <dt>Votes</dt>
+            <dd>{{ ratings.vote_count|count }}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block content %}
 <div class="film-editorial">
-    <section class="film-overview" aria-labelledby="overview-heading">
-      <h2 id="overview-heading">Overview</h2>
-      <p class="profile-text">{{ movie.overview|profile_value }}</p>
-    </section>
-  <aside class="film-ratings" aria-labelledby="ratings-heading">
-    <h2 id="ratings-heading">Ratings</h2>
-    <dl>
-      {{ fact('Vote average (out of 10)', ratings.vote_average) }}
-      {{ fact('Vote count', ratings.vote_count, kind='count') }}
-      {{ fact('Popularity', movie.popularity, kind='average') }}
-    </dl>
-  </aside>
+  <section class="film-overview" aria-labelledby="overview-heading">
+    <h2 id="overview-heading">Overview</h2>
+    <p class="profile-text">{{ movie.overview|profile_value }}</p>
+  </section>
   <section class="film-details" aria-labelledby="details-heading">
-    <h2 id="details-heading">Movie details</h2>
+    <h2 id="details-heading">Details</h2>
     <dl class="film-detail-facts">
+      {{ fact('Release date', movie.release_date, date=true) }}
       {{ fact('Runtime', movie.runtime, kind='runtime') }}
       {{ fact('Status', movie.status) }}
       {{ fact('Original language', movie.original_language, kind='language_name') }}
+      {% if show_original %}{{ fact('Original title', movie.original_title) }}{% endif %}
+      {{ fact('Popularity', movie.popularity, kind='average') }}
     </dl>
   </section>
 </div>
 
-<section class="film-section film-finances" aria-labelledby="financial-heading">
-  <div class="film-section-intro"><h2 id="financial-heading">Budget & revenue</h2><p>As reported; currency not specified.</p></div>
-  <dl class="film-financial-facts">
-    {{ fact('Budget', financials.budget, kind='money') }}
-    {{ fact('Revenue', financials.revenue, kind='money') }}
-  </dl>
-</section>
-
 <section class="film-section film-connections" aria-labelledby="relationships-heading">
-  <div class="film-section-intro"><h2 id="relationships-heading">Genres & production</h2></div>
+  <div class="film-section-intro"><h2 id="relationships-heading">Production</h2></div>
   <div class="film-relationships">
-    {{ relationships('Genres', movie.genres) }}
     {{ relationships('Production companies', movie.production_companies, 'No accepted company associations recorded.') }}
     {{ relationships('Production countries', movie.production_countries) }}
     {{ relationships('Spoken languages', movie.spoken_languages) }}
@@ -66,7 +85,15 @@
   </div>
 </section>
 
-<details class="profile-source mt-5">
+<section class="film-section film-finances" aria-labelledby="financial-heading">
+  <div class="film-section-intro"><h2 id="financial-heading">Budget & revenue</h2><p>As reported; currency not specified.</p></div>
+  <dl class="film-financial-facts">
+    {{ fact('Budget', financials.budget, kind='money') }}
+    {{ fact('Revenue', financials.revenue, kind='money') }}
+  </dl>
+</section>
+
+<details class="profile-source">
   <summary><span class="h4">Source metadata & provenance</span></summary>
   <div class="pt-4">
     <p class="small">“Not available” denotes a stored null; “Not provided” denotes an absent field. Zero values remain zero.</p>

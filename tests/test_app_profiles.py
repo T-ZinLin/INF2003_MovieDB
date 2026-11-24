@@ -128,7 +128,8 @@ class ProfileTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn(b'<dd>Not available</dd>', response.data)
         self.assertIn(b'<dd>0</dd>', response.data)
-        self.assertIn(b'<dd>0.000</dd>', response.data)
+        # Rating shows 1 decimal place; the exact stored 0.000 stays in the tooltip.
+        self.assertIn(b'title="0.000">0.0</span>', response.data)
         self.assertIn(b'class="profile-text source-text">Not provided</p>', response.data)
         self.movie['keywords']=None
         response=self.client.get('/movies/27205')
@@ -142,6 +143,22 @@ class ProfileTests(unittest.TestCase):
             self.assertIn(text, response.data)
         self.assertNotIn(b'USD', response.data)
         self.assertNotIn(b'$', response.data)
+
+    def test_poster_backdrop_and_offline_fallbacks(self):
+        self.movie.update(poster_path='/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg', backdrop_path='/8ZTVqvKDQ8emSGUEMjsS4yHAwrp.jpg')
+        html = self.client.get('/movies/27205').get_data(as_text=True)
+        self.assertIn('src="https://image.tmdb.org/t/p/w342/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg"', html)
+        self.assertIn('src="https://image.tmdb.org/t/p/w1280/8ZTVqvKDQ8emSGUEMjsS4yHAwrp.jpg"', html)
+        self.assertIn('alt="Poster for Inception"', html)
+        self.assertIn('data-fallback="/static/film-reel.svg"', html)
+        self.assertIn('title="8.364">8.4</span>', html)
+        # Missing or malformed paths never reach TMDB: plain header, local placeholder.
+        for poster in (None, 'javascript:alert(1)', '/../../x.jpg'):
+            self.movie.update(poster_path=poster, backdrop_path=poster)
+            html = self.client.get('/movies/27205').get_data(as_text=True)
+            self.assertNotIn('image.tmdb.org', html)
+            self.assertNotIn('has-backdrop', html)
+            self.assertIn('src="/static/film-reel.svg"', html)
 
     def test_utc_date_and_pre1970_dates(self):
         self.assertEqual(utc_date(datetime(1901, 1, 2)), '1901-01-02')

@@ -1,12 +1,16 @@
+{% from "_poster.html" import poster %}
 <div class="catalogue-results">
-  <div class="catalogue-columns" aria-hidden="true"><span>Movie / TMDB ID</span><span>Release date</span><span>Rating / 10</span><span>Votes</span></div>
+  <div class="catalogue-columns" aria-hidden="true"><span>Movie</span><span>Release date</span><span>Rating / 10</span><span>Votes</span></div>
   <ol class="list-unstyled catalogue-list">
     {% for movie in matches %}
     <li data-movie-id="{{ movie.movie_id }}">
       <article class="catalogue-result">
         <div class="result-identity">
-          <h3 class="movie-title"><a href="{{ url_for('main.movie_profile', movie_id=movie.movie_id, **profile_context) }}">{{ movie.title }}</a></h3>
-          <p>TMDB ID <span class="movie-id">{{ movie.movie_id }}</span></p>
+          {{ poster(movie.poster_path, movie.title, 'w92', 46, 69) }}
+          <div class="result-text">
+            <h3 class="movie-title"><a href="{{ url_for('main.movie_profile', movie_id=movie.movie_id, **profile_context) }}">{{ movie.title }}</a></h3>
+            <p>TMDB ID <span class="movie-id">{{ movie.movie_id }}</span></p>
+          </div>
         </div>
         <dl class="result-metadata">
           <div>
@@ -15,7 +19,7 @@
           </div>
           <div>
             <dt>Rating / 10</dt>
-            <dd>{{ movie.vote_average|profile_value }}</dd>
+            <dd>{{ movie.vote_average|rating }}</dd>
           </div>
           <div>
             <dt>Votes</dt>
