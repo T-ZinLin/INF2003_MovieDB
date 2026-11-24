@@ -3,11 +3,10 @@
 {% block title %}Confirm deletion · Demo movies{% endblock %}
 {% block demo_content %}
 <h1 class="status-title">Delete movie</h1>
-<p class="lead mt-3">Review the record before confirming its deletion.</p>
 <form class="search-form filter-form demo-delete-form mt-4" method="post" {% if error %}aria-describedby="demo-error"{% endif %}>
   {{ csrf() }}<input type="hidden" name="revision" value="{{ revision|default(row.revision) }}">
-  <p class="eyebrow">Deletion confirmation</p><h2 class="movie-title">{{ row.title }}</h2><p class="demo-id">Demo ID {{ row.movie_id }} · Form revision {{ revision|default(row.revision) }}</p>
-  <p>Its profile will be hidden and this ID cannot be reused. Synchronising the deletion preserves a tombstone for this ID.</p>
+  <p class="eyebrow">Deletion confirmation</p><h2 class="movie-title">{{ row.title }}</h2><p class="demo-id">Demo ID <span class="movie-id">{{ row.movie_id }}</span> · Revision {{ revision|default(row.revision) }}</p>
+  <p>Its profile will be hidden and this ID won’t be reused.</p>
   <label class="demo-confirm"><input class="form-check-input" type="checkbox" name="confirm" value="delete" required> <span>I confirm deletion of this movie.</span></label>
   <div class="demo-actions demo-form-actions"><button class="btn btn-danger" type="submit">Delete movie</button><a class="btn btn-outline-dark" href="{{ url_for('demo.detail', movie_id=row.movie_id) }}">Keep movie</a></div>
 </form>{% endblock %}

@@ -58,7 +58,8 @@ class ProfileTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.find_one.assert_called_once_with({"_id": Int64(27205)}, max_time_ms=2000)
         self.assertIs(type(self.find_one.call_args.args[0]["_id"]), Int64)
-        for text in ("Inception", "2010-07-15", "148", "Released", "Original-language code",
+        for text in ("Inception", "2010-07-15", "15 Jul 2010", "148 min", "Released", "Original language",
+                     "English (en)",
                      "en", "English", "A story about dreams.", "Your mind is the scene of the crime.",
                      "8.364", "34,495", "0.1928571428571428", "160,000,000", "825,532,764",
                      "Action", "Legendary Pictures", "United States of America", "tt1375666",

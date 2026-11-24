@@ -3,7 +3,7 @@
 {% block title %}Search movies{% endblock %}
 {% block main_class %}discovery-page{% endblock %}
 {% block content %}
-{{ page_heading('The movie catalogue · MySQL', 'Search', 'movies.', 'Find movies by title and open their profiles for ratings and production details.') }}
+{{ page_heading('Catalogue · MySQL', 'Search', 'movies.') }}
 {% if error %}{% include "_discovery_error.html" %}{% endif %}
 
 <form action="{{ url_for('main.movies') }}" method="get" class="search-form catalogue-controls" role="search">
@@ -18,21 +18,21 @@
     </div>
     <button type="submit" class="btn btn-dark px-4">Search</button>
   </div>
-  <p id="search-help" class="form-text mb-0">Search by the beginning of a title. Up to {{ result_limit }} matches, ordered by title. Symbols such as % and _ are treated as text.</p>
+  <p id="search-help" class="form-text mb-0">Matches the start of a title, up to {{ result_limit }} results.</p>
 </form>
 <div class="catalogue-crosslink"><span>Prefer to browse?</span> <a href="{{ url_for('main.movie_filters') }}">Explore by genre & date <span aria-hidden="true">↗</span></a></div>
 
 {% if not error %}<section aria-labelledby="results-heading" class="search-results">
-  <div class="results-heading"><h2 id="results-heading">Search results</h2><span class="results-context">{{ 'Title order' if matches else 'Movie discovery' }}</span></div>
+  <div class="results-heading"><h2 id="results-heading">Search results</h2>{% if matches %}<span class="results-context">A–Z</span>{% endif %}</div>
   {% if not searched %}
-  {{ empty_state('Enter a title to search.', 'Enter a movie title prefix above to begin.') }}
+  {{ empty_state('Start with a title.', 'Enter a movie title prefix above to begin.') }}
   {% elif not matches %}
-  {% call empty_state('No matching titles.', 'No movies match “' ~ prefix ~ '”. Try a different title prefix.') %}
+  {% call empty_state('No matching titles.', 'No movies match “' ~ prefix ~ '”.') %}
     <a href="{{ url_for('main.movie_filters') }}">Browse by genre & date</a>
   {% endcall %}
   {% else %}
   <p class="search-summary">Showing {{ matches|length }} {{ 'match' if matches|length == 1 else 'matches' }} for “{{ prefix }}”.
-    {% if matches|length == result_limit %}Only the first {{ result_limit }} are shown. Use a longer prefix to narrow your search.{% endif %}
+    {% if matches|length == result_limit %}Only the first {{ result_limit }} are shown — try a longer prefix.{% endif %}
   </p>
   {% include "_movie_results.html" %}
   {% endif %}

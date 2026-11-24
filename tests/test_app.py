@@ -34,14 +34,17 @@ class ApplicationTests(unittest.TestCase):
         response = self.client.get("/")
         self.assertEqual(response.status_code, 200)
         self.assertIn(b"Movie Industry", response.data)
-        self.assertIn(b"bootstrap@5.3.8", response.data)
+        # Bootstrap is vendored so the layout works offline; no CDN request.
+        self.assertIn(b'href="/static/vendor/bootstrap-5.3.8/bootstrap.min.css"', response.data)
+        self.assertNotIn(b"cdn.jsdelivr.net", response.data)
         self.assertIn(b"/health", response.data)
         main = response.data.split(b"<main ", 1)[1].split(b"</main>", 1)[0]
         for path in ("/movies", "/movies/filter", "/rankings?ranking=top-rated",
                      "/rankings?ranking=highest-revenue"):
             self.assertIn(f'href="{path}"'.encode(), main)
-        with self.client.get("/static/app.css") as static_response:
-            self.assertEqual(static_response.status_code, 200)
+        for asset in ("/static/app.css", "/static/vendor/bootstrap-5.3.8/bootstrap.min.css"):
+            with self.client.get(asset) as static_response:
+                self.assertEqual(static_response.status_code, 200)
         self.mysql_connect.assert_not_called()
         self.mongo_client.assert_not_called()
 

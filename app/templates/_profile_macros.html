@@ -1,7 +1,7 @@
-{% macro fact(label, value, date=false) -%}
+{% macro fact(label, value, date=false, kind=none) -%}
 <div class="profile-fact">
   <dt>{{ label }}</dt>
-  <dd>{{ value|utc_date if date else value|profile_value }}</dd>
+  <dd>{{ value|display_date if date else value|display(kind) }}</dd>
 </div>
 {%- endmacro %}
 

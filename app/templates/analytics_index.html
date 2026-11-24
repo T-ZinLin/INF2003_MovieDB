@@ -1,14 +1,15 @@
 {% extends "base.html" %}
 {% from "_analytics_reports.html" import reports %}
+{% from "_discovery_ui.html" import about_data %}
 {% block title %}Movie analytics{% endblock %}
 {% block main_class %}analytics-page{% endblock %}
 {% block content %}
 <header class="research-heading">
   <div><p class="eyebrow">MovieDB / Industry research</p><h1>Movie industry<br><em>analytics.</em></h1></div>
-  <div class="research-heading-copy"><p class="research-lead">Compare releases, production and reported finances.</p><p>Choose a report to examine movie counts, ratings and data coverage across the catalogue.</p><span class="research-index-label">Five analytics reports</span></div>
+  <div class="research-heading-copy"><p class="research-lead">Compare releases, production and reported finances.</p></div>
 </header>
 <section aria-labelledby="report-directory-title" class="report-directory">
-  <div class="results-heading"><h2 id="report-directory-title">Choose a report.</h2><span class="results-context">Research reports</span></div>
+  <div class="results-heading"><h2 id="report-directory-title">Choose a report.</h2></div>
   <nav aria-label="Analytics reports">
     {% set topics = {'genre':'Releases over time', 'company':'Company associations', 'financial':'Reported finances', 'country':'Country associations', 'language':'Spoken languages'} %}
     {% for key, label, description in reports %}
@@ -21,5 +22,5 @@
     {% endfor %}
   </nav>
 </section>
-<aside class="research-method"><h2>Read the figures in context.</h2><p>Reports run when you request them. Each includes its scope, a visual comparison and detailed tables with the original numerical precision. Missing values remain distinct from zero.</p></aside>
+{% call about_data() %}<p>Reports run only when you ask. Each has a chart and detailed tables; hover a rounded figure for its exact stored value. Missing values stay distinct from zero.</p>{% endcall %}
 {% endblock %}

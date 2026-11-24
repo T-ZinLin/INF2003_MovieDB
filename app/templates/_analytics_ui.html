@@ -1,6 +1,6 @@
 {% from "_discovery_ui.html" import page_heading %}
 {% macro report_heading(number, title, emphasis, description) -%}
-{{ page_heading('Industry research / Report ' ~ number ~ ' · MySQL', title, emphasis, description) }}
+{{ page_heading('Report ' ~ number ~ ' · MySQL', title, emphasis, description) }}
 {%- endmacro %}
 
 {% macro report_state(title, message) -%}
@@ -12,7 +12,7 @@
 
 {% macro detail_heading() -%}
 <div class="report-detail-heading" id="detailed-results">
-  <div><p class="eyebrow">03 / Detailed results</p><h3>Detailed figures.</h3></div>
-  <p>Exact values, in the order returned by the report.<br>Scroll within wide tables to see every column.</p>
+  <h3>Detailed figures</h3>
+  <p>Rounded for reading. Hover a figure for its exact value.</p>
 </div>
 {%- endmacro %}

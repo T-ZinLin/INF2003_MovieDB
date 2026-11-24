@@ -4,7 +4,7 @@ from flask import Flask
 
 from .config import environment_config
 from .db import init_app
-from .presentation import profile_value, utc_date
+from .presentation import DISPLAY_FILTERS, profile_value, utc_date
 from .routes import main
 from .demo_ui import demo
 
@@ -18,6 +18,8 @@ def create_app(test_config=None):
     init_app(app)
     app.add_template_filter(profile_value)
     app.add_template_filter(utc_date)
+    for name, display in DISPLAY_FILTERS.items():
+        app.add_template_filter(display, name)
     app.register_blueprint(main)
     app.register_blueprint(demo)
     return app

@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "_analytics_ui.html" import report_heading, report_state, detail_heading %}
+{% from "_discovery_ui.html" import about_data %}
 {% block main_class %}analytics-page{% endblock %}
 {% set country = family == 'country' %}
 {% set label = 'Production country' if country else 'Spoken language' %}
@@ -7,41 +8,39 @@
 {% block title %}{{ label }} analytics{% endblock %}
 {% block content %}
 {% if country %}
-{{ report_heading('04', 'Production', 'countries.', 'A co-production counts once for each linked production country. Filming locations, nationalities and company headquarters are separate facts.') }}
+{{ report_heading('04', 'Production', 'countries.', 'The production countries linked to the most movies.') }}
 {% else %}
-{{ report_heading('05', 'Spoken', 'languages.', 'A multilingual movie counts once for each linked spoken language. The catalogue records the movie’s original-language code separately.') }}
+{{ report_heading('05', 'Spoken', 'languages.', 'The spoken languages linked to the most movies.') }}
 {% endif %}
 {% include "_analytics_nav.html" %}
 {% if error %}{% include "_discovery_error.html" %}{% endif %}
 <form method="post" class="report-controls">
-  <p class="eyebrow">01 / Report parameters</p>
-  <p class="report-scope">All release dates · Top five stored {{ 'production-country' if country else 'spoken-language' }} labels by movie associations.</p>
+  <p class="report-scope">Top five · all release dates</p>
   <button class="btn btn-dark" type="submit">Compare top five {{ 'countries' if country else 'languages' }}</button>
 </form>
 {% if submitted and not error %}
   {% if rows %}
   <section aria-labelledby="trend-title" class="report-results">
-    <p class="eyebrow">02 / {{ 'Production geography' if country else 'Languages on screen' }}</p>
     <h2 id="trend-title">Movie associations by {{ label|lower }}</h2>
-    <p id="yearly-table-caption" class="report-explanation">Counts include undated movies. Ties follow ascending {{ family }} ID. Average popularity includes only movies with a known popularity value.</p>
+    <p id="yearly-table-caption" class="report-explanation">Top {{ rows|length }} by movie associations, all release dates.</p>
+    {% call about_data() %}<p>{% if country %}A co-production counts once for each linked country. Filming locations, nationalities and company headquarters are separate facts.{% else %}A multilingual movie counts once for each linked language. The original language is recorded separately.{% endif %} Counts include undated movies. Ties follow ascending {{ family }} ID. Average popularity includes only movies with a known popularity value.</p>{% endcall %}
     {% include "_analytics_chart.html" %}
     {{ detail_heading() }}
-    <p class="report-footnote">Top {{ rows|length }} by movie associations across all release dates</p>
     <div class="table-responsive analytics-table" role="region" tabindex="0" aria-label="{{ label }} results">
       <table class="ranking-list report-table w-100">
         <caption class="visually-hidden">Top {{ rows|length }} by movie associations across all release dates</caption>
         <thead><tr>{% for heading in [label, 'ID', 'Movie associations', 'Dated', 'Undated', 'With popularity', 'Average popularity'] %}
           <th scope="col">{{ heading }}</th>{% endfor %}</tr></thead>
         <tbody>{% for row in rows %}
-          <tr><th scope="row">{{ row[name] }}</th><td>{{ row[family ~ '_id'] }}</td>
-            {% for key in ['movie_count', 'dated_movie_count', 'undated_movie_count', 'popularity_known_movie_count', 'avg_popularity'] %}
-            <td>{{ row[key]|profile_value }}</td>{% endfor %}</tr>
+          <tr><th scope="row">{{ row[name] }}</th><td class="movie-id">{{ row[family ~ '_id'] }}</td>
+            {% for key in ['movie_count', 'dated_movie_count', 'undated_movie_count', 'popularity_known_movie_count'] %}
+            <td>{{ row[key]|count }}</td>{% endfor %}<td>{{ row.avg_popularity|average }}</td></tr>
         {% endfor %}</tbody>
       </table>
     </div>
   </section>
   {% else %}{{ report_state('No matching labels.', 'No ' ~ label|lower ~ ' labels are available.') }}{% endif %}
 {% elif not submitted and not error %}
-{{ report_state('Run the comparison.', 'Run the comparison to see movie associations by ' ~ label|lower ~ ', alongside dated releases and popularity coverage.') }}
+{{ report_state('Ready to compare.', 'Run the comparison to see the top five.') }}
 {% endif %}
 {% endblock %}

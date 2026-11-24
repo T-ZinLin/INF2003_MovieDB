@@ -1,9 +1,10 @@
 {% extends "base.html" %}
+{% from "_discovery_ui.html" import about_data %}
 {% block title %}Connection status{% endblock %}
 {% block content %}
-<p class="eyebrow">Application foundation / Read-only checks</p>
+<p class="eyebrow">Read-only checks</p>
 <h1 class="status-title">Connection status</h1>
-<p class="lead mt-3">Each visit checks both services. These probes do not read or change movie records.</p>
+<p class="lead mt-3">Live checks of both databases. No movie records are read or changed.</p>
 <div class="row g-4 my-4">
   {% for check in checks %}
   <section class="col-md-6" aria-labelledby="service-{{ loop.index }}">
@@ -17,7 +18,7 @@
   </section>
   {% endfor %}
 </div>
-<p class="small">A successful probe confirms connectivity only. It does not validate collection contents, movie counts or permissions for future queries.</p>
+{% call about_data() %}<p>A successful check confirms connectivity only. It does not validate collection contents, movie counts or permissions for later queries.</p>{% endcall %}
 <div class="d-flex flex-wrap gap-3 align-items-center">
   <a class="btn btn-dark" href="{{ url_for('main.health') }}">Check again</a>
   <a href="{{ url_for('main.index') }}">Return home</a>

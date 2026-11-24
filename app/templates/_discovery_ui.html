@@ -1,8 +1,8 @@
-{% macro page_heading(kicker, title, emphasis, description) -%}
+{% macro page_heading(kicker, title, emphasis, description=none) -%}
 <header class="catalogue-heading">
   <p class="eyebrow">{{ kicker }}</p>
   <h1 class="status-title">{{ title }} <em>{{ emphasis }}</em></h1>
-  <p class="lead">{{ description }}</p>
+  {% if description %}<p class="lead">{{ description }}</p>{% endif %}
 </header>
 {%- endmacro %}
 
@@ -11,4 +11,12 @@
   <span class="state-mark" aria-hidden="true">—</span>
   <div><h3>{{ title }}</h3><p>{{ message }}</p>{% if caller is defined %}{{ caller() }}{% endif %}</div>
 </div>
+{%- endmacro %}
+
+{# Secondary explanations live here, one click away, instead of on the page. #}
+{% macro about_data(label='About this data') -%}
+<details class="about-data">
+  <summary><span class="about-icon" aria-hidden="true">i</span>{{ label }}</summary>
+  <div class="about-data-body">{{ caller() }}</div>
+</details>
 {%- endmacro %}

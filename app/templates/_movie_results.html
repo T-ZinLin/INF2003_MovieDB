@@ -11,7 +11,7 @@
         <dl class="result-metadata">
           <div>
             <dt>Release date</dt>
-            <dd>{% if movie.release_date is defined and movie.release_date is not none %}<time datetime="{{ movie.release_date.isoformat() }}">{{ movie.release_date.isoformat() }}</time>{% else %}{{ movie.release_date|profile_value }}{% endif %}</dd>
+            <dd>{{ movie.release_date|display_date }}</dd>
           </div>
           <div>
             <dt>Rating / 10</dt>
@@ -19,7 +19,7 @@
           </div>
           <div>
             <dt>Votes</dt>
-            <dd>{{ movie.vote_count|profile_value }}</dd>
+            <dd>{{ movie.vote_count|count }}</dd>
           </div>
         </dl>
       </article>

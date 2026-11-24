@@ -1,9 +1,9 @@
 {% extends "base.html" %}
-{% from "_discovery_ui.html" import page_heading, empty_state %}
+{% from "_discovery_ui.html" import page_heading, empty_state, about_data %}
 {% block title %}Movie rankings{% endblock %}
 {% block main_class %}discovery-page{% endblock %}
 {% block content %}
-{{ page_heading('Compare the catalogue · MySQL', 'Movie', 'rankings.', 'Compare the highest-rated movies and those with the highest reported revenue.') }}
+{{ page_heading('Catalogue · MySQL', 'Movie', 'rankings.') }}
 <nav class="ranking-switcher" aria-label="Ranking selection">
   {% for key, label in labels.items() %}
     <a href="{{ url_for('main.rankings', ranking=key) }}" {% if ranking == key %}aria-current="page"{% endif %}>{{ label }}</a>
@@ -15,8 +15,8 @@
 {% set rated = ranking == 'top-rated' %}
 <section aria-labelledby="ranking-heading" class="ranking-results">
   <div class="results-heading"><h2 id="ranking-heading">{{ labels[ranking] }}</h2>{% if matches %}<span class="results-context">{{ matches|length }} movies shown</span>{% endif %}</div>
-  <p class="ranking-description">{% if rated %}The {{ result_limit }} highest ratings among movies with at least 100 votes.
-  {% else %}The {{ result_limit }} highest reported revenues. The source does not specify a currency.{% endif %}</p>
+  <p class="ranking-description">{% if rated %}Minimum 100 votes.{% else %}Reported revenue.{% endif %}</p>
+  {% if not rated %}{% call about_data() %}<p>The source does not specify a currency, so amounts are shown as reported.</p>{% endcall %}{% endif %}
   {% if matches %}
   <table class="ranking-list catalogue-ranking w-100 {{ 'ranking-rated' if rated else 'ranking-revenue' }}">
     <caption class="visually-hidden">{{ labels[ranking] }} movies</caption>
@@ -30,11 +30,11 @@
         <td>{{ loop.index }}</td>
         <th scope="row" class="movie-title">
           <a href="{{ url_for('main.movie_profile', movie_id=movie.movie_id, ranking=ranking) }}">{{ movie.title }}</a>
-          <span class="rank-release">{% if movie.release_date is defined and movie.release_date is not none %}<time datetime="{{ movie.release_date.isoformat() }}">{{ movie.release_date.isoformat() }}</time>{% else %}Release date unavailable{% endif %}</span>
+          <span class="rank-release">{% if movie.release_date is defined and movie.release_date is not none %}{{ movie.release_date|display_date }}{% else %}Release date unavailable{% endif %}</span>
           <span class="rank-identity">TMDB ID <span class="movie-id">{{ movie.movie_id }}</span></span>
         </th>
-        {% if rated %}<td>{{ movie.vote_average|profile_value }}</td><td>{{ movie.vote_count|profile_value }}</td>
-        {% else %}<td>{{ movie.revenue|profile_value }}</td>{% endif %}
+        {% if rated %}<td>{{ movie.vote_average|profile_value }}</td><td>{{ movie.vote_count|count }}</td>
+        {% else %}<td>{{ movie.revenue|money }}</td>{% endif %}
       </tr>
     {% endfor %}</tbody>
   </table>
