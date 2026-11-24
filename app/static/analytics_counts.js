@@ -8,6 +8,7 @@
     const ink = theme.getPropertyValue('--ink').trim();
     const muted = theme.getPropertyValue('--muted').trim();
     const surface = theme.getPropertyValue('--surface').trim();
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const series = JSON.parse(document.getElementById('release-series').textContent);
     const categoryLabels = series.labels || series.companies;
     const horizontal = Boolean(categoryLabels);
@@ -29,7 +30,9 @@
       type: 'bar',
       data: { labels: categoryLabels || series.years, datasets },
       options: {
-        responsive: true, maintainAspectRatio: false, animation: false,
+        responsive: true, maintainAspectRatio: false,
+        // Bars grow from the baseline once; no motion when the user prefers less.
+        animation: reduceMotion ? false : { duration: 600, easing: 'easeOutQuart' },
         color: ink,
         font: { family: theme.getPropertyValue('--sans').trim(), size: 12 },
         layout: { padding: { top: 12, right: 12 } },

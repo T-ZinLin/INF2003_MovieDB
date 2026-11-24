@@ -8,8 +8,6 @@ from bson import Decimal128
 from jinja2 import Undefined
 from markupsafe import Markup
 
-from .demo_movies import ID_BASE
-
 
 def profile_value(value):
     if isinstance(value, Undefined):
@@ -207,16 +205,6 @@ DISPLAY_FILTERS = {
     "display_date": display_date, "runtime": runtime, "language_name": language_name,
     "rating": rating, "rating_percent": rating_percent, "tmdb_image": tmdb_image, "release_year": release_year,
 }
-
-
-def demo_number(movie_id):
-    """Demo IDs start at ID_BASE; show the offset as the short "Demo #" number."""
-    if isinstance(movie_id, int) and not isinstance(movie_id, bool) and movie_id >= ID_BASE:
-        return movie_id - ID_BASE
-    return movie_id
-
-
-DISPLAY_FILTERS["demo_number"] = demo_number
 
 
 def display(value, kind=None):

@@ -16,7 +16,7 @@
 <td>{{ row.release_date|display_date if not row.is_deleted else 'Not applicable' }}</td>
 <td><span class="demo-revision">{{ row.revision }}</span><small>Acknowledged: {{ row.synced_revision }}</small></td>
 <td>{{ status(row) }}</td>
-<td><div class="demo-row-actions"><a href="{{ url_for('demo.detail', movie_id=row.movie_id) }}" aria-label="View Demo #{{ row.movie_id|demo_number }}">View</a>{% if not row.is_deleted %}<a href="{{ url_for('demo.edit', movie_id=row.movie_id) }}" aria-label="Edit {{ row.title }}">Edit</a><a class="demo-delete-link" href="{{ url_for('demo.delete', movie_id=row.movie_id) }}" aria-label="Delete {{ row.title }}">Delete</a>{% endif %}</div></td>
+<td><div class="demo-row-actions"><a href="{{ url_for('demo.detail', movie_id=row.movie_id) }}" aria-label="View {{ row.title if not row.is_deleted else 'deleted movie' }}">View</a>{% if not row.is_deleted %}<a href="{{ url_for('demo.edit', movie_id=row.movie_id) }}" aria-label="Edit {{ row.title }}">Edit</a><a class="demo-delete-link" href="{{ url_for('demo.delete', movie_id=row.movie_id) }}" aria-label="Delete {{ row.title }}">Delete</a>{% endif %}</div></td>
 </tr>{% endfor %}</tbody></table></div>
 {% else %}<div class="demo-state"><span class="eyebrow">Movie register</span><h3>No demo movies on this page.</h3><p>Create one to begin.</p><div class="demo-actions"><a class="btn btn-dark" href="{{ url_for('demo.create') }}">Create movie</a>{% if request.args.get('after') %}<a href="{{ url_for('demo.index') }}">First page</a>{% endif %}</div></div>{% endif %}
 <div class="demo-register-footer">{% if more %}<a href="{{ url_for('demo.index', after=rows[-1].movie_id) }}">Next 20 records →</a>{% endif %}</div>

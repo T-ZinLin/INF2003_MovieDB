@@ -79,13 +79,14 @@ class DemoUITests(unittest.TestCase):
         self.sync.state.assert_not_called()
         self.movies.delete.assert_not_called()
 
-    def test_sync_steps_retry_visibility_and_demo_number(self):
+    def test_sync_steps_retry_visibility_and_full_demo_id(self):
         self.enable()
         self.row.update(movie_id=ID_BASE + 7)
         path = f"{self.base}/{ID_BASE + 7}"
         pending = self.http.get(path).get_data(as_text=True)
-        self.assertIn("Demo #7", pending)
-        self.assertIn(str(ID_BASE + 7), pending)  # the full ID stays visible
+        # The title leads; the full demo ID sits under it, and there is no "Demo #" label.
+        self.assertIn(f'<span class="demo-full-id movie-id"><span class="visually-hidden">Demo ID </span>{ID_BASE + 7}</span>', pending)
+        self.assertNotIn("Demo #", pending)
         for text in ("Saved in MySQL", "Projected to MongoDB", "Acknowledged",
                      "Waiting for revision 2", "Last acknowledged revision 1", "Retry synchronisation"):
             self.assertIn(text, pending)

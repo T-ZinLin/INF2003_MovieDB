@@ -4,10 +4,9 @@
 <span class="demo-status {{ 'demo-status-synced' if row.revision == row.synced_revision else 'demo-status-pending' }}">{{ 'Synchronised' if row.revision == row.synced_revision else 'Pending synchronisation' }}</span>
 {%- endmacro %}
 
-{# "Demo #<movie_id - ID_BASE>" as the main label; the full stored ID stays visible, smaller. #}
+{# The title leads; the full stored demo ID sits under it in small muted monospace. #}
 {% macro demo_id(movie_id) -%}
-<span class="demo-number">Demo #{{ movie_id|demo_number }}</span>
-<span class="demo-full-id">ID <span class="movie-id">{{ movie_id }}</span></span>
+<span class="demo-full-id movie-id"><span class="visually-hidden">Demo ID </span>{{ movie_id }}</span>
 {%- endmacro %}
 
 {# Saved in MySQL -> Projected to MongoDB -> Acknowledged, from revision vs

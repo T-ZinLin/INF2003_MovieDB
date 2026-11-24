@@ -11,7 +11,7 @@
     <div class="service-panel h-100">
       <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
         <h2 class="h3 mb-0" id="service-{{ loop.index }}">{{ check.name }}</h2>
-        <span class="badge {{ 'text-bg-success' if check.status == 'ok' else 'text-bg-warning' }}">{{ 'Connected' if check.status == 'ok' else 'Configuration required' if check.status == 'configuration_required' else 'Unavailable' }}</span>
+        <span class="status-pill {{ 'status-ok' if check.status == 'ok' else 'status-warn' }}">{{ 'Connected' if check.status == 'ok' else 'Configuration required' if check.status == 'configuration_required' else 'Unavailable' }}</span>
       </div>
       <p class="mb-0">{{ check.message }}</p>
     </div>
