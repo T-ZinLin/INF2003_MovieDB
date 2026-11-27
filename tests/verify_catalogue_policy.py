@@ -14,7 +14,6 @@ from time import perf_counter
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from app import create_app
-from app.analytics import ASSOCIATION_QUERIES, COMPANY_SQL, FINANCIAL_SQL, GENRE_YEAR_SQL
 from app.catalogue import CANDIDATE_CTE, RELEASE_CUTOFF, eligible_sql
 from app.db import get_mongodb, get_mysql
 from app.filters import GENRE_DATE_QUERY
@@ -61,11 +60,6 @@ def verify(output):
                 "filter": (GENRE_DATE_QUERY + " ORDER BY m.release_date DESC, m.movie_id DESC LIMIT %s", (action_id, 20)),
                 "top-rated": (TOP_RATED, (0, 10000, 20)),
                 "revenue": (HIGHEST_REVENUE, (20,)),
-                "genre": (GENRE_YEAR_SQL, ("Action", 2019, 2020, 20)),
-                "company": (COMPANY_SQL, (1, 5)),
-                "financial": (FINANCIAL_SQL, (2018, 2021, 20)),
-                "country": (ASSOCIATION_QUERIES["country"], (5,)),
-                "language": (ASSOCIATION_QUERIES["language"], (5,)),
             }
             for name, (query, params) in plans.items():
                 cursor.execute("EXPLAIN FORMAT=TREE " + query, params)
@@ -79,10 +73,6 @@ def verify(output):
             ("top-rated", "/rankings", None, 200),
             ("revenue", "/rankings?ranking=highest-revenue", None, 200),
             ("profile", "/movies/27205", None, 200),
-            ("directory", "/analytics/reports", None, 200),
-            ("genre", "/analytics", {"genre": "Action", "year_start": "2019", "year_end_exclusive": "2020"}, 200),
-            ("financial", "/analytics/financial", {"year_start": "2018", "year_end_exclusive": "2021"}, 200),
-            *[(family, "/analytics/" + family, {}, 200) for family in ("company", "country", "language")],
             *[(reason, f"/movies/{identity}", None, 404) for reason, identity in excluded],
         ]
         for name, path, data, status in cases:

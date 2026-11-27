@@ -80,7 +80,7 @@ class RankingPageTests(unittest.TestCase):
         for token in (b"9,007,199,254,740,993", b"Release date unavailable",
                       b"/movies/9007199254740993?ranking=highest-revenue"):
             self.assertIn(token, response.data)
-        self.assertNotIn(b"$", response.data)
+        self.assertIn(b"US$9,007,199,254,740,993", response.data)
 
     def test_invalid_ranking_and_write_rejected_before_connecting(self):
         response = self.client.get("/rankings", query_string={"ranking": "' OR 1=1 --"})

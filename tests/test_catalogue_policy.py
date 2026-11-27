@@ -1,6 +1,7 @@
 """Eligibility boundaries and aggregation populations, without live writes."""
 
 from datetime import datetime, timezone
+import re
 import sqlite3
 import unittest
 
@@ -20,7 +21,7 @@ class CataloguePolicyTests(unittest.TestCase):
         self.db.executescript("""
             CREATE TABLE Movie(movie_id INTEGER PRIMARY KEY, title TEXT, release_date TEXT,
                 vote_average NUMERIC, vote_count INTEGER, popularity NUMERIC, budget REAL,
-                revenue REAL, poster_path TEXT, adult INTEGER);
+                revenue REAL, poster_path TEXT, adult INTEGER, status TEXT DEFAULT 'Released');
             CREATE TABLE Genre(genre_id INTEGER PRIMARY KEY, name TEXT);
             CREATE TABLE Movie_Genre(movie_id INTEGER, genre_id INTEGER);
             CREATE TABLE Production_Company(company_id INTEGER PRIMARY KEY, name TEXT);
@@ -44,7 +45,7 @@ class CataloguePolicyTests(unittest.TestCase):
         ]
         for identity, released, votes in films:
             eligible = identity >= 6
-            self.db.execute("INSERT INTO Movie VALUES (?,?,?,?,?,?,?,?,?,?)",
+            self.db.execute("INSERT INTO Movie(movie_id,title,release_date,vote_average,vote_count,popularity,budget,revenue,poster_path,adult) VALUES (?,?,?,?,?,?,?,?,?,?)",
                             (identity, f"Film {identity}", released, 8 if eligible else 10,
                              votes, 2 if eligible else 999, 100, 200 if eligible else 999999,
                              None, 1 if identity == 6 else 0))
@@ -54,7 +55,7 @@ class CataloguePolicyTests(unittest.TestCase):
                                 (identity, 1 if eligible else 2))
 
     def rows(self, query, params):
-        query = query.replace(" FORCE INDEX (idx_movie_rating_votes_id)", "").replace("%s", "?")
+        query = query.replace(" USE INDEX (idx_movie_status_release)", "").replace(" USE INDEX (idx_movie_popularity)", "").replace("%s", "?")
         return self.db.execute(query, params).fetchall()
 
     def test_search_and_filter_apply_policy_before_limit(self):
@@ -67,12 +68,12 @@ class CataloguePolicyTests(unittest.TestCase):
         self.assertEqual([r['movie_id'] for r in self.rows(HIGHEST_REVENUE, (20,))], [8, 7, 6])
 
     def test_genre_and_finances_aggregate_only_eligible_movies(self):
-        genre = self.rows(GENRE_YEAR_SQL, ('Action', 2020, 2027, 20))
+        genre = self.rows(GENRE_YEAR_SQL, ('Action', '2020-01-01', '2027-01-01', 20))
         self.assertEqual([(r['release_year'], r['movie_count'], r['avg_rating']) for r in genre],
-                         [(2020, 2, 8), (2026, 1, 8)])
-        finance = self.rows(FINANCIAL_SQL, (2020, 2031, 20))
+                         [(2020, 4, 8), (2026, 1, 8)])
+        finance = self.rows(FINANCIAL_SQL, ('2020-01-01','2031-01-01',20))
         self.assertEqual([(r['release_year'], r['movie_count'], r['total_reported_revenue']) for r in finance],
-                         [(2020, 2, 400), (2026, 1, 200)])
+                         [(2020, 4, 2000398), (2026, 1, 200)])
 
     def test_top_labels_rank_after_filtering(self):
         company = self.rows(COMPANY_SQL, (1, 1))[0]

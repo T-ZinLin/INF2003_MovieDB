@@ -10,6 +10,7 @@ from .profiles import InvalidMovieId, get_movie_profile
 from .filters import filter_movies, list_genres, validate_filters
 from .rankings import RANKING_LABELS, ranked_movies
 from .analytics import YEAR_LIMIT, association_rows, company_rows, financial_rows, genre_year_rows
+from .presentation import financial_summary
 
 main = Blueprint("main", __name__)
 
@@ -148,8 +149,8 @@ def analytics(family):
         chart = {"companies": [r["company_name"] for r in rows], "counts": [r["movie_count"] for r in rows]}
     elif family == "financial":
         chart = {"years": [r["release_year"] for r in rows],
-                 "budgetKnown": [r["budget_known_movie_count"] for r in rows],
-                 "revenueKnown": [r["revenue_known_movie_count"] for r in rows]}
+                 "budgetTotals": [str(r["total_reported_budget"]) if r["total_reported_budget"] is not None else None for r in rows],
+                 "revenueTotals": [str(r["total_reported_revenue"]) if r["total_reported_revenue"] is not None else None for r in rows]}
     else:
         template = "analytics.html"
         chart = {"years": [r["release_year"] for r in rows], "counts": [r["movie_count"] for r in rows]}
@@ -158,6 +159,7 @@ def analytics(family):
         family=family, genres=genres, genre=genre, start=start if len(start) <= 4 else "",
         end=end if len(end) <= 5 else "", year_limit=YEAR_LIMIT, submitted=submitted,
         rows=rows, chart=chart, error=error, status_code=status,
+        financial_summary=financial_summary(rows) if family == "financial" else None,
     ), status)
     response.headers["Cache-Control"] = "no-store"
     return response

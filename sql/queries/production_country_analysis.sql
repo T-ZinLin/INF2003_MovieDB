@@ -1,32 +1,28 @@
--- Current application query: production_country_analysis.
--- Eligible catalogue: >= 1,000 votes, known release date <= 2026-11-24.
--- Top Rated additionally requires >= 10,000 votes in the application.
--- Filters precede aggregation and LIMIT. Original source tables/views are unchanged.
--- See docs/catalogue_policy.md; prior Stage 2 plans describe the earlier workload.
+-- Broader industry analytics: source status Released; dates 1888-01-01 through 2026-11-24.
+-- No base vote minimum or adult exclusion. Rating metrics require 1,000+ votes.
+-- See docs/analytics_policy.md. Original tables and views remain unchanged.
 USE `movie_industry_db`;
 SET @result_limit = 5;
 
 PREPARE production_country_analysis FROM '
-WITH catalogue_candidates AS (
-    SELECT DISTINCT movie_id
-    FROM Movie FORCE INDEX (idx_movie_rating_votes_id)
-    WHERE vote_count >= 1000
-)
-
-SELECT /*+ MAX_EXECUTION_TIME(10000) JOIN_ORDER(eligible, m, j, d) */
-       d.country_id, d.name AS country_name, COUNT(m.movie_id) AS movie_count,
-       COUNT(m.release_date) AS dated_movie_count,
-       COUNT(m.movie_id) - COUNT(m.release_date) AS undated_movie_count,
-       COUNT(m.popularity) AS popularity_known_movie_count,
-       AVG(m.popularity) AS avg_popularity
-FROM catalogue_candidates AS eligible
-JOIN Movie AS m ON m.movie_id = eligible.movie_id
-JOIN Movie_Country AS j ON j.movie_id = m.movie_id
-JOIN Country AS d ON d.country_id = j.country_id
-WHERE m.vote_count >= 1000 AND m.release_date <= ''2026-11-24''
-GROUP BY d.country_id, d.name
-ORDER BY movie_count DESC, d.country_id ASC
-LIMIT ?';
+SELECT /*+ MAX_EXECUTION_TIME(10000) SET_VAR(join_buffer_size=16777216) */
+       d.country_id, d.name AS country_name, ranked.movie_count,
+       ranked.movie_count AS dated_movie_count, 0 AS undated_movie_count,
+       ranked.popularity_known_movie_count, ranked.avg_popularity
+FROM (
+    SELECT /*+ BNL(p) JOIN_ORDER(m,p,j) */ j.country_id, COUNT(*) AS movie_count,
+           COUNT(p.popularity) AS popularity_known_movie_count,
+           AVG(p.popularity) AS avg_popularity
+    FROM Movie AS m USE INDEX (idx_movie_status_release)
+    JOIN Movie AS p USE INDEX (idx_movie_popularity) ON p.movie_id = m.movie_id
+    JOIN Movie_Country AS j ON j.movie_id = m.movie_id
+    WHERE m.status = ''Released'' AND m.release_date >= ''1888-01-01'' AND m.release_date <= ''2026-11-24''
+    GROUP BY j.country_id
+    ORDER BY movie_count DESC, j.country_id ASC
+    LIMIT ?
+) AS ranked
+JOIN Country AS d ON d.country_id = ranked.country_id
+ORDER BY ranked.movie_count DESC, d.country_id ASC';
 
 EXECUTE production_country_analysis USING @result_limit;
 DEALLOCATE PREPARE production_country_analysis;

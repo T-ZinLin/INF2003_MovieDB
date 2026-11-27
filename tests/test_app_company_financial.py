@@ -33,12 +33,12 @@ class QueryContracts(unittest.TestCase):
         db.executescript("""
             CREATE TABLE Production_Company(company_id, name);
             CREATE TABLE Movie_Company(company_id, movie_id);
-            CREATE TABLE Movie(movie_id, release_date, popularity, vote_count, vote_average);
+            CREATE TABLE Movie(movie_id, release_date, popularity, vote_count, vote_average,status TEXT DEFAULT 'Released');
             INSERT INTO Production_Company VALUES (3,'C'), (2,'B'), (1,'A'), (4,'Unlinked');
             INSERT INTO Movie_Company VALUES (2,1), (2,2), (3,2), (1,1);
-            INSERT INTO Movie VALUES (1,'1980-01-01',NULL,1000,NULL), (2,'1990-01-01',0,1000,8);
+            INSERT INTO Movie(movie_id,release_date,popularity,vote_count,vote_average) VALUES (1,'1980-01-01',NULL,1000,NULL), (2,'1990-01-01',0,1000,8);
         """)
-        rows = db.execute(COMPANY_SQL.replace("%s", "?").replace(" FORCE INDEX (idx_movie_rating_votes_id)", ""), (1, 5)).fetchall()
+        rows = db.execute(COMPANY_SQL.replace("%s", "?").replace(" USE INDEX (idx_movie_status_release)", "").replace(" USE INDEX (idx_movie_popularity)", ""), (1, 5)).fetchall()
         self.assertEqual([(r["company_id"], r["movie_count"]) for r in rows], [(2,2),(1,1),(3,1)])
         first = rows[0]
         self.assertEqual((first["dated_movie_count"], first["undated_movie_count"]), (2, 0))
@@ -54,14 +54,14 @@ class QueryContracts(unittest.TestCase):
         self.addCleanup(db.close)
         db.row_factory = sqlite3.Row
         db.create_function("YEAR", 1, lambda d: int(d[:4]) if d else None)
-        db.execute("CREATE TABLE Movie(movie_id INTEGER PRIMARY KEY,release_date TEXT,budget REAL,revenue REAL,vote_count INTEGER DEFAULT 1000)")
+        db.execute("CREATE TABLE Movie(movie_id INTEGER PRIMARY KEY,release_date TEXT,budget REAL,revenue REAL,vote_count INTEGER DEFAULT 1000,status TEXT DEFAULT 'Released')")
         db.executemany("INSERT INTO Movie(release_date,budget,revenue) VALUES (?,?,?)", [
             ("2018-01-01",100,50), ("2018-01-02",20,40), ("2018-01-01",None,7),
             ("2018-02-01",0,None), ("2019-02-01",None,None), (None,500,50), ("2020-01-01",30,60)])
         source = (ROOT / "sql/views/analytics_views.sql").read_text()
         view = source.split('VIEW `v_financial_year_analytics` AS', 1)[1].split(';',1)[0]
         db.execute("CREATE VIEW v_financial_year_analytics AS " + view)
-        a,b = db.execute(FINANCIAL_SQL.replace("%s","?").replace(" FORCE INDEX (idx_movie_rating_votes_id)", ""),(2018,2020,20)).fetchall()
+        a,b = db.execute(FINANCIAL_SQL.replace("%s","?").replace(" USE INDEX (idx_movie_status_release)", "").replace(" USE INDEX (idx_movie_popularity)", ""),('2018-01-01','2020-01-01',20)).fetchall()
         self.assertEqual((a["release_year"], b["release_year"]), (2018,2019))
         self.assertEqual((a["movie_count"], a["budget_known_movie_count"], a["revenue_known_movie_count"]), (4,3,3))
         self.assertEqual((a["positive_pair_movie_count"], a["total_reported_revenue"], a["paired_total_reported_revenue"]), (2,97,90))
@@ -116,7 +116,7 @@ class DashboardTests(unittest.TestCase):
         for token in ("Not available","2010-02-01","table-responsive","table below"):
             self.assertIn(token,html)
 
-    def test_financial_exact_values_stay_out_of_chart_and_nulls_stay_unknown(self):
+    def test_financial_chart_payload_preserves_exact_strings_and_nulls_stay_unknown(self):
         row = dict(release_year=2019,movie_count=4,budget_known_movie_count=2,budget_missing_movie_count=2,
             revenue_known_movie_count=3,revenue_missing_movie_count=1,avg_reported_budget=None,
             total_reported_budget=Decimal("900719925474099312345.01"),avg_reported_revenue=None,
@@ -125,12 +125,22 @@ class DashboardTests(unittest.TestCase):
             avg_reported_roi_ratio=Decimal("-0.50000000000000000"))
         self.cursor.fetchall.return_value=[row]
         response=self.client.post("/analytics/financial",data={"year_start":"2018","year_end_exclusive":"2021"})
-        self.cursor.execute.assert_called_once_with(FINANCIAL_SQL,(2018,2021,20))
+        self.cursor.execute.assert_called_once_with(FINANCIAL_SQL,(date(2018,1,1),date(2021,1,1),20))
         self.connect.return_value.cursor.assert_called_with(dictionary=True,read_timeout=11)
         html=response.get_data(as_text=True)
-        self.assertEqual(self.chart(html),{"years":[2019],"budgetKnown":[2],"revenueKnown":[3]})
+        self.assertEqual(self.chart(html),{"years":[2019],"budgetTotals":["900719925474099312345.01"],"revenueTotals":["9007199254740993"]})
         for token in ("900719925474099312345.01","9,007,199,254,740,993","-0.50000000000000000","Not available"):
             self.assertIn(token,html)
+        self.assertLess(html.index('Total reported revenue'), html.index('Annual reported amounts'))
+        self.assertLess(html.index('Matched-film amounts'), html.index('Reporting coverage by release year'))
+        for token in ('not complete industry totals', 'not net profit', 'movies, not monetary amounts',
+                      'Revenue may have been earned over several years'):
+            self.assertIn(token, html)
+        row.update(total_reported_budget=None, total_reported_revenue=0,
+                   budget_known_movie_count=0, revenue_known_movie_count=1)
+        response=self.client.post('/analytics/financial',data={'year_start':'2018','year_end_exclusive':'2021'})
+        self.assertEqual(self.chart(response.get_data(as_text=True)),
+                         {'years':[2019], 'budgetTotals':[None], 'revenueTotals':['0']})
 
     def test_invalid_windows_rejected_before_connecting_and_last_year_included(self):
         for start,end in (("2019","2019"),("2010","2031"),("0999","1000"),("2018'","2021")):
@@ -140,7 +150,7 @@ class DashboardTests(unittest.TestCase):
         self.cursor.fetchall.return_value=[]
         res=self.client.post("/analytics/financial",data={"year_start":"9999","year_end_exclusive":"10000"})
         self.assertIn(b"No dated releases",res.data)
-        self.cursor.execute.assert_called_once_with(FINANCIAL_SQL,(9999,10000,20))
+        self.cursor.execute.assert_called_once_with(FINANCIAL_SQL,(date(9999,1,1),date(2026,11,25),20))
 
     def test_empty_and_failed_queries_have_no_chart(self):
         for path, data in (("company",{}),("financial",{"year_start":"2018","year_end_exclusive":"2021"})):

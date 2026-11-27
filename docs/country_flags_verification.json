@@ -1,0 +1,32 @@
+{
+  "browser": "Windows Edge",
+  "checks": [
+    {
+      "width": 1440,
+      "countryValuesAndSortingUnchanged": true,
+      "fiveLocalFlags": true,
+      "accessible": true
+    },
+    {
+      "width": 768,
+      "countryValuesAndSortingUnchanged": true,
+      "fiveLocalFlags": true,
+      "accessible": true
+    },
+    {
+      "width": 390,
+      "countryValuesAndSortingUnchanged": true,
+      "fiveLocalFlags": true,
+      "accessible": true
+    },
+    {
+      "width": 320,
+      "countryValuesAndSortingUnchanged": true,
+      "fiveLocalFlags": true,
+      "accessible": true
+    }
+  ],
+  "unsupportedAndMissingAssetFallback": true,
+  "originalAnimationsPreserved": true,
+  "errors": []
+}

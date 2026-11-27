@@ -72,29 +72,31 @@ To stop the foreground Flask server, press **Ctrl+C** in its terminal. To switch
 
 ## 4. Discover movies and read profiles
 
-Catalogue search, profiles and all five analytics reports require **1,000+ rating votes** and a known release date **on or before 24 November 2026**. Top Rated uses **10,000+ votes**. The fixed cutoff supports reproducible results; there is no adult-content exclusion. The original data and separate demo records are retained. Current counts: **3,940 catalogue movies**, **271 meeting the Top Rated threshold**. [Policy and validation](catalogue_policy.md).
+Catalogue search and profiles require **1,000+ rating votes** and a known release date **on or before 24 November 2026**. Top Rated uses **10,000+ votes**. The fixed cutoff supports reproducible results; there is no adult-content exclusion. The original data and separate demo records are retained. Current counts: **3,940 catalogue movies**, **271 meeting the Top Rated threshold**. [Policy and validation](catalogue_policy.md).
 
 
 | Task | Steps and expected result |
 | --- | --- |
 | Search by title | Choose **Search movies**, enter `Inception` in **Movie title prefix** and select **Search**. While the query runs the button reads **Running…**. Search matches a literal title prefix. The filtered snapshot returns one match. Each row shows a poster thumbnail, the title, its TMDB ID, the release date (for example 15 Jul 2010), the rating out of 10 to one decimal place and the vote count. Use the date and TMDB ID to distinguish identically titled films. Up to 20 results are shown. |
 | Filter by genre and date | Choose **Genre & dates**, select a **Genre** and optionally fill **Released on or after** and **Released before**. To include all of 2019, enter `2019-01-01` as the start and `2020-01-01` as the exclusive end. Select **Find movies**. The newest matching releases appear first. |
-| Compare rankings | Choose **Rankings**, then **Top Rated** or **Highest Revenue**. Each list is a poster grid of up to 20 numbered cards; the top three appear as larger cards. Each card shows the rank, title, year and either the rating out of 10 with its vote count or the reported revenue. The rating list requires at least 10,000 votes. The revenue list includes positive reported revenue. The source does not establish a common currency; see **About this data** on the revenue list. |
-| Read a profile | Select a title in any results list. Try Inception, TMDB 27205. The header shows the poster over the film’s backdrop, the title, tagline, year, runtime, genre chips, the rating out of 10 with a meter and the vote count. Below it, read **Overview** and **Details** (release date, runtime, status, original language and popularity), then **Production** (companies, countries and spoken languages) and **Budget & revenue**. Expand **Source metadata & provenance** for original text and parsing details. Use the profile’s **← Back to** link to restore the original search, filter or ranking. |
+| Compare rankings | Choose **Rankings**, then **Top Rated** or **Highest Revenue**. Each list is a poster grid of up to 20 numbered cards; the top three appear as larger cards. Each card shows the rank, title, year and either the rating out of 10 with its vote count or the reported revenue. The rating list requires at least 10,000 votes. The revenue list includes positive reported revenue. Amounts use full USD display values; see **About this data** for currency-provenance limitations. |
+| Read a profile | Select a title in any results list. Try Inception, TMDB 27205. The header shows the poster over the film’s backdrop, the title, tagline, year, runtime, genre chips, the rating out of 10 with a meter and the vote count. Below it, read **Overview** and **Details** (release date, runtime, status, original language and **TMDB Popularity ⓘ**), then **Production** (companies, countries and spoken languages) and **Budget & revenue**. Expand **Source metadata & provenance** for original text and parsing details. Use the profile’s **← Back to** link to restore the original search, filter or ranking. |
 
 **Not available** indicates a stored null. **Not provided** indicates an absent field. A displayed zero is a known zero. A movie without genres shows a single **No genre recorded** chip. A company list can also be empty when the source credit could not be parsed confidently. Ratings, averages and amounts are rounded for reading; hover, focus or tap a rounded figure to see the exact stored value (for Inception, the rating shows 8.4 and the stored value is 8.364). Dates appear as, for example, 15 Jul 2010.
 
 ## 5. Run the five analytics reports
 
-Choose **Analytics**, select a report, set its controls and select its run button. Opening a report first displays its controls. Submission runs the analytical query; the button reads **Running…** until the result loads. Year ranges use **From year (included)** and **Before year (excluded)** and span at most 20 years. The chart appears first; **View the figures ↓** jumps to **Detailed figures**, whose tables give the denominators. Table values are rounded for reading (amounts to whole units, averages to two decimal places, ROI as a percentage); hover, focus or tap a rounded figure for its exact stored value. Press Escape or tap outside to dismiss the value. Open **About this data** under a result for its inclusion rules. [Report directory](http://127.0.0.1:5000/analytics/reports)
+These reports use **source-reported Released films**, with known release dates from **1 January 1888 through 24 November 2026**. Release and association counts have **no vote minimum**. The date boundary defines analytical scope, not invalid source data. Audience-rating averages require a known rating and **1,000+ votes**; popularity and financial metrics retain their separate known-value denominators. There is no adult exclusion. Low-vote films can contribute to counts even though their profiles remain outside curated discovery. [Policy, verified values and performance](analytics_policy.md).
+
+Choose **Analytics**, select a report, set its controls and select its run button. Opening a report first displays its controls. Submission runs the analytical query; the button reads **Running…** until the result loads. Year ranges use **From year (included)** and **Before year (excluded)** and span at most 20 years. Financial Analytics shows selected-period monetary totals before its annual chart; other reports start with their chart; **View the figures ↓** jumps to **Detailed figures**, whose tables give the denominators. Table values are rounded for reading (amounts to whole units, averages to two decimal places, ROI as a percentage); hover, focus or tap a rounded figure for its exact stored value. Press Escape or tap outside to dismiss the value. Open **About this data** under a result for its inclusion rules. [Report directory](http://127.0.0.1:5000/analytics/reports)
 
 | Report | What to do and how to read it |
 | --- | --- |
-| Genre Trends | Choose **Action**, enter **2019** in **From year (included)** and **2020** in **Before year (excluded)**, then select **Run analysis**. The eligible release count is 42 for this snapshot. The rating average uses known ratings for films with at least 1,000 votes. |
-| Production Company Analytics | Select **Compare top five companies** to see the five labels with the most accepted movie associations. Dates describe associated movie releases. Warner Bros. Pictures leads with 360 eligible links in this snapshot. |
-| Financial Analytics | Enter 2018 and 2021 for three release years and select **Run financial analysis**. Compare budget and revenue coverage first. The paired measures under **Movies with positive budget and revenue** use films with both positive amounts; **Average ROI** is shown as a percentage. A blank or unknown figure should not be counted as zero. |
-| Production Country Analytics | Select **Compare top five countries** to rank the five countries with the most linked movies. A film can appear under more than one country. |
-| Spoken Language Analytics | Select **Compare top five languages** to rank the five spoken-language labels by linked movies. These labels describe spoken languages, independently of a film’s original language. |
+| Genre Trends | Choose **Action**, enter **2019** in **From year (included)** and **2020** in **Before year (excluded)**, then select **Run analysis**. The line chart shows release counts over time, with markers for each returned year. A single-year selection shows one marker. The broader release count is 1,496 for this snapshot, with 42 films contributing to the rating average. The rating average uses known ratings for films with at least 1,000 votes. |
+| Production Company Analytics | Select **Compare top five companies** to see the five labels with the most accepted movie associations. Dates describe associated movie releases. BBC leads with 3,506 qualifying associations in this snapshot. |
+| Financial Analytics | Enter 2018 and 2021 for three release years and select **Run financial analysis**. Start with the selected-period reported revenue and production-budget totals, then compare annual revenue/budget lines and tables. Their reporting populations differ; contributor counts appear on each summary. **Matched films: positive budget and revenue** shows median ROI first, mean ROI alongside it and their shared contributing-film count, followed by matched amounts and differences. Median is the middle sorted ROI (the average of the two middle values for an even count); the mean is highly sensitive to outliers. Neither is net profit or investor return. Hover, focus or tap either percentage for its exact value and ratio. The coverage table below counts films, not money. Revenue is grouped by release year, not the calendar year it was earned. Missing amounts remain unknown. |
+| Production Country Analytics | Select **Compare top five countries** to rank the five countries with the most linked movies. Local graphical flags accompany verified country names in the horizontal bar chart and table; unsupported countries retain their name without a flag. A film can appear under more than one country. |
+| Spoken Language Analytics | Select **Compare top five languages** to rank the five spoken-language labels by linked movies. The horizontal lollipop chart uses stems from zero and endpoint markers for movie association counts. These labels describe spoken languages, independently of a film’s original language. |
 
 If a chart is missing, use **View the figures ↓** or scroll to **Detailed figures**. If the report reaches its time limit, follow the message and try later. For a year-based report, a narrower window may help. A failed request supplies no partial result.
 
@@ -133,3 +135,25 @@ if ($flaskListener) {
 ```
 
 The [integration recovery runbook](live_integration_recovery.md) gives the verified start commands and log locations. The [final verification report](stage4e2_final_verification.md) records the expected application behaviour on the completed deployment.
+
+### Financial units and popularity help
+
+Financial amounts on imported profiles, revenue rankings and Financial Analytics
+use full values such as **US$1,250,000,000**, never K/M/B abbreviations. Charts
+use a USD axis title and full comma-separated ticks/tooltips. Monetary averages
+round to whole units for reading; hover, focus or tap a rounded amount for its
+exact decimal value. Unknown values are not converted to zero. Very large totals
+that cannot be represented exactly by the chart use the exact HTML tables instead.
+
+USD is a display interpretation of the TMDB convention, not a new conversion or
+row-level currency audit. The imported file has no currency code or conversion
+history. Values are not inflation-adjusted, and source outliers remain. See
+[financial display and currency provenance](financial_display.md).
+
+On a movie profile, hover over, focus or tap **ⓘ** beside **TMDB Popularity**.
+The explanation describes activity such as views, votes, favourites and watchlists;
+the score indicates interest, not a percentage or a rating out of 100. MovieDB
+uses the imported value, not a live score. Escape, a second tap or tapping outside
+dismisses the tooltip.
+
+Chart notes: missing amounts and years absent from the returned results appear as gaps, not zeros. Financial lines use solid pink/circular markers for revenue and dashed tan/diamond markers for budgets. Full USD amounts remain in tooltips and axis labels. If all amounts are unknown or too large for exact canvas plotting, use the displayed tables. [Chart verification and limitations](analytics_charts.md).

@@ -1,4 +1,8 @@
 /* MovieDB — shared Cinematic Editorial design tokens. */
+/* Start loading in the document head; briefly block fallback glyphs to avoid a visible swap. */
+@font-face { font-family: 'DM Serif Display'; font-style: normal; font-weight: 400; font-display: block; src: url('fonts/dm-serif-display-regular.ttf') format('truetype'); }
+@font-face { font-family: 'DM Serif Display'; font-style: italic; font-weight: 400; font-display: block; src: url('fonts/dm-serif-display-italic.ttf') format('truetype'); }
+@font-face { font-family: 'Source Serif 4'; font-style: normal; font-weight: 400; font-display: block; src: url('fonts/source-serif-4-regular.ttf') format('truetype'); }
 :root, [data-bs-theme="dark"] {
   color-scheme: dark;
   --canvas: #101112;
@@ -11,7 +15,8 @@
   --muted: #a9a3a0;
   --line: #494343;
   --control-border: #817675;
-  --serif: Georgia, 'Times New Roman', serif;
+  --serif: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --money: 'Source Serif 4', Georgia, 'Times New Roman', serif;
   --sans: 'Segoe UI', 'Trebuchet MS', sans-serif;
   /* Spacing scale: every margin, gap and padding below uses these steps. */
   --space-1: .25rem; --space-2: .5rem; --space-3: .75rem; --space-4: 1rem;
@@ -35,7 +40,7 @@ body { background: var(--canvas); color: var(--ink); font-family: var(--sans); m
 .container { width: calc(100% - 3rem); max-width: 1280px; padding-inline: 0; }
 a { color: var(--ink); text-underline-offset: .25em; text-decoration-color: var(--control-border); }
 a:hover { color: var(--accent-text); }
-h1, h2, h3, .h3, .h4 { font-family: var(--serif); font-weight: 400; }
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 { font-family: var(--serif); font-weight: 400; }
 h1 { font-size: clamp(2.8rem, 5.8vw, 5.2rem); line-height: 1.06; letter-spacing: -.045em; }
 h1 em { font-weight: 400; color: var(--accent-text); }
 .eyebrow { font-size: .7rem; font-weight: 600; letter-spacing: .19em; text-transform: uppercase; color: var(--accent-text); }
@@ -53,7 +58,7 @@ h1 em { font-weight: 400; color: var(--accent-text); }
 /* One navigation, enhanced with a disclosure on smaller screens. */
 .site-header { border-bottom: 1px solid var(--line); background: #141415; }
 .main-nav { display: flex; align-items: center; justify-content: space-between; gap: 2rem; min-height: 94px; }
-.brand { display: flex; align-items: center; gap: .7rem; flex-shrink: 0; font: 700 1.8rem/1 var(--serif); letter-spacing: -.04em; text-decoration: none; }
+.brand { display: flex; align-items: center; gap: .7rem; flex-shrink: 0; font: 400 1.8rem/1 var(--serif); letter-spacing: -.04em; text-decoration: none; }
 .brand-mark { width: 32px; height: 32px; color: var(--accent-text); }
 .brand-descriptor { display: block; margin-top: .5rem; color: var(--muted); font: 500 .57rem/1.3 var(--sans); text-transform: uppercase; letter-spacing: .17em; }
 .primary-links { display: flex; align-items: stretch; gap: 1.8rem; align-self: stretch; }
@@ -86,6 +91,20 @@ h1 em { font-weight: 400; color: var(--accent-text); }
 /* Exact values are available by hover, focus or tap without changing layout. */
 .exact-value { appearance: none; border: 0; padding: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: inherit; cursor: help; text-decoration: underline dotted; text-underline-offset: .2em; }
 .exact-value:focus-visible { outline: var(--focus-ring); outline-offset: 3px; border-radius: 2px; }
+.info-tip { border: 0; background: transparent; color: var(--accent-text); font: inherit; padding: .25rem; cursor: help; }
+.info-tip:focus-visible { outline: var(--focus-ring); outline-offset: 2px; border-radius: 2px; }
+.popularity-fact { grid-column: 1 / -1; }
+.financial-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-block: 2rem 1rem; }
+.financial-summary-card { min-width: 0; padding: var(--card-pad); background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent-text); border-radius: var(--radius); }
+.financial-summary dt { color: var(--muted); font-size: .85rem; font-weight: 500; margin-bottom: .75rem; }
+.financial-summary dd { font: 1.7rem/1.4 var(--money); font-variant-numeric: lining-nums tabular-nums; overflow-wrap: anywhere; margin: 0; }
+.financial-summary .financial-summary-context { font: .8rem/1.6 var(--sans); color: var(--muted); margin-top: 1rem; }
+.financial-coverage { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.film-financial-facts dd { overflow-wrap: anywhere; }
+@media (max-width: 767px) {
+  .financial-summary { grid-template-columns: 1fr; gap: 1rem; }
+  .financial-summary dd { font-size: 1.45rem; }
+}
 .exact-value-tooltip { position: fixed; z-index: 1000; max-width: min(26rem, calc(100vw - 16px)); padding: .5rem .7rem; border: 1px solid var(--control-border); border-radius: var(--radius-sm); background: var(--surface-raised); color: var(--ink); font: .9rem/1.4 var(--sans); overflow-wrap: anywhere; box-shadow: 0 4px 16px #0006; }
 .movie-result dt, .profile-fact dt { font-size: .8rem; font-weight: 600; color: var(--muted); margin-bottom: .4rem; }
 .movie-result dd, .profile-fact dd { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
@@ -229,7 +248,7 @@ h1 em { font-weight: 400; color: var(--accent-text); }
 .film-section-intro h2 { font-size: 1.8rem; }
 .film-section-intro > p:not(.eyebrow) { color: var(--muted); font-size: .85rem; max-width: 24rem; margin: 1rem 0 0; }
 .film-financial-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; margin: 0; align-items: center; }
-.film-financial-facts dd { font: 1.65rem/1.5 var(--serif); margin: 0; }
+.film-financial-facts dd { font: 1.65rem/1.5 var(--money); font-variant-numeric: lining-nums tabular-nums; margin: 0; }
 .film-financial-facts dt { margin-bottom: .75rem; }
 .film-relationship { padding-block: 1.25rem; border-bottom: 1px solid var(--line); }
 .film-relationship:first-child { padding-top: 0; }
@@ -312,6 +331,8 @@ h1 em { font-weight: 400; color: var(--accent-text); }
 .report-chart-block { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: var(--card-pad); }
 .report-chart-toolbar { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: .5rem 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); font-size: .75rem; }
 .report-chart-toolbar a span { color: var(--accent-text); margin-left: .5rem; }
+.report-chart-description { color: var(--muted); font-size: .8rem; line-height: 1.6; margin: 1rem 0 0; max-width: 65rem; }
+.country-flag { display: inline-block; width: 24px; height: 18px; object-fit: contain; vertical-align: -.2em; margin-right: .6rem; border: 1px solid var(--control-border); border-radius: 2px; }
 .analytics-page .trend-chart { height: clamp(19rem, 30vw, 25rem); margin-top: .5rem; }
 .analytics-page .report-chart-horizontal { height: 22rem; }
 .analytics-page #chart-fallback { margin: 1rem 0 0; }
@@ -333,6 +354,10 @@ h1 em { font-weight: 400; color: var(--accent-text); }
 .analytics-page .report-table :is(th, td):first-child { text-align: left; }
 .analytics-page .report-table tbody td:first-child { color: var(--ink); }
 .analytics-page .report-table tbody tr:last-child { border-bottom: 0; }
+.analytics-page .roi-table { min-width: 480px; }
+.analytics-page .roi-table tbody th { min-width: 4rem; }
+.analytics-page .roi-table .roi-median { background: var(--surface-raised); color: var(--ink); }
+.analytics-page .roi-table tbody .roi-median { font-size: 1.05rem; font-weight: 600; }
 @media (max-width: 991px) {
   .research-heading { gap: 2rem; }
   .report-directory-link { gap: 1.25rem; }
@@ -664,4 +689,15 @@ h1 em { font-weight: 400; color: var(--accent-text); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
   .rank-card:hover, .story-step:hover, .catalogue-list > li:hover .poster { transform: none; }
+}
+
+/* Requested type pairing: display headings and lining monetary figures. */
+.money-value, .rank-money, .rank-feature .rank-money {
+  font-family: var(--money);
+  font-weight: 400;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.result-identity h3, .film-relationship h3, .rank-title, .rank-feature .rank-title {
+  font-family: var(--serif);
+  font-weight: 400;
 }

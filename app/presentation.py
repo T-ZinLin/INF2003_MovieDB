@@ -7,6 +7,7 @@ from decimal import ROUND_HALF_UP, Decimal, InvalidOperation, localcontext
 from bson import Decimal128
 from jinja2 import Undefined
 from markupsafe import Markup
+from .country_flags import country_flag
 
 
 def profile_value(value):
@@ -103,6 +104,32 @@ def money(value):
     return _number(value, 0)
 
 
+def usd(value):
+    """Full reported US-dollar amounts; retain exact decimals in the tooltip."""
+    number = None if _missing(value) else _as_decimal(value)
+    if number is None:
+        return profile_value(value)
+    result = _rounded(number, 0)
+    if result is None:
+        return profile_value(value)
+    shown = f"US${result:,.0f}"
+    return shown if number == result else _with_title(profile_value(value), shown)
+
+
+def financial_summary(rows):
+    """Combine disjoint annual totals, without another query or NULL-to-zero."""
+    summary = {}
+    with localcontext() as context:
+        context.prec = 200
+        for field in ("budget", "revenue"):
+            values = [r[f"total_reported_{field}"] for r in rows
+                      if r[f"total_reported_{field}"] is not None]
+            summary[field] = sum((Decimal(v) for v in values), Decimal(0)) if values else None
+            summary[field + "_count"] = sum(r[f"{field}_known_movie_count"] for r in rows)
+    summary["movie_count"] = sum(r["movie_count"] for r in rows)
+    return summary
+
+
 def average(value):
     """Rating and popularity averages to two decimal places."""
     return _number(value, 2)
@@ -111,6 +138,22 @@ def average(value):
 def percent(value):
     """A ratio as a whole percentage: 2.3412 -> 234%."""
     return _number(value, 0, scale=100, suffix="%")
+
+
+def roi_percent(value):
+    """Two-decimal ROI percentage with an exact, explicitly labelled ratio."""
+    number = None if _missing(value) else _as_decimal(value)
+    if number is None:
+        return profile_value(value)
+    with localcontext() as context:
+        context.prec = 200
+        percentage = number * 100
+        shown = f"{_rounded(percentage, 2):,.2f}%"
+    tip = f"Exact ROI: {percentage:f}%; ratio: {number:f}"
+    return Markup(
+        '<button type="button" class="exact-value" data-exact="{}" data-tip="{}" '
+        'aria-label="{}; {}" title="{}"><span class="num">{}</span></button>'
+    ).format(number, tip, shown, tip, tip, shown)
 
 
 def rating(value):
@@ -205,7 +248,9 @@ def language_name(value):
 
 
 DISPLAY_FILTERS = {
-    "count": count, "money": money, "average": average, "percent": percent,
+    "country_flag": country_flag,
+    "count": count, "money": money, "usd": usd, "average": average, "percent": percent,
+    "roi_percent": roi_percent,
     "display_date": display_date, "runtime": runtime, "language_name": language_name,
     "rating": rating, "rating_percent": rating_percent, "tmdb_image": tmdb_image, "release_year": release_year,
 }

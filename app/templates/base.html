@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Movie Industry Intelligence{% endblock %} · INF2003</title>
+  <link rel="preload" href="{{ url_for('static', filename='fonts/dm-serif-display-regular.ttf') }}" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="{{ url_for('static', filename='fonts/dm-serif-display-italic.ttf') }}" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="{{ url_for('static', filename='fonts/source-serif-4-regular.ttf') }}" as="font" type="font/ttf" crossorigin>
   <link href="{{ url_for('static', filename='vendor/bootstrap-5.3.8/bootstrap.min.css') }}" rel="stylesheet">
   <link href="{{ url_for('static', filename='app.css') }}" rel="stylesheet">
   <script defer src="{{ url_for('static', filename='navigation.js') }}"></script>
@@ -33,7 +36,11 @@
   </header>
   <main id="main" tabindex="-1" class="page-content {% block main_class %}{% endblock %}">{% block full_bleed %}{% endblock %}<div class="container">
     {% if request.blueprint == 'main' and request.endpoint != 'main.health' %}
-    <p class="catalogue-scope small text-muted">Catalogue &amp; analytics: {{ catalogue_min_votes|count }}+ votes · Released by {{ catalogue_cutoff|display_date }}.</p>
+    {% if request.endpoint in ('main.analytics', 'main.analytics_index') %}
+    <p class="catalogue-scope small text-muted">Industry analytics: source-reported Released films · {{ analytics_first_release|display_date }}–{{ analytics_last_release|display_date }} · No vote minimum for release counts.</p>
+    {% else %}
+    <p class="catalogue-scope small text-muted">Movie discovery: {{ catalogue_min_votes|count }}+ votes · Released by {{ catalogue_cutoff|display_date }}.</p>
+    {% endif %}
     {% endif %}
     {% block content %}{% endblock %}</div></main>
   <footer class="container site-footer mt-auto">

@@ -1,6 +1,8 @@
 """Genre/year dashboard tests use the application contract and synthetic rows."""
 
 from decimal import Decimal
+from datetime import date
+from app.analytics_policy import date_window
 import json
 from pathlib import Path
 import re
@@ -58,7 +60,7 @@ class GenreYearTests(unittest.TestCase):
             self.cursor.fetchall.side_effect = [self.genres, []]
             response = self.submit("action",start,end)
             self.assertEqual(response.status_code, 200)
-            self.cursor.execute.assert_called_with(GENRE_YEAR_SQL, ("action",int(start),int(end),20))
+            self.cursor.execute.assert_called_with(GENRE_YEAR_SQL, ("action",*date_window(int(start),int(end)),20))
             self.connect.return_value.cursor.assert_called_with(dictionary=True, read_timeout=11)
             self.assertIn(b"No dated releases", response.data)
             self.assertNotIn(b'<canvas', response.data)
@@ -73,7 +75,7 @@ class GenreYearTests(unittest.TestCase):
                                             dict(base, release_year=2012, movie_count=2,
                                                  avg_rating=Decimal("0.0000000"), rated_movie_count=1)]]
         response = self.submit(hostile)
-        self.cursor.execute.assert_called_with(GENRE_YEAR_SQL,(hostile,2010,2021,20))
+        self.cursor.execute.assert_called_with(GENRE_YEAR_SQL,(hostile,date(2010,1,1),date(2021,1,1),20))
         html = response.get_data(as_text=True)
         payload = re.search(r'<script type="application/json" id="release-series">(.*?)</script>', html)
         self.assertEqual(json.loads(payload.group(1)), {"years":[2010,2012],"counts":[3,2]})

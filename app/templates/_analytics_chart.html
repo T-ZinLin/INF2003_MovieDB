@@ -2,9 +2,13 @@
   <div class="report-chart-toolbar"><a href="#detailed-results">View the figures <span aria-hidden="true">↓</span></a></div>
   <p class="search-note" id="chart-fallback">The exact figures are available in the table below.</p>
   <div class="trend-chart {{ 'report-chart-horizontal' if family in ('company', 'country', 'language') else '' }}" id="chart-panel" hidden>
-    <canvas id="release-chart" role="img" aria-labelledby="trend-title" aria-describedby="yearly-table-caption"></canvas>
+    <canvas id="release-chart" data-chart-kind="{{ 'lollipop' if family == 'language' else 'line' if family in ('genre', 'financial') else 'bar' }}" data-family="{{ family }}" role="img" aria-labelledby="trend-title" aria-describedby="yearly-table-caption chart-description"></canvas>
   </div>
+  <p id="chart-description" class="report-chart-description">{% if family == 'financial' %}Lines show reported USD totals from separate reporting populations. Markers identify release years; gaps indicate unreported amounts or years absent from the results.{% elif family == 'genre' %}Markers show qualifying movie releases for each returned year, not rating contributors. Years absent from the results are left as gaps.{% elif family == 'language' %}Each marker shows a language’s movie association count; its stem starts at zero.{% else %}Bars show movie association counts.{% endif %} Hover or tap for values, or use the detailed figures below.</p>
 </div>
 <script type="application/json" id="release-series">{{ chart|tojson }}</script>
+{% if family == 'country' %}
+<script type="application/json" id="country-flag-assets">[{% for row in rows %}{% set asset = row.country_id|country_flag(row.country_name) %}{{ (url_for('static', filename=asset) if asset else none)|tojson }}{{ ',' if not loop.last }}{% endfor %}]</script>
+{% endif %}
 <script defer src="{{ url_for('static', filename='vendor/chartjs-4.5.1/chart.umd.min.js') }}"></script>
 <script defer src="{{ url_for('static', filename='analytics_counts.js') }}"></script>

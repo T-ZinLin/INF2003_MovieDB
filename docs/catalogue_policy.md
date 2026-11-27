@@ -1,4 +1,6 @@
-# Catalogue eligibility and analytics scope
+# Curated catalogue policy and historical analytics scope
+
+> **Analytics superseded:** the current five dashboards use the separate [broader industry analytics policy](analytics_policy.md). The analytics queries, figures and timings below document the earlier curated rollout. Discovery, profiles and rankings still use the curated rules.
 
 Implemented and verified on 25 November 2026. The analysis cutoff remains fixed at
 **24 November 2026** so the results do not change simply because time passes.

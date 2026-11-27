@@ -11,7 +11,7 @@ Set-Location -LiteralPath 'C:\UNI WORK\INF2003_MovieDB'
 
 Open <http://127.0.0.1:5000/>. The homepage works without database credentials
 and distinguishes the original 1,499,494 imported movies from the filtered
-catalogue snapshot (3,940 movies). Search, profiles and analytics require at
+catalogue snapshot (3,940 movies). Search and profiles require at
 least 1,000 votes and a known release date on or before 24 November 2026.
 Top Rated requires 10,000 votes. [Policy and current evidence](docs/catalogue_policy.md).
 Use **Search movies** or open <http://127.0.0.1:5000/movies> to search by a literal
@@ -34,6 +34,11 @@ both launch modes and instructions for using the application.
 rating (at least 10,000 votes) or positive reported revenue. Select a card to open its
 MongoDB profile and use the back link to return to the selected list.
 
+Industry analytics use source-reported `Released` films dated from 1 January 1888
+through 24 November 2026, without a base vote minimum or adult exclusion.
+Only audience-rating metrics require 1,000+ votes; financial and popularity
+metrics show their own contributing populations. [Analytics policy](docs/analytics_policy.md).
+
 The [analytics landing page](http://127.0.0.1:5000/analytics/reports) links to five reports.
 [Genre Trends](http://127.0.0.1:5000/analytics) shows release counts by genre and
 year. [Company Analytics](http://127.0.0.1:5000/analytics/company) compares the
@@ -43,7 +48,7 @@ revenue coverage by release year and gives the figures in tables, rounded for
 reading; hover, focus or tap a rounded figure to see its exact stored value.
 [Production Country Analytics](http://127.0.0.1:5000/analytics/country) and
 [Spoken Language Analytics](http://127.0.0.1:5000/analytics/language) rank the
-five stored labels with the most linked movies within the catalogue limits.
+five stored labels with the most linked movies within the industry analytics scope.
 Select a report and submit its form to run the analysis. Both year-based forms
 include the start year, exclude the end year and allow up to 20 years.
 
@@ -64,3 +69,10 @@ MongoDB runs as a local user process. After a reboot, follow the
 [project status](docs/project_status.md) for completed database milestones and
 [ETL documentation](README_ETL.md) for the historical data pipeline. Do not rerun
 ETL, imports or schema creation against the completed deployment.
+
+Financial Analytics now leads with full reported USD totals and annual monetary
+comparisons, with matched-film differences, median and mean ROI, and supporting coverage counts.
+Median ROI appears first alongside the mean and their shared contributor count;
+[Option C verification](docs/financial_roi_option_c.md) explains outliers and query performance.
+Profiles explain the imported TMDB popularity score via an accessible info icon.
+See [financial display and currency provenance](docs/financial_display.md).

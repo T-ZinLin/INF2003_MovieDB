@@ -1,0 +1,112 @@
+{
+  "financial": {
+    "seconds": 7.861,
+    "rows": [
+      {
+        "release_year": 2018,
+        "movie_count": 40758,
+        "budget_known_movie_count": 2249,
+        "budget_missing_movie_count": 38509,
+        "revenue_known_movie_count": 781,
+        "revenue_missing_movie_count": 39977,
+        "avg_reported_budget": "4718372.8697",
+        "total_reported_budget": "10611620584",
+        "avg_reported_revenue": "47297478.4571",
+        "total_reported_revenue": "36939330675",
+        "positive_pair_movie_count": 485,
+        "paired_total_reported_budget": "8441113105",
+        "paired_total_reported_revenue": "34490386540",
+        "avg_reported_revenue_minus_budget": "53709842.1340",
+        "total_reported_revenue_minus_budget": "26049273435",
+        "avg_reported_roi_ratio": "195.41291332257239240412"
+      },
+      {
+        "release_year": 2019,
+        "movie_count": 44802,
+        "budget_known_movie_count": 2557,
+        "budget_missing_movie_count": 42245,
+        "revenue_known_movie_count": 723,
+        "revenue_missing_movie_count": 44079,
+        "avg_reported_budget": "3996366.5616",
+        "total_reported_budget": "10218709298",
+        "avg_reported_revenue": "44594626.5021",
+        "total_reported_revenue": "32241914961",
+        "positive_pair_movie_count": 412,
+        "paired_total_reported_budget": "8326239988",
+        "paired_total_reported_revenue": "29416923846",
+        "avg_reported_revenue_minus_budget": "51190980.2379",
+        "total_reported_revenue_minus_budget": "21090683858",
+        "avg_reported_roi_ratio": "5732.90098289634247541772"
+      },
+      {
+        "release_year": 2020,
+        "movie_count": 44202,
+        "budget_known_movie_count": 2707,
+        "budget_missing_movie_count": 41495,
+        "revenue_known_movie_count": 581,
+        "revenue_missing_movie_count": 43621,
+        "avg_reported_budget": "1856383.9686",
+        "total_reported_budget": "5025231403",
+        "avg_reported_revenue": "17614809.8571",
+        "total_reported_revenue": "10234204527",
+        "positive_pair_movie_count": 339,
+        "paired_total_reported_budget": "3735462982",
+        "paired_total_reported_revenue": "8399975890",
+        "avg_reported_revenue_minus_budget": "13759625.0973",
+        "total_reported_revenue_minus_budget": "4664512908",
+        "avg_reported_roi_ratio": "298916.54630986110456947670"
+      }
+    ],
+    "chart": {
+      "years": [
+        2018,
+        2019,
+        2020
+      ],
+      "budgetTotals": [
+        "10611620584",
+        "10218709298",
+        "5025231403"
+      ],
+      "revenueTotals": [
+        "36939330675",
+        "32241914961",
+        "10234204527"
+      ]
+    },
+    "financial_summary": {
+      "budget": "25855561285",
+      "budget_count": 7513,
+      "revenue": "79415450163",
+      "revenue_count": 2085,
+      "movie_count": 129762
+    }
+  },
+  "profile": {
+    "seconds": 0.043
+  },
+  "revenue": {
+    "seconds": 0.075
+  },
+  "browser": {
+    "widths": [
+      1440,
+      390,
+      320
+    ],
+    "pages": [
+      "financial",
+      "profile",
+      "revenue",
+      "unknown",
+      "zero",
+      "large"
+    ],
+    "errors": []
+  },
+  "automated_tests": {
+    "run": 174,
+    "passed": 173,
+    "skipped": 1
+  }
+}

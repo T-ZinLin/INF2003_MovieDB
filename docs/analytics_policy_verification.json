@@ -1,0 +1,480 @@
+{
+  "policy": {
+    "status": "Released",
+    "first_date": "1888-01-01",
+    "last_date": "2026-11-24",
+    "base_vote_minimum": null,
+    "rating_vote_minimum": 1000,
+    "adult_exclusion": false
+  },
+  "reports": {
+    "genre": {
+      "seconds": 4.304,
+      "rows": [
+        {
+          "genre_id": 1,
+          "genre_name": "Action",
+          "release_year": 2019,
+          "movie_count": 1496,
+          "popularity_known_movie_count": 1496,
+          "avg_popularity": "3.61597112299465240642",
+          "rated_movie_count": 42,
+          "avg_rating": "6.7589524"
+        }
+      ],
+      "chart": {
+        "years": [
+          2019
+        ],
+        "counts": [
+          1496
+        ]
+      }
+    },
+    "financial": {
+      "seconds": 8.089,
+      "rows": [
+        {
+          "release_year": 2018,
+          "movie_count": 40758,
+          "budget_known_movie_count": 2249,
+          "budget_missing_movie_count": 38509,
+          "revenue_known_movie_count": 781,
+          "revenue_missing_movie_count": 39977,
+          "avg_reported_budget": "4718372.8697",
+          "total_reported_budget": "10611620584",
+          "avg_reported_revenue": "47297478.4571",
+          "total_reported_revenue": "36939330675",
+          "positive_pair_movie_count": 485,
+          "paired_total_reported_budget": "8441113105",
+          "paired_total_reported_revenue": "34490386540",
+          "avg_reported_revenue_minus_budget": "53709842.1340",
+          "total_reported_revenue_minus_budget": "26049273435",
+          "avg_reported_roi_ratio": "195.41291332257239240412"
+        },
+        {
+          "release_year": 2019,
+          "movie_count": 44802,
+          "budget_known_movie_count": 2557,
+          "budget_missing_movie_count": 42245,
+          "revenue_known_movie_count": 723,
+          "revenue_missing_movie_count": 44079,
+          "avg_reported_budget": "3996366.5616",
+          "total_reported_budget": "10218709298",
+          "avg_reported_revenue": "44594626.5021",
+          "total_reported_revenue": "32241914961",
+          "positive_pair_movie_count": 412,
+          "paired_total_reported_budget": "8326239988",
+          "paired_total_reported_revenue": "29416923846",
+          "avg_reported_revenue_minus_budget": "51190980.2379",
+          "total_reported_revenue_minus_budget": "21090683858",
+          "avg_reported_roi_ratio": "5732.90098289634247541772"
+        },
+        {
+          "release_year": 2020,
+          "movie_count": 44202,
+          "budget_known_movie_count": 2707,
+          "budget_missing_movie_count": 41495,
+          "revenue_known_movie_count": 581,
+          "revenue_missing_movie_count": 43621,
+          "avg_reported_budget": "1856383.9686",
+          "total_reported_budget": "5025231403",
+          "avg_reported_revenue": "17614809.8571",
+          "total_reported_revenue": "10234204527",
+          "positive_pair_movie_count": 339,
+          "paired_total_reported_budget": "3735462982",
+          "paired_total_reported_revenue": "8399975890",
+          "avg_reported_revenue_minus_budget": "13759625.0973",
+          "total_reported_revenue_minus_budget": "4664512908",
+          "avg_reported_roi_ratio": "298916.54630986110456947670"
+        }
+      ],
+      "chart": {
+        "years": [
+          2018,
+          2019,
+          2020
+        ],
+        "budgetKnown": [
+          2249,
+          2557,
+          2707
+        ],
+        "revenueKnown": [
+          781,
+          723,
+          581
+        ]
+      }
+    },
+    "company": {
+      "seconds": 5.547,
+      "rows": [
+        {
+          "company_id": 16733,
+          "company_name": "BBC",
+          "movie_count": 3506,
+          "dated_movie_count": 3506,
+          "undated_movie_count": 0,
+          "first_release_date": "1930-07-14",
+          "latest_release_date": "2026-09-10",
+          "popularity_known_movie_count": 3506,
+          "avg_popularity": "1.22067857957786651455",
+          "rated_movie_count": 2,
+          "avg_rating": "7.1010000"
+        },
+        {
+          "company_id": 56291,
+          "company_name": "Evil Angel",
+          "movie_count": 3240,
+          "dated_movie_count": 3240,
+          "undated_movie_count": 0,
+          "first_release_date": "1983-02-19",
+          "latest_release_date": "2026-09-17",
+          "popularity_known_movie_count": 3240,
+          "avg_popularity": "0.61506231481481481481",
+          "rated_movie_count": 0,
+          "avg_rating": null
+        },
+        {
+          "company_id": 184374,
+          "company_name": "Warner Bros. Pictures",
+          "movie_count": 3167,
+          "dated_movie_count": 3167,
+          "undated_movie_count": 0,
+          "first_release_date": "1918-03-10",
+          "latest_release_date": "2025-05-17",
+          "popularity_known_movie_count": 3167,
+          "avg_popularity": "8.82731256709820018945",
+          "rated_movie_count": 360,
+          "avg_rating": "6.8271583"
+        },
+        {
+          "company_id": 38352,
+          "company_name": "Columbia Pictures",
+          "movie_count": 2923,
+          "dated_movie_count": 2923,
+          "undated_movie_count": 0,
+          "first_release_date": "1915-08-16",
+          "latest_release_date": "2025-12-25",
+          "popularity_known_movie_count": 2923,
+          "avg_popularity": "7.03077126240164214848",
+          "rated_movie_count": 265,
+          "avg_rating": "6.6282528"
+        },
+        {
+          "company_id": 4722,
+          "company_name": "ARTE",
+          "movie_count": 2858,
+          "dated_movie_count": 2858,
+          "undated_movie_count": 0,
+          "first_release_date": "1966-02-08",
+          "latest_release_date": "2026-09-18",
+          "popularity_known_movie_count": 2858,
+          "avg_popularity": "1.25573519944016794962",
+          "rated_movie_count": 9,
+          "avg_rating": "7.5091111"
+        }
+      ],
+      "chart": {
+        "companies": [
+          "BBC",
+          "Evil Angel",
+          "Warner Bros. Pictures",
+          "Columbia Pictures",
+          "ARTE"
+        ],
+        "counts": [
+          3506,
+          3240,
+          3167,
+          2923,
+          2858
+        ]
+      }
+    },
+    "country": {
+      "seconds": 7.172,
+      "rows": [
+        {
+          "country_id": 238,
+          "country_name": "United States of America",
+          "movie_count": 205883,
+          "dated_movie_count": 205883,
+          "undated_movie_count": 0,
+          "popularity_known_movie_count": 205883,
+          "avg_popularity": "2.36102530383067775664"
+        },
+        {
+          "country_id": 111,
+          "country_name": "Japan",
+          "movie_count": 53526,
+          "dated_movie_count": 53526,
+          "undated_movie_count": 0,
+          "popularity_known_movie_count": 53526,
+          "avg_popularity": "1.61057265307647551790"
+        },
+        {
+          "country_id": 77,
+          "country_name": "France",
+          "movie_count": 47595,
+          "dated_movie_count": 47595,
+          "undated_movie_count": 0,
+          "popularity_known_movie_count": 47595,
+          "avg_popularity": "1.85809092371647682079"
+        },
+        {
+          "country_id": 84,
+          "country_name": "Germany",
+          "movie_count": 46416,
+          "dated_movie_count": 46416,
+          "undated_movie_count": 0,
+          "popularity_known_movie_count": 46416,
+          "avg_popularity": "1.29208086681932338602"
+        },
+        {
+          "country_id": 236,
+          "country_name": "United Kingdom",
+          "movie_count": 46171,
+          "dated_movie_count": 46171,
+          "undated_movie_count": 0,
+          "popularity_known_movie_count": 46171,
+          "avg_popularity": "2.04369839757175963884"
+        }
+      ],
+      "chart": {
+        "labels": [
+          "United States of America",
+          "Japan",
+          "France",
+          "Germany",
+          "United Kingdom"
+        ],
+        "counts": [
+          205883,
+          53526,
+          47595,
+          46416,
+          46171
+        ]
+      }
+    },
+    "language": {
+      "seconds": 7.166,
+      "rows": [
+        {
+          "language_id": 40,
+          "spoken_language_name": "English",
+          "movie_count": 285799,
+          "dated_movie_count": 285799,
+          "undated_movie_count": 0,
+          "popularity_known_movie_count": 285799,
+          "avg_popularity": "2.19860223083855636803"
+        },
+        {
+          "language_id": 75,
+          "spoken_language_name": "Japanese",
+          "movie_count": 53241,
+          "dated_movie_count": 53241,
+          "undated_movie_count": 0,
+          "popularity_known_movie_count": 53241,
+          "avg_popularity": "1.75132292137906607957"
+        },
+        {
+          "language_id": 47,
+          "spoken_language_name": "French",
+          "movie_count": 51891,
+          "dated_movie_count": 51891,
+          "undated_movie_count": 0,
+          "popularity_known_movie_count": 51891,
+          "avg_popularity": "1.87945789140423470075"
+        },
+        {
+          "language_id": 151,
+          "spoken_language_name": "Spanish",
+          "movie_count": 48223,
+          "dated_movie_count": 48223,
+          "undated_movie_count": 0,
+          "popularity_known_movie_count": 48223,
+          "avg_popularity": "1.79651632297569920694"
+        },
+        {
+          "language_id": 54,
+          "spoken_language_name": "German",
+          "movie_count": 41020,
+          "dated_movie_count": 41020,
+          "undated_movie_count": 0,
+          "popularity_known_movie_count": 41020,
+          "avg_popularity": "1.51647824127603259734"
+        }
+      ],
+      "chart": {
+        "labels": [
+          "English",
+          "Japanese",
+          "French",
+          "Spanish",
+          "German"
+        ],
+        "counts": [
+          285799,
+          53241,
+          51891,
+          48223,
+          41020
+        ]
+      }
+    },
+    "genre-default": {
+      "seconds": 4.01,
+      "rows": [
+        {
+          "genre_id": 1,
+          "genre_name": "Action",
+          "release_year": 2010,
+          "movie_count": 930,
+          "popularity_known_movie_count": 930,
+          "avg_popularity": "4.29989139784946236559",
+          "rated_movie_count": 50,
+          "avg_rating": "6.4179200"
+        },
+        {
+          "genre_id": 1,
+          "genre_name": "Action",
+          "release_year": 2011,
+          "movie_count": 983,
+          "popularity_known_movie_count": 983,
+          "avg_popularity": "4.48529196337741607325",
+          "rated_movie_count": 43,
+          "avg_rating": "6.2446977"
+        },
+        {
+          "genre_id": 1,
+          "genre_name": "Action",
+          "release_year": 2012,
+          "movie_count": 970,
+          "popularity_known_movie_count": 970,
+          "avg_popularity": "4.43380298969072164948",
+          "rated_movie_count": 40,
+          "avg_rating": "6.4816250"
+        },
+        {
+          "genre_id": 1,
+          "genre_name": "Action",
+          "release_year": 2013,
+          "movie_count": 1081,
+          "popularity_known_movie_count": 1081,
+          "avg_popularity": "4.29810777058279370953",
+          "rated_movie_count": 57,
+          "avg_rating": "6.4676140"
+        },
+        {
+          "genre_id": 1,
+          "genre_name": "Action",
+          "release_year": 2014,
+          "movie_count": 1064,
+          "popularity_known_movie_count": 1064,
+          "avg_popularity": "4.76830216165413533835",
+          "rated_movie_count": 51,
+          "avg_rating": "6.5834314"
+        },
+        {
+          "genre_id": 1,
+          "genre_name": "Action",
+          "release_year": 2015,
+          "movie_count": 1154,
+          "popularity_known_movie_count": 1154,
+          "avg_popularity": "3.97994532062391681109",
+          "rated_movie_count": 42,
+          "avg_rating": "6.5094762"
+        },
+        {
+          "genre_id": 1,
+          "genre_name": "Action",
+          "release_year": 2016,
+          "movie_count": 1285,
+          "popularity_known_movie_count": 1285,
+          "avg_popularity": "3.95029875486381322957",
+          "rated_movie_count": 57,
+          "avg_rating": "6.3792281"
+        },
+        {
+          "genre_id": 1,
+          "genre_name": "Action",
+          "release_year": 2017,
+          "movie_count": 1380,
+          "popularity_known_movie_count": 1380,
+          "avg_popularity": "3.88537956521739130435",
+          "rated_movie_count": 46,
+          "avg_rating": "6.6799130"
+        },
+        {
+          "genre_id": 1,
+          "genre_name": "Action",
+          "release_year": 2018,
+          "movie_count": 1433,
+          "popularity_known_movie_count": 1433,
+          "avg_popularity": "3.98753663642707606420",
+          "rated_movie_count": 48,
+          "avg_rating": "6.6671042"
+        },
+        {
+          "genre_id": 1,
+          "genre_name": "Action",
+          "release_year": 2019,
+          "movie_count": 1496,
+          "popularity_known_movie_count": 1496,
+          "avg_popularity": "3.61597112299465240642",
+          "rated_movie_count": 42,
+          "avg_rating": "6.7589524"
+        },
+        {
+          "genre_id": 1,
+          "genre_name": "Action",
+          "release_year": 2020,
+          "movie_count": 1264,
+          "popularity_known_movie_count": 1264,
+          "avg_popularity": "3.41472436708860759494",
+          "rated_movie_count": 30,
+          "avg_rating": "6.9547333"
+        }
+      ],
+      "chart": {
+        "years": [
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020
+        ],
+        "counts": [
+          930,
+          983,
+          970,
+          1081,
+          1064,
+          1154,
+          1285,
+          1380,
+          1433,
+          1496,
+          1264
+        ]
+      }
+    }
+  },
+  "plans": {
+    "genre": "-> Limit: 20 row(s)\n    -> Sort: release_year, limit input to 20 row(s) per chunk\n        -> Table scan on <temporary>\n            -> Aggregate using temporary table\n                -> Nested loop inner join  (cost=87582 rows=7018)\n                    -> Filter: (m.`status` = 'Released')  (cost=79863 rows=7018)\n                        -> Index range scan on m using idx_movie_release_date over ('2019-01-01' <= release_date < '2020-01-01'), with index condition: ((m.release_date >= DATE'2019-01-01') and (m.release_date < DATE'2020-01-01') and (m.release_date >= DATE'1888-01-01') and (m.release_date <= DATE'2026-11-24'))  (cost=79863 rows=70178)\n                    -> Single-row covering index lookup on mg using PRIMARY (movie_id=m.movie_id, genre_id='1')  (cost=1 rows=1)\n",
+    "financial": "-> Limit: 20 row(s)\n    -> Sort: release_year, limit input to 20 row(s) per chunk\n        -> Table scan on <temporary>\n            -> Aggregate using temporary table\n                -> Index range scan on m using idx_movie_status_release over (status = 'Released' AND '2018-01-01' <= release_date < '2021-01-01'), with index condition: ((m.`status` = 'Released') and (m.release_date >= DATE'1888-01-01') and (m.release_date <= DATE'2026-11-24') and (m.release_date >= DATE'2018-01-01') and (m.release_date < DATE'2021-01-01'))  (cost=208888 rows=183024)\n",
+    "company": "-> Sort: movie_count DESC, c.company_id\n    -> Table scan on <temporary>\n        -> Aggregate using temporary table\n            -> Nested loop inner join  (cost=33 rows=0)\n                -> Nested loop inner join  (cost=12.5 rows=0)\n                    -> Nested loop inner join  (cost=7.5 rows=0)\n                        -> Table scan on ranked  (cost=2.5..2.5 rows=0)\n                            -> Materialize  (cost=0..0 rows=0)\n                                -> Limit: 5 row(s)\n                                    -> Sort: movie_count DESC, links.company_id\n                                        -> Filter: (count(0) >= 1)\n                                            -> Table scan on <temporary>\n                                                -> Aggregate using temporary table\n                                                    -> Nested loop inner join  (cost=523513 rows=1.32e+6)\n                                                        -> Filter: ((`source`.`status` = 'Released') and (`source`.release_date >= DATE'1888-01-01') and (`source`.release_date <= DATE'2026-11-24'))  (cost=173483 rows=837372)\n                                                            -> Covering index range scan on source using idx_movie_status_release over (status = 'Released' AND '1888-01-01' <= release_date <= '2026-11-24')  (cost=173483 rows=837372)\n                                                        -> Covering index lookup on links using PRIMARY (movie_id=`source`.movie_id)  (cost=0.26 rows=1.58)\n                        -> Single-row index lookup on c using PRIMARY (company_id=ranked.company_id)  (cost=1.02 rows=1)\n                    -> Covering index lookup on mc using idx_movie_company_company_movie (company_id=ranked.company_id)  (cost=1.09 rows=4.09)\n                -> Filter: ((m.`status` = 'Released') and (m.release_date >= DATE'1888-01-01') and (m.release_date <= DATE'2026-11-24'))  (cost=1 rows=0.05)\n                    -> Single-row index lookup on m using PRIMARY (movie_id=mc.movie_id)  (cost=1 rows=1)\n",
+    "country": "-> Sort: ranked.movie_count DESC, d.country_id\n    -> Stream results  (cost=7.5 rows=0)\n        -> Nested loop inner join  (cost=7.5 rows=0)\n            -> Table scan on ranked  (cost=2.5..2.5 rows=0)\n                -> Materialize  (cost=0..0 rows=0)\n                    -> Limit: 5 row(s)\n                        -> Sort: movie_count DESC, j.country_id, limit input to 5 row(s) per chunk\n                            -> Table scan on <temporary>\n                                -> Aggregate using temporary table\n                                    -> Nested loop inner join  (cost=140e+9 rows=837502)\n                                        -> Inner hash join (p.movie_id = m.movie_id)  (cost=140e+9 rows=837502)\n                                            -> Covering index scan on p using idx_movie_popularity  (cost=0.658 rows=1.67e+6)\n                                            -> Hash\n                                                -> Filter: ((m.`status` = 'Released') and (m.release_date >= DATE'1888-01-01') and (m.release_date <= DATE'2026-11-24'))  (cost=173483 rows=837372)\n                                                    -> Covering index range scan on m using idx_movie_status_release over (status = 'Released' AND '1888-01-01' <= release_date <= '2026-11-24')  (cost=173483 rows=837372)\n                                        -> Covering index lookup on j using PRIMARY (movie_id=m.movie_id)  (cost=0.779 rows=1)\n            -> Single-row index lookup on d using PRIMARY (country_id=ranked.country_id)  (cost=1.02 rows=1)\n",
+    "language": "-> Sort: ranked.movie_count DESC, d.language_id\n    -> Stream results  (cost=3.75 rows=0)\n        -> Nested loop inner join  (cost=3.75 rows=0)\n            -> Table scan on ranked  (cost=2.5..2.5 rows=0)\n                -> Materialize  (cost=0..0 rows=0)\n                    -> Limit: 5 row(s)\n                        -> Sort: movie_count DESC, j.language_id, limit input to 5 row(s) per chunk\n                            -> Table scan on <temporary>\n                                -> Aggregate using temporary table\n                                    -> Nested loop inner join  (cost=140e+9 rows=837502)\n                                        -> Inner hash join (p.movie_id = m.movie_id)  (cost=140e+9 rows=837502)\n                                            -> Covering index scan on p using idx_movie_popularity  (cost=0.658 rows=1.67e+6)\n                                            -> Hash\n                                                -> Filter: ((m.`status` = 'Released') and (m.release_date >= DATE'1888-01-01') and (m.release_date <= DATE'2026-11-24'))  (cost=173483 rows=837372)\n                                                    -> Covering index range scan on m using idx_movie_status_release over (status = 'Released' AND '1888-01-01' <= release_date <= '2026-11-24')  (cost=173483 rows=837372)\n                                        -> Covering index lookup on j using PRIMARY (movie_id=m.movie_id)  (cost=0.831 rows=1)\n            -> Single-row index lookup on d using PRIMARY (language_id=ranked.language_id)  (cost=0.27 rows=1)\n"
+  },
+  "analytical_population": 1119487
+}

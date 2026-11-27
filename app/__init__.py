@@ -6,6 +6,7 @@ from .config import environment_config
 from .db import init_app
 from .presentation import DISPLAY_FILTERS, profile_value, utc_date
 from .catalogue import TEMPLATE_POLICY
+from .analytics_policy import TEMPLATE_POLICY as ANALYTICS_TEMPLATE_POLICY
 from .routes import main
 from .demo_ui import demo
 
@@ -22,6 +23,7 @@ def create_app(test_config=None):
     for name, display in DISPLAY_FILTERS.items():
         app.add_template_filter(display, name)
     app.jinja_env.globals.update(TEMPLATE_POLICY)
+    app.jinja_env.globals.update(ANALYTICS_TEMPLATE_POLICY)
     app.register_blueprint(main)
     app.register_blueprint(demo)
     return app

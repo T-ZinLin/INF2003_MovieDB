@@ -143,8 +143,8 @@ class ProfileTests(unittest.TestCase):
         response=self.client.get('/movies/27205')
         for text in (b'9,007,199,254,740,993', b'9,223,372,036,854,775,807', b'12345678901234567.12345678901234567'):
             self.assertIn(text, response.data)
-        self.assertNotIn(b'USD', response.data)
-        self.assertNotIn(b'$', response.data)
+        self.assertIn(b'USD', response.data)
+        self.assertIn(b'US$9,007,199,254,740,993', response.data)
 
     def test_poster_backdrop_and_offline_fallbacks(self):
         self.movie.update(poster_path='/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg', backdrop_path='/8ZTVqvKDQ8emSGUEMjsS4yHAwrp.jpg')

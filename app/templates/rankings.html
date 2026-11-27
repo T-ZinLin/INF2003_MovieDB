@@ -17,7 +17,7 @@
 <section aria-labelledby="ranking-heading" class="ranking-results">
   <div class="results-heading"><h2 id="ranking-heading">{{ labels[ranking] }}</h2>{% if matches %}<span class="results-context">Top {{ matches|length }}</span>{% endif %}</div>
   <p class="ranking-description">{% if rated %}Minimum {{ top_rated_min_votes|count }} votes.{% else %}Reported revenue.{% endif %}</p>
-  {% if not rated %}{% call about_data() %}<p>The source does not specify a currency, so amounts are shown as reported.</p>{% endcall %}{% endif %}
+  {% if not rated %}{% call about_data() %}<p>Reported USD amounts follow the TMDB convention. The imported snapshot has no per-film currency metadata or conversion history; currency consistency is not independently verified.</p>{% endcall %}{% endif %}
   {% if matches %}
   <ol class="rank-grid list-unstyled {{ 'ranking-rated' if rated else 'ranking-revenue' }}" role="list" aria-label="{{ labels[ranking] }} movies, in rank order">
     {% for movie in matches %}
@@ -31,7 +31,7 @@
         <p class="rank-metric">{% if movie.vote_average is not none %}<span class="rank-score">{{ movie.vote_average|rating }}</span><span class="rank-unit"> / 10</span>{% else %}<span class="rank-votes">Rating {{ movie.vote_average|profile_value|lower }}</span>{% endif %}
           {%- if movie.vote_count is not none %}<span class="rank-votes">{{ movie.vote_count|count }} votes</span>{% endif %}</p>
         {% else %}
-        <p class="rank-metric"><span class="rank-label">Revenue</span><span class="rank-score rank-money">{{ movie.revenue|money }}</span></p>
+        <p class="rank-metric"><span class="rank-label">Revenue</span><span class="rank-score rank-money">{{ movie.revenue|usd }}</span></p>
         {% endif %}
       </div>
     </li>

@@ -1,0 +1,292 @@
+{
+  "results": [
+    {
+      "name": "genre-single",
+      "type": "line",
+      "widths": [
+        1440,
+        768,
+        390,
+        320
+      ],
+      "tableAgreement": true,
+      "mouseAndTouch": true
+    },
+    {
+      "name": "genre-multi",
+      "type": "line",
+      "widths": [
+        1440,
+        768,
+        390,
+        320
+      ],
+      "tableAgreement": true,
+      "mouseAndTouch": true
+    },
+    {
+      "name": "genre-short",
+      "type": "line",
+      "widths": [
+        1440,
+        768,
+        390,
+        320
+      ],
+      "tableAgreement": true,
+      "mouseAndTouch": true
+    },
+    {
+      "name": "financial",
+      "type": "line",
+      "widths": [
+        1440,
+        768,
+        390,
+        320
+      ],
+      "tableAgreement": true,
+      "mouseAndTouch": true
+    },
+    {
+      "name": "financial-single",
+      "type": "line",
+      "widths": [
+        1440,
+        768,
+        390,
+        320
+      ],
+      "tableAgreement": true,
+      "mouseAndTouch": true
+    },
+    {
+      "name": "financial-short",
+      "type": "line",
+      "widths": [
+        1440,
+        768,
+        390,
+        320
+      ],
+      "tableAgreement": true,
+      "mouseAndTouch": true
+    },
+    {
+      "name": "language",
+      "type": "line",
+      "widths": [
+        1440,
+        768,
+        390,
+        320
+      ],
+      "tableAgreement": true,
+      "mouseAndTouch": true
+    },
+    {
+      "name": "country",
+      "type": "bar",
+      "widths": [
+        1440,
+        768,
+        390,
+        320
+      ],
+      "tableAgreement": true,
+      "mouseAndTouch": true
+    },
+    {
+      "name": "company",
+      "type": "bar",
+      "widths": [
+        1440,
+        768,
+        390,
+        320
+      ],
+      "tableAgreement": true,
+      "mouseAndTouch": true
+    },
+    {
+      "name": "country-unsupported",
+      "type": "bar",
+      "widths": [
+        1440,
+        768,
+        390,
+        320
+      ],
+      "tableAgreement": true,
+      "mouseAndTouch": true
+    },
+    {
+      "name": "genre-empty",
+      "empty": true
+    },
+    {
+      "name": "financial-empty",
+      "empty": true
+    },
+    {
+      "name": "language-empty",
+      "empty": true
+    },
+    {
+      "name": "genre-gap",
+      "type": "line",
+      "widths": [
+        1440,
+        768,
+        390,
+        320
+      ],
+      "tableAgreement": true,
+      "mouseAndTouch": true
+    },
+    {
+      "name": "financial-gap",
+      "type": "line",
+      "widths": [
+        1440,
+        768,
+        390,
+        320
+      ],
+      "tableAgreement": true,
+      "mouseAndTouch": true
+    },
+    {
+      "name": "financial-missing",
+      "type": "line",
+      "widths": [
+        1440,
+        768,
+        390,
+        320
+      ],
+      "tableAgreement": true,
+      "mouseAndTouch": true
+    },
+    {
+      "name": "financial-unknown",
+      "fallback": true
+    },
+    {
+      "name": "financial-zero",
+      "type": "line",
+      "widths": [
+        1440,
+        768,
+        390,
+        320
+      ],
+      "tableAgreement": true,
+      "mouseAndTouch": true
+    },
+    {
+      "name": "financial-large",
+      "fallback": true
+    },
+    {
+      "name": "financial-large-safe",
+      "type": "line",
+      "widths": [
+        1440,
+        768,
+        390,
+        320
+      ],
+      "tableAgreement": true,
+      "mouseAndTouch": true
+    },
+    {
+      "name": "language-long",
+      "type": "line",
+      "widths": [
+        1440,
+        768,
+        390,
+        320
+      ],
+      "tableAgreement": true,
+      "mouseAndTouch": true
+    },
+    {
+      "name": "genre-twenty",
+      "type": "line",
+      "widths": [
+        1440,
+        768,
+        390,
+        320
+      ],
+      "tableAgreement": true,
+      "mouseAndTouch": true
+    }
+  ],
+  "visual": [
+    {
+      "name": "genre-multi",
+      "width": 1440,
+      "controlsAndTablesUnchanged": true,
+      "chartChanged": true
+    },
+    {
+      "name": "genre-multi",
+      "width": 390,
+      "controlsAndTablesUnchanged": true,
+      "chartChanged": true
+    },
+    {
+      "name": "financial",
+      "width": 1440,
+      "controlsAndTablesUnchanged": true,
+      "chartChanged": true
+    },
+    {
+      "name": "financial",
+      "width": 390,
+      "controlsAndTablesUnchanged": true,
+      "chartChanged": true
+    },
+    {
+      "name": "language",
+      "width": 1440,
+      "controlsAndTablesUnchanged": true,
+      "chartChanged": true
+    },
+    {
+      "name": "language",
+      "width": 390,
+      "controlsAndTablesUnchanged": true,
+      "chartChanged": true
+    },
+    {
+      "name": "country",
+      "width": 1440,
+      "controlsAndTablesUnchanged": true,
+      "chartChanged": true
+    },
+    {
+      "name": "country",
+      "width": 390,
+      "controlsAndTablesUnchanged": true,
+      "chartChanged": true
+    },
+    {
+      "name": "company",
+      "width": 1440,
+      "controlsAndTablesUnchanged": true,
+      "chartChanged": false
+    },
+    {
+      "name": "company",
+      "width": 390,
+      "controlsAndTablesUnchanged": true,
+      "chartChanged": false
+    }
+  ],
+  "motion": "600 ms; disabled for reduced motion",
+  "errors": []
+}

@@ -42,7 +42,7 @@
 <dl class="profile-facts profile-fact">
   <div><dt>Title</dt><dd>{{ title }}</dd></div>
   <div><dt>Release date</dt><dd>{{ released|display_date }}</dd></div>
-  <div><dt>Budget</dt><dd>{{ budget|money }}</dd></div>
+  <div><dt>Budget</dt><dd class="money-value">{{ budget|money }}</dd></div>
   <div><dt>Vote average</dt><dd>{{ rating|profile_value }}</dd></div>
 </dl>
 {% endmacro %}

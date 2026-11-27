@@ -31,18 +31,18 @@ class AssociationQueryTests(unittest.TestCase):
                 identity = family + "_id"
                 db.executescript(f"""
                     CREATE TABLE {family} ({identity} INTEGER PRIMARY KEY, name TEXT);
-                    CREATE TABLE Movie (movie_id INTEGER PRIMARY KEY, release_date TEXT, popularity NUMERIC, vote_count INTEGER);
+                    CREATE TABLE Movie (movie_id INTEGER PRIMARY KEY, release_date TEXT, popularity NUMERIC, vote_count INTEGER, status TEXT DEFAULT 'Released');
                     CREATE TABLE Movie_{family} ({identity} INTEGER, movie_id INTEGER);
                     INSERT INTO {family} VALUES (6,'F'),(5,'E'),(4,'D'),(3,'C'),(2,'B'),(1,'A');
-                    INSERT INTO Movie VALUES (1,'2017-01-01',NULL,1000),(2,'2018-01-01',0,1000),(3,'2019-01-01',4,1000);
+                    INSERT INTO Movie(movie_id,release_date,popularity,vote_count) VALUES (1,'2017-01-01',NULL,1000),(2,'2018-01-01',0,1000),(3,'2019-01-01',4,1000);
                     INSERT INTO Movie_{family} VALUES (2,1),(2,2),(2,3),(3,1),(1,1);
                 """)
                 view_body = views.split(f"VIEW `{view}` AS", 1)[1].split(";", 1)[0]
                 db.execute(f"CREATE VIEW {view} AS " + view_body)
                 source = (ROOT / "sql/queries" / (script + ".sql")).read_text()
                 reference = source.split(f"PREPARE {script} FROM '", 1)[1].split("';", 1)[0]
-                query = re.sub(r" FORCE INDEX \(\w+\)", "", ASSOCIATION_QUERIES[family]).replace("%s", "?")
-                reference = re.sub(r" FORCE INDEX \(\w+\)", "", reference.replace("''", "'"))
+                query = re.sub(r" (?:FORCE|USE) INDEX \(\w+\)", "", ASSOCIATION_QUERIES[family]).replace("%s", "?")
+                reference = re.sub(r" (?:FORCE|USE) INDEX \(\w+\)", "", reference.replace("''", "'"))
                 expected = db.execute(reference, (5,)).fetchall()
                 result = db.execute(query, (5,))
                 self.assertEqual(result.description[1][0], name)

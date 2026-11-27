@@ -68,7 +68,10 @@
       {{ fact('Status', movie.status) }}
       {{ fact('Original language', movie.original_language, kind='language_name') }}
       {% if show_original %}{{ fact('Original title', movie.original_title) }}{% endif %}
-      {{ fact('Popularity', movie.popularity, kind='average') }}
+      <div class="profile-fact popularity-fact">
+        <dt>TMDB Popularity <button type="button" class="info-tip" aria-label="About TMDB Popularity" data-tip="TMDB Popularity is a score based on activity such as views, votes, favourites and watchlists. Higher scores indicate greater interest. It is not a percentage or a rating out of 100. MovieDB shows the value stored in its imported dataset, not a live-updating TMDB score." title="TMDB Popularity measures interest, not a percentage or a rating out of 100. MovieDB uses its imported snapshot.">ⓘ</button></dt>
+        <dd>{{ movie.popularity|average }}</dd>
+      </div>
     </dl>
   </section>
 </div>
@@ -86,10 +89,10 @@
 </section>
 
 <section class="film-section film-finances" aria-labelledby="financial-heading">
-  <div class="film-section-intro"><h2 id="financial-heading">Budget & revenue</h2><p>As reported; currency not specified.</p></div>
+  <div class="film-section-intro"><h2 id="financial-heading">Budget & revenue</h2><p>Reported USD amounts. The imported snapshot has no per-film currency audit or conversion history.</p></div>
   <dl class="film-financial-facts">
-    {{ fact('Budget', financials.budget, kind='money') }}
-    {{ fact('Revenue', financials.revenue, kind='money') }}
+    {{ fact('Production budget', financials.budget, kind='usd') }}
+    {{ fact('Revenue', financials.revenue, kind='usd') }}
   </dl>
 </section>
 

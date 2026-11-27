@@ -15,7 +15,7 @@
       <tr>{% for key, label, kind in columns %}
         {% if loop.first %}<th scope="row">{{ row[key] }}</th>
         {% elif kind == 'id' %}<td class="movie-id">{{ row[key] }}</td>
-        {% else %}<td>{{ row[key]|display(kind) }}</td>{% endif %}
+        {% else %}<td{% if kind == 'usd' %} class="money-value"{% endif %}>{{ row[key]|display(kind) }}</td>{% endif %}
       {% endfor %}</tr>
     {% endfor %}</tbody>
   </table>
@@ -41,9 +41,21 @@
 {% if submitted and not error %}
   {% if rows %}
   <section aria-labelledby="trend-title" class="report-results">
-    <h2 id="trend-title">{{ 'Movie associations by company' if company else 'Financial coverage, ' ~ start ~ '–' ~ (end|int - 1) }}</h2>
-    <p id="yearly-table-caption" class="report-explanation">{% if company %}Top five companies by accepted movie associations.{% else %}Releases with a reported budget or revenue, by year.{% endif %}</p>
-    {% call about_data() %}<p>{% if company %}A film can count toward more than one company. Ties use ascending company ID. Dates refer to associated movie releases. Rating averages include known ratings from films with at least {{ catalogue_min_votes|count }} votes.{% else %}Only dated releases in the chosen years are included. Budget and revenue counts cover their own reporting populations, so a movie with both values contributes to both bars. Source currency is unspecified, and reported outliers are included.{% endif %}</p>{% endcall %}
+    <h2 id="trend-title">{{ 'Movie associations by company' if company else 'Reported finances, ' ~ start ~ '–' ~ (end|int - 1) }}</h2>
+    <p id="yearly-table-caption" class="report-explanation">{% if company %}Top five companies by accepted movie associations.{% else %}Reported revenue and production budgets grouped by film release year. Revenue may have been earned over several years, not just the release year.{% endif %}</p>
+    {% if not company %}
+    <dl class="financial-summary" aria-label="Reported totals across selected release years">
+      {% for field, label in [('revenue', 'Total reported revenue'), ('budget', 'Total reported production budgets')] %}
+      <div class="financial-summary-card">
+        <dt>{{ label }}</dt>
+        <dd>{{ financial_summary[field]|usd }}</dd>
+        <dd class="financial-summary-context">From {{ financial_summary[field ~ '_count']|count }} of {{ financial_summary.movie_count|count }} qualifying films.</dd>
+      </div>
+      {% endfor %}
+    </dl>
+    <p class="report-footnote">These are sums of reported values, not complete industry totals. Revenue and budget use separate reporting populations; use the matched-film table below for differences and ROI.</p>
+    {% endif %}
+    {% call about_data() %}<p>{% if company %}A film can count toward more than one company. Ties use ascending company ID. Dates refer to associated movie releases. Release counts have no vote minimum. Rating averages include known ratings from films with at least {{ analytics_rating_min_votes|count }} votes. TMDB popularity measures interest; its imported value is not live, a percentage or a rating out of 100.{% else %}Only source-reported Released films in the date scope are included, regardless of vote count. Amounts are displayed as USD following the TMDB convention; the imported snapshot has no per-film currency metadata or conversion history, so currency consistency is not independently verified. No exchange-rate or inflation adjustment is applied. Missing amounts remain unknown and reported outliers are included.{% endif %}</p>{% endcall %}
     {% include "_analytics_chart.html" %}
     {{ detail_heading() }}
     {% if company %}
@@ -52,21 +64,40 @@
       ('dated_movie_count','Dated','count'), ('undated_movie_count','Undated','count'),
       ('first_release_date','First release','display_date'), ('latest_release_date','Latest release','display_date')]) }}
     {{ figures('Popularity and eligible ratings', [('company_name','Company',none), ('company_id','Company ID','id'),
-      ('popularity_known_movie_count','With popularity','count'), ('avg_popularity','Average popularity','average'),
+      ('popularity_known_movie_count','With popularity','count'), ('avg_popularity','Average TMDB popularity','average'),
       ('rated_movie_count','Eligible rated movies','count'), ('avg_rating','Average rating / 10','average')]) }}
     {% else %}
-    {{ figures('Reporting coverage by release year', [('release_year','Year',none), ('movie_count','Movies','count'),
-      ('budget_known_movie_count','Known budget','count'), ('budget_missing_movie_count','Missing budget','count'),
-      ('revenue_known_movie_count','Known revenue','count'), ('revenue_missing_movie_count','Missing revenue','count')]) }}
-    {{ figures('Reported amounts for each known population', [('release_year','Year',none),
-      ('avg_reported_budget','Average budget','money'), ('total_reported_budget','Total budget','money'),
-      ('avg_reported_revenue','Average revenue','money'), ('total_reported_revenue','Total revenue','money')]) }}
-    <h4 class="report-subheading">Movies with positive budget and revenue</h4>
-    <p class="report-footnote">Difference is revenue minus budget, before other costs. ROI is the unweighted average of each movie’s difference divided by its budget.</p>
-    {{ figures('Positive-pair amounts and ratios', [('release_year','Year',none), ('positive_pair_movie_count','Eligible movies','count'),
-      ('paired_total_reported_budget','Paired total budget','money'), ('paired_total_reported_revenue','Paired total revenue','money'),
-      ('avg_reported_revenue_minus_budget','Average difference','money'), ('total_reported_revenue_minus_budget','Total difference','money'),
-      ('avg_reported_roi_ratio','Average ROI','percent')]) }}
+    {{ figures('Annual reported amounts · USD', [('release_year','Release year',none),
+      ('total_reported_revenue','Total reported revenue','usd'), ('total_reported_budget','Total reported budget','usd'),
+      ('avg_reported_revenue','Average reported revenue','usd'), ('avg_reported_budget','Average reported budget','usd')]) }}
+    <h4 class="report-subheading">Matched films: positive budget and revenue</h4>
+    <p class="report-footnote">All matched-film amounts and both ROI statistics use the same films with a strictly positive reported budget and revenue. Each film’s ROI is (revenue − production budget) ÷ production budget. These revenue-to-production-budget ratios are not net profit or investor returns: other costs and revenue shares are not deducted.</p>
+    <section class="report-table-block financial-roi" aria-labelledby="roi-title">
+      <h4 id="roi-title">Median and mean reported-film ROI</h4>
+      <p id="roi-explanation" class="report-footnote">The median is the middle qualifying film’s ROI when sorted, or the average of the two middle values for an even count. The mean averages every film’s ROI equally and is highly sensitive to outliers, including tiny reported budgets. Neither is a ratio of annual totals.</p>
+      <div class="table-responsive analytics-table" role="region" tabindex="0" aria-label="Median and mean reported-film ROI" aria-describedby="roi-explanation roi-limitations">
+        <table class="ranking-list report-table roi-table w-100">
+          <caption class="visually-hidden">Annual median and arithmetic mean ROI with their shared contributing-film count</caption>
+          <thead><tr><th scope="col">Release year</th><th scope="col" class="roi-median">Median ROI</th><th scope="col">Mean ROI</th><th scope="col">Shared contributing films</th></tr></thead>
+          <tbody>{% for row in rows %}<tr>
+            <th scope="row">{{ row.release_year }}</th>
+            <td class="roi-median">{{ row.median_reported_roi_ratio|roi_percent }}</td>
+            <td>{{ row.avg_reported_roi_ratio|roi_percent }}</td>
+            <td>{{ row.positive_pair_movie_count|count }}</td>
+          </tr>{% endfor %}</tbody>
+        </table>
+      </div>
+      <p id="roi-limitations" class="report-footnote mt-3">These statistics describe only films with positive reported pairs, not all releases. Missing values remain unknown; a median does not correct inaccurate source figures or selective reporting. All reported outliers remain included. Hover, focus or tap an ROI value for its exact percentage and underlying ratio.</p>
+    </section>
+    {{ figures('Matched-film amounts (USD)', [('release_year','Release year',none), ('positive_pair_movie_count','Contributing films','count'),
+      ('paired_total_reported_budget','Paired total budget','usd'), ('paired_total_reported_revenue','Paired total revenue','usd'),
+      ('avg_reported_revenue_minus_budget','Average difference','usd'), ('total_reported_revenue_minus_budget','Total difference','usd')]) }}
+    <div class="financial-coverage">
+    <p class="report-footnote">Reporting coverage counts <strong>movies, not monetary amounts</strong>. Each known/missing pair totals the qualifying films for that release year. A film can report one amount without the other.</p>
+    {{ figures('Reporting coverage by release year', [('release_year','Release year',none), ('movie_count','Qualifying films','count'),
+      ('budget_known_movie_count','Films with budget','count'), ('budget_missing_movie_count','Films missing budget','count'),
+      ('revenue_known_movie_count','Films with revenue','count'), ('revenue_missing_movie_count','Films missing revenue','count')]) }}
+    </div>
     {% endif %}
   </section>
   {% else %}{{ report_state('No matching records.', 'No company labels have accepted movie associations.' if company else 'No dated releases match this year range.') }}{% endif %}

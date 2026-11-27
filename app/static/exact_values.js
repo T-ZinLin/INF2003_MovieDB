@@ -36,7 +36,8 @@
     clearTimeout(closeTimer);
     if (active !== button) hide();
     active = button;
-    tooltip.textContent = `Exact value: ${button.dataset.exact}`;
+    tooltip.classList.toggle('money-value', Boolean(button.closest('.money-value, .financial-summary-card, .film-financial-facts, .rank-money')));
+    tooltip.textContent = button.dataset.tip || `Exact value: ${button.dataset.exact}`;
     tooltip.hidden = false;
     button.setAttribute('aria-describedby', tooltip.id);
     position();
@@ -49,9 +50,10 @@
     }
   };
 
-  document.querySelectorAll('.exact-value').forEach(button => {
+  document.querySelectorAll('.exact-value, .info-tip').forEach(button => {
     // Avoid duplicate native/custom tooltips; title remains a no-JS fallback.
     button.querySelector('[title]')?.removeAttribute('title');
+    if (button.dataset.tip) button.removeAttribute('title');
     button.addEventListener('pointerenter', event => {
       if (event.pointerType !== 'touch') show(button);
     });

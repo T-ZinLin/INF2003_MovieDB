@@ -23,16 +23,16 @@
   <section aria-labelledby="trend-title" class="report-results">
     <h2 id="trend-title">Movie associations by {{ label|lower }}</h2>
     <p id="yearly-table-caption" class="report-explanation">Top {{ rows|length }} by movie associations, eligible releases.</p>
-    {% call about_data() %}<p>{% if country %}A co-production counts once for each linked country. Filming locations, nationalities and company headquarters are separate facts.{% else %}A multilingual movie counts once for each linked language. The original language is recorded separately.{% endif %} Only movies within the catalogue limits are included. Ties follow ascending {{ family }} ID. Average popularity includes only movies with a known popularity value.</p>{% endcall %}
+    {% call about_data() %}<p>{% if country %}A co-production counts once for each linked country. Filming locations, nationalities and company headquarters are separate facts.{% else %}A multilingual movie counts once for each linked language. The original language is recorded separately.{% endif %} Only movies within the industry analytics scope are included. Ties follow ascending {{ family }} ID. Average TMDB popularity includes known imported scores. They measure interest, are not live, and are not percentages or ratings out of 100.</p>{% endcall %}
     {% include "_analytics_chart.html" %}
     {{ detail_heading() }}
     <div class="table-responsive analytics-table" role="region" tabindex="0" aria-label="{{ label }} results">
       <table class="ranking-list report-table w-100">
         <caption class="visually-hidden">Top {{ rows|length }} by movie associations across eligible releases</caption>
-        <thead><tr>{% for heading in [label, 'ID', 'Movie associations', 'Dated', 'Undated', 'With popularity', 'Average popularity'] %}
+        <thead><tr>{% for heading in [label, 'ID', 'Movie associations', 'Dated', 'Undated', 'With popularity', 'Average TMDB popularity'] %}
           <th scope="col">{{ heading }}</th>{% endfor %}</tr></thead>
         <tbody>{% for row in rows %}
-          <tr><th scope="row">{{ row[name] }}</th><td class="movie-id">{{ row[family ~ '_id'] }}</td>
+          <tr><th scope="row">{% if country %}{% set flag = row.country_id|country_flag(row.country_name) %}{% if flag %}<img class="country-flag" src="{{ url_for('static', filename=flag) }}" width="24" height="18" alt="" data-fallback="remove">{% endif %}{% endif %}{{ row[name] }}</th><td class="movie-id">{{ row[family ~ '_id'] }}</td>
             {% for key in ['movie_count', 'dated_movie_count', 'undated_movie_count', 'popularity_known_movie_count'] %}
             <td>{{ row[key]|count }}</td>{% endfor %}<td>{{ row.avg_popularity|average }}</td></tr>
         {% endfor %}</tbody>
