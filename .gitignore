@@ -63,3 +63,7 @@ venv/
 .coverage
 htmlcov/
 *.log
+
+# Local outputs from the pre-import verification scripts.
+/docs/stage1b_live_results.json
+/docs/stage1c_smoke_results.json

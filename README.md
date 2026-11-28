@@ -4,13 +4,13 @@ MovieDB lets you find a film in MySQL, open its MongoDB profile, and explore fiv
 
 **SIT INF2003 Database Systems · Group 16**
 
-[User manual](docs/user_manual.md) · [Database design](docs/sql_vs_nosql_comparison.md) · [Dataset inspection](data/inspection/dataset_inspection_report.md)
+[Start here: install MovieDB](START_HERE.md) · [User manual](docs/user_manual.md) · [Database design](docs/sql_vs_nosql_comparison.md) · [Dataset inspection](data/inspection/dataset_inspection_report.md)
 
 ![MovieDB homepage with Search movies and View analytics actions above the imported dataset counts](docs/images/moviedb-homepage.png)
 
 ## Run locally
 
-Open PowerShell in the folder containing `run_app.py`. The verified environment uses Python 3.12, MySQL 8.4, and MongoDB 8.0. The **source submission ZIP** includes the original dataset, cleaned inputs, and a `START_HERE.md` guide for populating fresh databases. For a GitHub checkout, obtain the data from the submission package.
+Open PowerShell in the folder containing `run_app.py`. The verified environment uses Python 3.12, MySQL 8.4, and MongoDB 8.0. The **source submission ZIP** includes the original dataset, cleaned inputs, and a [setup guide](START_HERE.md) for populating fresh databases. For a GitHub checkout, obtain the data from the submission package.
 
 **1. Set up Python and local configuration.**
 

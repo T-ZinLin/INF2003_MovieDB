@@ -1,6 +1,6 @@
 # Relational schema: Movie Industry Intelligence Platform
 
-This schema maps the completed ETL's nine SQL-oriented CSVs to nine relational tables. Keywords remain outside SQL. **Current status, 31 October 2026: MySQL 8.4.13 contains 5,544,613 rows across nine base tables, five analytical views and 25 physical indexes.** Stage 2C's retained rating index is included in `sql/schema.sql`. See the [schema verification results](stage1b_live_results.json) and [completed import](database_import.md).
+This schema maps the completed ETL's nine SQL-oriented CSVs to nine relational tables. Keywords remain outside SQL. **Current status, 31 October 2026: MySQL 8.4.13 contains 5,544,613 rows across nine base tables, five analytical views and 25 physical indexes.** Stage 2C's retained rating index is included in `sql/schema.sql`. See the [schema validation queries](../sql/schema_validation.sql) and [completed import](database_import.md).
 
 ## Files and execution status
 
