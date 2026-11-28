@@ -15,10 +15,9 @@ catalogue snapshot (3,940 movies). Search and profiles require at
 least 1,000 votes and a known release date on or before 24 November 2026.
 Top Rated requires 10,000 votes. [Policy and current evidence](docs/catalogue_policy.md).
 Use **Search movies** or open <http://127.0.0.1:5000/movies> to search by a literal
-title prefix, with up to 20 results. See the [search guide](docs/stage4a2_search.md)
-for semantics and verified examples. Click a movie title to open its MongoDB profile
-using the original TMDB ID; the **Back to** link retains your search. See the
-[profile and Stage 4A completion report](docs/stage4a3_profiles.md).
+title prefix, with up to 20 results. Click a title to open its MongoDB profile
+using the original TMDB ID. The **Back to** link restores your search. The
+[user manual](docs/user_manual.md#4-discover-movies-and-read-profiles) walks through both steps.
 Open [Genre & dates](http://127.0.0.1:5000/movies/filter) to choose a genre and
 optional release dates. The start is inclusive and the end is exclusive.
 
@@ -66,9 +65,9 @@ If port 5000 is occupied, the launcher exits and leaves the listener alone.
 Use [connection status](http://127.0.0.1:5000/health) to check both databases.
 
 After a reboot, use the [local recovery runbook](docs/live_integration_recovery.md#repeatable-powershell-startup)
-to restart the catalogue and Demo MongoDB processes with their existing data. See
-[project status](docs/project_status.md) for completed database milestones and
-[ETL documentation](README_ETL.md) for the historical data pipeline. Do not rerun
+to restart the catalogue and Demo MongoDB processes with their existing data.
+The [ETL guide](README_ETL.md) covers dataset preparation, and the
+[SQL and MongoDB comparison](docs/sql_vs_nosql_comparison.md) explains the database design. Do not rerun
 ETL, imports or schema creation against the completed deployment.
 
 Financial Analytics now leads with full reported USD totals and annual monetary

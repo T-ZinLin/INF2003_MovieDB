@@ -195,9 +195,8 @@ removed by OS cleanup.
 
 ## Files and scope
 
-Only documentation changed in this recovery: this file, `project_status.md`,
-and short pointers in `mongodb_setup.md` / `stage4d4_separate_demo.md`.
+The 13 November recovery updated the restart instructions.
 Pre/post file hashes confirm the application, templates, CSS/JS, SQL and Mongo
 model definitions, launcher, `.env` and both Mongo configurations are unchanged.
 No import, schema/grant/credential change, service installation, commit or push
-occurred. UI-2 through UI-5 remain intact. Stop here; **do not begin Stage 4E**.
+occurred.

@@ -1,9 +1,8 @@
 # MongoDB document model — Stage 3A
 
-**Status: proposed design, 2 November 2026; implementation awaits review.**
-This follows the approved architecture recorded in [project status](project_status.md),
-the [ETL contract](../README_ETL.md), [relational schema](relational_schema.md),
-and existing Stage 2 queries/views. Only small movie/source samples and relevant
+This design was proposed on 2 November 2026. The [publication record](stage3cb_mongodb_import_results.json) verifies the full import.
+The design draws on the [ETL contract](../README_ETL.md), the [relational schema](relational_schema.md),
+and the existing SQL queries and views. Only small movie/source samples and relevant
 lookup/junction/audit records were inspected; numeric limits below reuse the
 existing [datatype review](datatype_review.json). The original proposal and Week 10
 slides were not present in the repository; conceptual alignment uses the requirements
