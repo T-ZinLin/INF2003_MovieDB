@@ -107,4 +107,4 @@ $demoId = Read-Host 'Demo movie ID to reconcile'
 - Application wiring and configuration: `app/demo_setup.py`, `app/config.py`, `app/demo_ui.py`, `app/demo_sync.py`, `run_app.py`, `.env.example`.
 - Provisioning definitions: `sql/proposals/stage4d4_separate_demo.sql`, `mongodb/validators/demo_sync_role.json`. The header of `sql/proposals/stage4d1_demo_movies.sql` now labels it as historical.
 - Verification: `tests/verify_separate_demo.py`, the schema guard in `tests/verify_demo_mysql.py`, and the opt-in launcher test in `tests/test_app_config.py`.
-- Operator documentation: this guide, `README.md` and `docs/project_status.md`.
+- Operator documentation: [user manual](user_manual.md) and [local recovery runbook](live_integration_recovery.md).
