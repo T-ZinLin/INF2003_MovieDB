@@ -1,27 +1,25 @@
 # TMDB cleaning and ETL preparation
 
-This pipeline creates intermediate CSV datasets and audit files for the INF2003 Movie Industry Intelligence Platform. It never connects to MySQL or MongoDB. The original `TMDB_movie_dataset_v11.csv` remains in the repository root and is opened read-only. The earlier inspection report/profile/sample are not modified.
+The ETL reads the original `TMDB_movie_dataset_v11.csv` from the project root and writes cleaned CSVs and audit records for the two database loaders. It runs entirely on local files. The source submission ZIP already includes the prepared inputs in `data/processed/` and the audit records in `data/audit/`.
+
+The [inspection report](data/inspection/dataset_inspection_report.md), [column profile](data/inspection/column_profile.csv), and [1,000-row sample](data/inspection/tmdb_sample_1000.csv) describe the raw snapshot before cleaning.
 
 ## Run
 
-Requires Python 3.10 or newer. There are **no third-party dependencies**. Python's CSV reader is used instead of pandas here to preserve literal `NA`, `na`, `None`, `Nan` and `null` strings without implicit type/missing-value inference.
+To reproduce the ETL, open PowerShell in the folder containing `run_app.py` and the full input CSV. The pipeline uses Python’s standard library and works with Python 3.10 or newer. The commands below use the project’s verified Python 3.12 version. Python’s CSV reader preserves literal `NA`, `na`, `None`, `Nan`, and `null` strings.
 
 ```powershell
-python src/etl/clean_tmdb.py
+py -3.12 src/etl/clean_tmdb.py --help
+py -3.12 -m unittest discover -s tests -p "test_etl.py" -v
 ```
 
-Optional explicit settings:
+When preparing a fresh copy of the database inputs, run:
 
 ```powershell
-python src/etl/clean_tmdb.py --input TMDB_movie_dataset_v11.csv --output-dir data --chunk-size 25000 --as-of 2026-09-23
-python -m unittest discover -s tests -v
+py -3.12 src/etl/clean_tmdb.py
 ```
 
-Defaults resolve against the project directory, even when launched from another working directory. On the current Codex host the bundled interpreter is:
-
-```powershell
-& 'C:\Users\thawz\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' src/etl/clean_tmdb.py
-```
+By default the script reads the full CSV from the project root, uses a chunk size of 25,000, and writes to `data/`. Use `--input`, `--output-dir`, `--chunk-size`, or `--as-of` for an explicit run. When repeating a published snapshot, preserve its `audit/lookup_id_registry.json` in the output directory so label IDs stay stable.
 
 The fixed default review date is **2026-09-23**, rather than the moving system date. Change `--as-of` deliberately for a different date-based review. Records dated after that date are flagged, retained, and never inferred to be invalid solely because they are future releases.
 
@@ -30,6 +28,7 @@ The fixed default review date is **2026-09-23**, rather than the moving system d
 ```text
 TMDB_movie_dataset_v11.csv           original source, left in place
 data/
+  inspection/                       original profile, sample and inspection report
   raw/README.md                     explains the original source location
   processed/
     movies.csv
