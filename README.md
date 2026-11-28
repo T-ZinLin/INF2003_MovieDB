@@ -43,9 +43,10 @@ The [analytics landing page](http://127.0.0.1:5000/analytics/reports) links to f
 [Genre Trends](http://127.0.0.1:5000/analytics) shows release counts by genre and
 year. [Company Analytics](http://127.0.0.1:5000/analytics/company) compares the
 five company labels with the most accepted movie associations.
-[Financial Analytics](http://127.0.0.1:5000/analytics/financial) charts budget and
-revenue coverage by release year and gives the figures in tables, rounded for
-reading; hover, focus or tap a rounded figure to see its exact stored value.
+[Financial Analytics](http://127.0.0.1:5000/analytics/financial) charts total reported
+revenue and total reported production budgets in USD by film release year.
+A separate coverage table counts films with known or missing amounts.
+Hover, focus or tap a rounded figure to see its exact value.
 [Production Country Analytics](http://127.0.0.1:5000/analytics/country) and
 [Spoken Language Analytics](http://127.0.0.1:5000/analytics/language) rank the
 five stored labels with the most linked movies within the industry analytics scope.
@@ -64,8 +65,8 @@ Test configurations skip the file. Restart Flask after editing local settings.
 If port 5000 is occupied, the launcher exits and leaves the listener alone.
 Use [connection status](http://127.0.0.1:5000/health) to check both databases.
 
-MongoDB runs as a local user process. After a reboot, follow the
-[MongoDB restart instructions](docs/mongodb_setup.md) if its health check fails. See
+After a reboot, use the [local recovery runbook](docs/live_integration_recovery.md#repeatable-powershell-startup)
+to restart the catalogue and Demo MongoDB processes with their existing data. See
 [project status](docs/project_status.md) for completed database milestones and
 [ETL documentation](README_ETL.md) for the historical data pipeline. Do not rerun
 ETL, imports or schema creation against the completed deployment.
